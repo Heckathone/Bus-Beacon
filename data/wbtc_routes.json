@@ -1,0 +1,1936 @@
+{
+  "datasetVersion": 1,
+  "operator": "West Bengal Transport Corporation (WBTC)",
+  "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+  "sourceTitle": "WBTC Intra City Routes",
+  "registerEntryCount": 107,
+  "routes": [
+    {
+      "registerEntry": 1,
+      "routeNumber": "3",
+      "origin": "Dahighat",
+      "destination": "Sealdah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Khidderpur-Mominpur-Hazra-Elgin Road-Park street-Esplanade-Subod Mallick Squre-Moulali.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 2,
+      "routeNumber": "15",
+      "origin": "Ultadanga",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ultadanga, Khanna, Hatibagan,Grey St, Nimtala Ghat St., B.K.Paul Ave., Howrah Bridge East, Howrah Stn..",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 3,
+      "routeNumber": "33",
+      "origin": "Chetla",
+      "destination": "Paikpara",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Paikpara-Shyambazar-Khanna-Manicktala-Sealdha-Moulali-Padmapukur-Darga Rd.--Bondel Gate--Hazra-Kalighat-Alipur Rd.-Chetla.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 4,
+      "routeNumber": "7A",
+      "origin": "Sarsuna",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Sarsuna-Bakultala-Chowrasta-Manton Xing-Behala Tram Depot-Taratala Xing-Mominpor-Khidirpor-Casurina Ave.-Esplanade-B.B.D.Bag-Howrah Stn..",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 5,
+      "routeNumber": "11A",
+      "origin": "Dum Dum",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dum Dum Stn.-Chria-Shyambazar-Manicktala-Bedon Squre-Howrah Bridge East/Barabazar-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 6,
+      "routeNumber": "14A",
+      "origin": "Bichalighat",
+      "destination": "Bikash Bhavan",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Bichalighat-HMG College/Metiabruj-Halder Para-Abestors More-Ramnagar More, Dockyard, Khiderpore, Fancy Market-Hastings-J.K.Island-Mayo Rd.-Esplanade-S.K.Mallick Rd.-Moulali-Sealdah-Cannel Bridge-Rashmoni Bazar-Jora Mandir-Beliaghata Main Road-Central Park-Karunamoyee-Unnayan Bhavan.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 7,
+      "routeNumber": "5-N",
+      "origin": "Garia",
+      "destination": "Nabanna",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Garia-Ganguli Bagan-Baghajatin-Jadavpur-Dhakuria-Golpark-D.Park-R.B.Ave.-Hazra-Elgin-Exide-P.T.S-Nabanna.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 8,
+      "routeNumber": "6-N",
+      "origin": "Garia",
+      "destination": "Nabanna",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Garia-Naktala-Regentpark-Ranikhuti-Tolligunge Metro-Tollygunge Phari-R.B.Ave.-Hazra-Elgin-Exide-PTS-Nabanna.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 9,
+      "routeNumber": "12N",
+      "origin": "Thakurpukur",
+      "destination": "Nabanna",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Thakurpukur 3A-D.H Road-Taratala Xing-Mominpor-Khidderpore-Hestings-Vidhya Sagar Satu-Nabanna.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 10,
+      "routeNumber": "AC-1",
+      "origin": "Jadavpore",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "JADAVPUR P.S-PRINCE A.SAHA RD.-TOLLYGUNGE PHARI-HAZRA-ELGIN-ESPL.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 11,
+      "routeNumber": "AC-2",
+      "origin": "Barasat",
+      "destination": "Howrah Station",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Hridaypur-Madhyamgram Chowrasta Xing-Doltala-New Barrackpur B.T. College-Michael Nagar-Bankra More-Birati More-Airport Gate No. 1-Kaikhali/Haldiram-Teghoria-Kestopur/Baguihati-Bangur/Dum Dum Park-Lake Town Xing-HUDCO/Ultadanga-Kankurgachi-Manicktala-Girish Park/C.R. Avn. Xing-M.G.Road Xing-Satyanarayan Park-Howrah Bridge (East)",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 12,
+      "routeNumber": "AC-4",
+      "origin": "Parnasree",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Taratala Xing-Mominpur-Khiddirpur-Hestings-PTS-Rabindra Sadan-Park Street-Esplanade-BBD Bag-Howrah Bridge South.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 13,
+      "routeNumber": "AC-4A",
+      "origin": "Parnashri",
+      "destination": "Sapoorji",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "PARNASREE-T.DEPOT-MARINE COLLEGE-T.T.XING-NEWALIPORE-MAHABIRTALA-I-P A Sha Rd-LAKE GARDENS-JADAVPUR P.S-SAPUIPARA-KALIKAPUR-RUBY-S.CITY-CHINGRIGHATA-SUKANTA NAGAR-NICCO PARK-SWASTHA BHAVAN-COLLEGE MORE-TECHONOPOLIS-NEWTOWN-HOMETOWN-NARKELBAGAN-UNITECH-SAPURJI.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 14,
+      "routeNumber": "AC-4B",
+      "origin": "Joka",
+      "destination": "New Town",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Thakurpukur-Cancer Hospital-Kabardanga-Haridevpur-Karunamoyee-Tollygunge Metro-Rashbehari Xing.-Gariahat-Ruby-Chingrihata-SDF-College More-Technopolis.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 15,
+      "routeNumber": "AC-5",
+      "origin": "Garia",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "GARIA-RAIPUR CLUB-BAGHAJATIN-JADAVPUR-GOLPARK-GARIAHAT-R.B.AVE.-HAZRA-CHAKRABERIA-ELGIN-BIRLA TARAMONDAL-PARK ST.-ESPL.-BBD BAG-HOWRAH BRIDGE.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 16,
+      "routeNumber": "AC-6",
+      "origin": "Garia",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "HOWRAH STN.-HOWRAH BRIDGE EAST-B.B.D. BAG-ESPL.-PARK ST-ELGIN-HAZRA-RASHBEHARI AVE.-TOLLYGUNJ PHARI-T.T.DEPOT-RANI KUTHI-REGENT PARK-NAKTALA-GARIA.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 17,
+      "routeNumber": "AC-9",
+      "origin": "Jadavpore",
+      "destination": "Karunamoyee",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "AJOYNAGAR-RUBY-CHINGRIHATA-BELIAGHATA CON.-CENTRAL PARK",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 18,
+      "routeNumber": "AC-9B",
+      "origin": "Jadavpore",
+      "destination": "Eco Space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Sukanta Setu-Ajoynagar-E M Byepass-Sc. City-Chingrighata-SDF-College More-New Town-Narkel Bagan",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 19,
+      "routeNumber": "AC-12",
+      "origin": "New Town (Sapoorji)",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Narkel Bagan-Newtown-SDF-Chingrighata-SC City-Topsia-Exide-Esplanade-BBD Bag",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 20,
+      "routeNumber": "AC-12D",
+      "origin": "Joka",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "THAKURPUKUR-BEHALA-MOMINPUR-ZOO-PTS-RABINDRA SADAN-ESPLANADE-MISSION ROW XING-BBD BAG.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 21,
+      "routeNumber": "AC-14",
+      "origin": "Baruipur New Terminus",
+      "destination": "Karunamoyee (Salt Lake)",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Shibanipit-Baruipur/Padmapukur-Malancha Bazar-Harinavi-Mission Gate-Kamalgazi More-Dhalai Bridge-Patuli-Peerless Hospital-Ajay Nagar-Ruby-Sc. City-Metropolitan-KBKC More-Central Park.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 22,
+      "routeNumber": "AC-20",
+      "origin": "Santragachi",
+      "destination": "Barrackpore",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "PTS-Esplanade-CR Avenue-Shyambazar-BT Road-Dunlop-Sodpur-Titagarh.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 23,
+      "routeNumber": "AC-23A",
+      "origin": "Salt Lake Depot Gate",
+      "destination": "Rajchandrapur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Via: College More-New Town-Unitech-Eco Space-Aliah University-Daber More-ECO Park-City Centre II-Haldiram-Airport Gate No. 1-Belghoria Exp. Way-Dakshineswar-Ballyhalt.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 24,
+      "routeNumber": "AC-24",
+      "origin": "Patuli",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "RUBY-GARIAHAT-HAZRA-EXIDE-PARK STREET-ESPL.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 25,
+      "routeNumber": "AC-24A",
+      "origin": "Kamalgazi",
+      "destination": "Howrah Station",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 1
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dhalai Bridge-Patuli-Peerless Hospital-Ajay Nagar-Kalikapur-Ruby Hospital-Gariahat-Rashbehari Xing-Hazra Park-Rabindrasadan-Park Street-Esplanade-BBD Bag-Howrah Bridge East.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 26,
+      "routeNumber": "AC-30",
+      "origin": "Lake Town (Jaya Cinema)",
+      "destination": "Howrah Station",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "HUDCO/Ultadanga-Kankurgachi-Manicktala-Girish Park/C.R. Avn. Xing/M.G.Road Xing-Barrabazar.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 27,
+      "routeNumber": "AC-30S (IT Spl.)",
+      "origin": "Ultadanga",
+      "destination": "Sapoorji",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Kadapara/Beliaghata Xing-Chingrihata-SDF-College More-New Town Bus Terminus-Narkel Bagan-Unitech.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 28,
+      "routeNumber": "AC-31",
+      "origin": "Behala Chowrastha",
+      "destination": "Jadavpur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "James Long Sarani-Ramkrishna Ashram-Motilal Gupta Road-Siriti More-Karunamoyee-Lake Gardens.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 29,
+      "routeNumber": "AC-37",
+      "origin": "Garia",
+      "destination": "Barasat",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Patuli-Rubi Hospital-Science City-Chingrighata-HUDCO-V.I.P. Road-Airport-Doltala-Madhyamgram Chowrasta Xing-Hridaypur.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 30,
+      "routeNumber": "AC-37A",
+      "origin": "Garia",
+      "destination": "Air Port",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "GARIA-PATULI-PEERLESS-KALIKAPUR-RUBY-VIP BAZAR-S.CITY-CHINGRIGHATA-NICCO PARK-SASTHYABHAVAN-SDF-TECHNOPOLIS-NEW TOWN-HOME TOWN-NARKELBAGAN-ECO PARK-NABADIGANTA MORE-C.C-2-CHINAR PARK-AIRPORT GATE NO.1-AIRPORT GATE NO.3.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 31,
+      "routeNumber": "AC-38",
+      "origin": "Dum Dum 11A Stand",
+      "destination": "Karunamoyee",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Nager Bazar-Airport Gate No. 1-Chinar Park-Akhankha More-Eco Park-Jatragachi-New Town Central Stand-College More-Wipro.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 32,
+      "routeNumber": "AC-39",
+      "origin": "Howrah",
+      "destination": "Air Port",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "HOWRAH STN.-HOWRAH BRIDGE EAST-BBD BAG-ESPLANADE EAST-LALBAZAR-COLUTALA XING-M.G.RD.-GIRISH PARK-MANICKTALA-KANKURGACHI-ULTADANGA-LAKETOWN-BAGUIHATI-KAIKHALI-AIRPORT GATE NO.1.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 33,
+      "routeNumber": "AC-40",
+      "origin": "Airport Gate No. 1",
+      "destination": "Howrah Maidan",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Nager Bazar-Jessor Road-Laketown Xing.-Patipukur-Shyambazar-Girish Park-M.G. Road-Burrabazar-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 34,
+      "routeNumber": "AC-43",
+      "origin": "Golf Green",
+      "destination": "Air Port",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "GOLF GREEN-LAKE GARDENS-JADAVPUR P.S-SALIMPUR-SAPUIPARA-KALIKAPUR-RUBY-EM BYEPASS-SC CITY-CHINGRIHATA-NICCO PK-SWASTHA BHAVAN-COLLEGE MORE-TECHNOPOLIS-NEW TOWN-HOME TOWN-NARKEL BAGAN-C.C.2-KAIKHALI-AIRPORT GATE NO.1-AIRPORT GATE NO.3.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 35,
+      "routeNumber": "AC-47",
+      "origin": "Kundghat",
+      "destination": "Sapoorji",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Tollygunge Tram Depot-Rashbehari Xing-Gariahat-Ruby-Science City-Chingrighata-Swasthya Bhawan-SDF-New Town-Narkel Bagan-Unitech.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 36,
+      "routeNumber": "AC-50A",
+      "origin": "Garia",
+      "destination": "Rajchandrapur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Patuli-E.M. Bye Pass-Sc. City-Chingrighata-HUDCO-VIP Road-Kaikhali-Airport Gate No. 1-Durganagar-Belghoria Exp. Way-Dakshineswar-Ballyhalt.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 37,
+      "routeNumber": "AC-52",
+      "origin": "Amtala",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Pailan-Joka-Thakurpukur-Behala-Taratala Xing-Khidirpore-Carzon Park-BBD Bag.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 38,
+      "routeNumber": "C2A",
+      "origin": "Tollygunge",
+      "destination": "Ghatatkpukur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Tollygunge Phari-Rabindra Sarovar-Rashbehari-Deshapriya Park-Gariahat-Ballygunge Station-Kasba PS-Bosepukur-Ruby Hospital-VIP Bazar-Uttar Panchannagram-Science City-Chowbaga-Bantala Bazar-Leather Complex-Kantatala-Bhojerhat-Paglarhat-Borali Ghat-Nalmuri.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 39,
+      "routeNumber": "C7",
+      "origin": "Howrah",
+      "destination": "H M Ghosh College",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Barabazar-Dalhousie-Esplanade-Babughat-Princep Ghat-Hastings-Khidderpore-Babubazar-BNR More-Muduali-Kachhi sarab-Garden Reach-Ramnagar-Fatehpur.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 40,
+      "routeNumber": "C8",
+      "origin": "Barasat",
+      "destination": "Joka",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dackbanglow More-Madhyamgram-B.T. Colleg-Birati-Airport-Chinar Park-Eco Park-Narkelbagan-Newtown-Sec5-Chingrighata-Science City-Ruby-Rashbihari-Tollygunge-Kabardanga.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 41,
+      "routeNumber": "C23",
+      "origin": "Park Circus",
+      "destination": "Dankuni",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Science City-Chingrighata-SDF-Technopolis-Rabindra Tirtha-Nababpur-Chiner Park-Airport-Durganagar-Nimta-Dakshineswar-Bally Halt-Rajchandrapur.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 42,
+      "routeNumber": "C24",
+      "origin": "Rajabazar",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "College Street/MG Road-Central-Burrabazar.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 43,
+      "routeNumber": "C26",
+      "origin": "Baruipur",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Shibanipith-Baruipur Hospital-Baruipur Station-Padmapukur-Khasmallick-Harinavi-Rajpur Bazar-Narendrapur-Kamalgazi-Dhalai Bridge-Patuli More-Peerless Hospital-Hiland Park-Ajaynagar-EM Bypass-Mukundapur-Kalikapur-Ruby Hospital-VIP Bazar-Uttar Panchannagram-Science City-Topsia More-4no. Bridge-Chittaranjan Hospital-CIT Road-Moulali More-Esplanade-Dalhousie.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 44,
+      "routeNumber": "C28",
+      "origin": "Barrackpur",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Titagarh-Khardah-Sodepur Girja-Kamarhati-Rathtala More-Dunlop More-Bonhooghly-Tobin Road-Sinthee More-Chiria More-Shyambazar-Rajballavpara-Sovabazar-Girish Park-MG Road-Barabazar.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 45,
+      "routeNumber": "C29",
+      "origin": "Barrackpur",
+      "destination": "Barasat",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Barrackpore Chiria More-Barrackpore Station-Subhash Colony-Wireless More-Mohanpur-Debpukur-Chapuria-Mathrangi-Nilgunge-Rangapur-Kokapur-Jagannathpur-Barbaria.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 46,
+      "routeNumber": "C31",
+      "origin": "Karunamoyee",
+      "destination": "Bhattanagar",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "SDF-Technopolis-Rabindra Tirtha-Nababpur-Chiner Park-Airport-Durganagar-Nimta-Dakshineswar-Bally Ghat-Belurmath.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 47,
+      "routeNumber": "C36",
+      "origin": "Rajabazar",
+      "destination": "Hanskhali",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 2
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Esplanade-Rabindra Sadan/PTS-Toll Tax/College ghat-D. Sekh Lane.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 48,
+      "routeNumber": "C37",
+      "origin": "Amtala",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Bishnupur-Khariberia-Bhasha 14no.-Pailan-Joka Bridge-Thakurpukur-Shilpara-Sakher Bazar-Behala-Majherhat-Mominpore-Ekbalpur-Khidderpore-Hastings-Esplanade-Dalhousie.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 49,
+      "routeNumber": "C42",
+      "origin": "Ganganagar",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "BT College-Mickelnagar-Birati-Airport 1 No. Gate-Kaikhali-Baguiati-Kestopur-Laketown-Ultadanga-Kankurgachi-Maniktala-Rajabazar-Sealdha-Bank of India-Bowbazar-Central Avenue-BBD Bag/GPO-Stand Road.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 50,
+      "routeNumber": "C43",
+      "origin": "Habra",
+      "destination": "Garia",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ashoknagar-Guma-Bira-Duttapukur-Barasat-Madhyamgram-Airport 1no-Chinar Park-Eco Park-Narkelbagan-Newtown-Sec5-Chingrighata-Science City-Ruby-Ajaynagar-Peerless-Patuli.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 51,
+      "routeNumber": "C46",
+      "origin": "Baruipur",
+      "destination": "Nabanna",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Hastings/Watgangemore-Taratala-Behala Tram Depot-Sakherbajar-3A Bus Stand-Pilan-Kheriberia-Amtala-Rajarhat-Tahelarampur bazar-Amratal-Magurkhali Bridge-Dhamua-Basundharia-Suryapur-Ranabelia ghat.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 52,
+      "routeNumber": "C48",
+      "origin": "Barasat/Ecospace",
+      "destination": "Baruipur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Madhyamgram-Airport 1 No.-Chinar Park-Eco Park-Aliah-Ecospace-Narkelbagan-Newtown-Sector 5-Chingrighata-Science City-Ruby-Ajaynagar-Peerless-Patuli-Garia-Narendrapur-Harinavi-Padmapukur.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 53,
+      "routeNumber": "D17",
+      "origin": "Garia",
+      "destination": "KWIC",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Jadavpur-Anwar Shah Road-Hazra Crossing-Rabindra Sadan/PTS-Toll Tax/Carryroad-Belepole-Santragachi-Kona Express/NH6-Salap.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 54,
+      "routeNumber": "D1A",
+      "origin": "Barasat",
+      "destination": "Tollygunge",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dackbanglow More-Madhyamgram-B.T. College-Airport-Baguiati-Birati-Kestopur-Laketown-Ultadanga-EM Bypass-Belaghata-Chinghreeghata-Science City-Ruby-Gariahat-Rashbihari.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 55,
+      "routeNumber": "E-1",
+      "origin": "Jadavpore",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Jadavpur-Dhakuria-Golpark-Lake Kali Bari-RB Avenue-Hazra-Elgin-Rabindra Sadan-Park St.-Esplanade-B.B.D.Bag-Howrah.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 56,
+      "routeNumber": "E-4",
+      "origin": "Parnasree",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Parnasree-Taratala Xing-Mominpur-Khiderpur-Casurina Ave.-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 57,
+      "routeNumber": "E-32",
+      "origin": "Neilgunj",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Nilgunge Depot-Mohanpur-Lalkuthi-BKP/Chiriamore-Talpukur-Titagarh P.S.-Khardha-Sukchar Monument-Panihati-Kamarhati-Rathtala-Dunlop-Sinthi More-Shyambazar-Gray St.-Vivekananda Rd.-MG Rd.-Satya Narayan Park-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 58,
+      "routeNumber": "E36",
+      "origin": "Habra",
+      "destination": "Santragachi",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ashoknagar-Guma-Bira-Duttapukur-Barasat-Dackbanglow More-Madhyamgram-B.T. College-Mickel Nagar-Airport 1 no.-Baguiati-Kestopur-Laketown-Ultadanga-Kankugachi-Maniktala-Girish Park-LalBazar-Esplanade-Rabinrasadan/PTS-Toll Tax/Carry Road-Belepore.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 59,
+      "routeNumber": "E 36 Spl",
+      "origin": "Barasat",
+      "destination": "Santragachi",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dackbanglow More-Madhyamgram-B.T. College-Birati-Airport-Baguiati-Kestopur-Laketown-Ultadanga-Kankugachi-Maniktala-Girish Park-LalBazar-Esplanade-PTS-Carryroad-Belepole.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 60,
+      "routeNumber": "E 37A",
+      "origin": "Barasat",
+      "destination": "Esplanade",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dackbanglow More-Madhyamgram-B.T. College-Birati-Airport-Baguiati-Kestopur-Laketown-Ultadanga-Kankugachi-Maniktala-Girish Park-LalBazar.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 61,
+      "routeNumber": "E43A",
+      "origin": "Howrah",
+      "destination": "Bhebia",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dalhousie-Esplanade-Moulali More-Park Circus-Topsia More-Science City-Bantala-Katatala-Karidanga-Bhojerhat-Paglahat-Baralighat-Ghatakpukur-Chandipur-Bhushighata-Bamanpukur-Minakhan-Joypur-Malancha-Chaital-Battala-Nimchabari.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 62,
+      "routeNumber": "E75",
+      "origin": "Barasat",
+      "destination": "Baruipur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dackbalglow More-Madhyamgram-B.T. College-Mickel Nagar-Birati-Airport-Chinar Park-Eco Park-Narkelbagan-Newtown-Sec5-Chingrighata-Science City-Bantala-Kantala-Karaidanga-Bhojerhat-Paglahat-Baralighat-Ghatakpukur-Bodra-Champahati.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 63,
+      "routeNumber": "E77",
+      "origin": "Esplanade",
+      "destination": "Sukanta Park",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 3
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Rabindra Sadan/PTS-Toll Tax/Carry Road-Belepole-Santragachi-NH-6 Crossing-Salap More-Makardaha-Domjur-Rajapur-Dakshinbari-Bargachia-Kalitala bazar-Ichanagari-Jagatballavpur-Dilakhash.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 64,
+      "routeNumber": "EB1",
+      "origin": "Nabanna",
+      "destination": "Newtown",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Mandirtala-Vidyasagar Setu-PTS More-Rabindra Sadan-Minto Park-Beckbagan-Park Circus-Science City-Chingrighata-Wipro More-College More-DLF 1.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 65,
+      "routeNumber": "EB3",
+      "origin": "Tollygunge",
+      "destination": "Eco space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Rashbehari-Deshapriya Park-Gariahat-Ruby Hospital-Science City-Mathpukur-Chingrighata-Nicco Park-Wipro More-SDF More-College More-DLF 1-Newtown-Axis Mall-Narkelbagan-Unitech Gate 2-DLF 2.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 66,
+      "routeNumber": "EB-12",
+      "origin": "Barasat",
+      "destination": "Sapoorji",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Via: Hridaypur-Madhyamgram Chowrasta-New Barrackpur B.T. College-Bankra More-Airport Gate 1-City Centre II-Eco Park-Aliah University-Eco Space-Adibasi Bhavan.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 67,
+      "routeNumber": "EB-14",
+      "origin": "Santragachi",
+      "destination": "Eco Space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Via: Betore More-Mandirtala-Toll Plaza-P.T.S.-Rabindra Sadan-Beckbagan-Topsia Road Xing-Sc. City-Chingrihata-Nicco Park-Swastha Bhawan-College More-Technopolish-New Town-Narkelbagan-Unitech.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 68,
+      "routeNumber": "M-7B",
+      "origin": "Shibrampur",
+      "destination": "Howrah Station",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Bakultala-Behala Chowrastha-Raja Rammohan Roy Rd.-Karunamoyee-Tollygunge Metro-Rashbehari Xing-Exide-Park Street-Esplanade-Mission Row Xing/BBD Bag.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 69,
+      "routeNumber": "M-7C",
+      "origin": "Sasthir More",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Sasthir More-Bakultala-Chowrasta-Manton-Behala P.S.-Taratala Xing-Mominpur-Kidderpore-Casurina Ave.-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 70,
+      "routeNumber": "M-7D",
+      "origin": "Sonamukhi Bazar",
+      "destination": "Kankurgachi",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Sonamukhi Bazar-Sarsuna-Behala Chowrasta-Behala Tram Depot-Taratala Xing-Mint-Mominpur-Gopalnagar-Hazra-Elgin-Park Street-Esplanade-S.C. Mallick Square-Moulali-Sealdah-Canal Bridge (East)-Rashmoni Bazar-Beliaghata/CIT Rd. Xing-Phool Bagan-Kankurgachi.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 71,
+      "routeNumber": "M-7E",
+      "origin": "Bagpota",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Bagpota-Kestor More-Sarsuna-Behala-Taratala Xing-Mominpore-Khidirpore-Casurina Ave.-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 72,
+      "routeNumber": "M-7K",
+      "origin": "Khudiram Park (Sarsuna)",
+      "destination": "Sealdah (Rajabazar T.D.)",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Sarsuna-Behala Chowrastha-Panchanantala-Muchipara Xing-Karunamoyee-Tollygunge Metro Stn.-Rashbehari Avn.-Park Street-Esplanade-Moulali.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 73,
+      "routeNumber": "M-14",
+      "origin": "Behala",
+      "destination": "New Town",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Roy Bahadur Road-Burashibtala Main Road-New Alipore Petrol Pump-Chetla-Rashbehari Xing-Gariahat-Ruby-Science City-Chingrihata-SDF-College More-New Town.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 74,
+      "routeNumber": "M-24",
+      "origin": "Shibtala Math",
+      "destination": "Howrah Station",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "C.I.T. Road Xing-Ananda Palit-Moulali-Sealdah-M.G. Road-College Street Xing-Burrabazar.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 75,
+      "routeNumber": "MIDI - 1",
+      "origin": "Howrah Maidan",
+      "destination": "Rajabazar Tram Depot",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Howrah Station-Bura Bazar-Chitpur Crossing-M.G. Road Xing-College Street-Sealdah.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 76,
+      "routeNumber": "S-2",
+      "origin": "Kundghat",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "partially_mapped_using_existing_stop_registry",
+      "roadGeometryStatus": "not_yet_generated",
+      "notes": [],
+      "publishedStoppagesTranscription": "Kundghat-Chandi Ghosh Rd.-Tollygunge Tram Depot-Tollygunge Phari-Rashbehari Ave.-Hazra-Elgin-Espl.-B.B.D. Bag.-Howrah Bridge East-Howrah Bridge.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "existing_application_route_reviewed_against_register"
+    },
+    {
+      "registerEntry": 77,
+      "routeNumber": "S-3A",
+      "origin": "Thakurpukur",
+      "destination": "Sealdah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Thakurpukur 3A Bus Stand-Thakurpukur Bazar-Silpara-Chourasta-Menton-Behala Tram Depot-Taratala More-Mouminpur-Khidirpore-Water Gate-Espl-BBD Bag-B.B. Ganguly St.-Sealdah.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 78,
+      "routeNumber": "S-3B",
+      "origin": "Behala",
+      "destination": "Kankurgachi",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Behala-Taratala More-Mominpur-Khidirpur-Water Gate-Esplanade-BBD Bag-B.B. Ganguli St.-Sealdah-Rajabazar-Phoolbagan-Kankurgachi.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 79,
+      "routeNumber": "S-3W",
+      "origin": "Joka",
+      "destination": "Eco Space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Joka-Thakurpukur 3A Stand-Thakurpukur Bazar-Sakher Bazar-Behala Chorasta-Behala Tram Depot-Taratala Xing-New Alipore-Chetla-RB Av. Xing-Gariahat-Kasba P.S.-Ruby-VIP Bazar-Science City-Chingrighata-Sukanta Nagar-Nicco Park-SDF-College More-Technopolis-New Town-Home Town-Narkel Bagan-Eco Space-Aliah University.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 80,
+      "routeNumber": "S-4",
+      "origin": "Parnashree",
+      "destination": "Karunamoyee",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Taratala Xing-Tollygunge Phari-Rashbehari-Gariahat-Kasba Depot Gate-VIP Bazar-Science City-Chingri Ghata-HUDCO-PNB/Quality.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 81,
+      "routeNumber": "S-4C",
+      "origin": "Haridebpur",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Haridevpur-Karunamoyee-Tollygunge Tram Depot-Tollygunge Phari-Rashbehari Avenue Xing-Hazra-Rabindra Sadan-Park Street-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 82,
+      "routeNumber": "S-4D",
+      "origin": "Parnashri",
+      "destination": "Eco Space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Parnasree-Taratala Xing-New Alipore-P.A. Shah Rd.-Lords Beckary-Jadavpur P.S.-Sapuipara-Kalikapur-Ruby Hospital-E.M. Byepass-Science City-Chingrihata-Nicco Park-SDF-Technopolis-New Town Bus Stand-Home Town-Narkel Bagan.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 83,
+      "routeNumber": "S-5",
+      "origin": "Garia",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Garia-Ganguli Bagan-Baghajatin-Jadavpur-Dhakuria-Golpark-S.Ave-D.Park-R.B.Ave-Hazra-Elgin Rd.-Park Street-Espl-BBD Bag-Burra Bazar-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 84,
+      "routeNumber": "S-7",
+      "origin": "Garia",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Garia-Naktala-Regent Park-Ranikuthi-Tollygunge T. Depot-Tollygunge Phari-Rashbehari Ave.-Hazra-Elgin-Park St.-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 85,
+      "routeNumber": "S-9",
+      "origin": "Jadavpore",
+      "destination": "Karunamoyee",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Jadavpore-Sukanta Setu-Santoshpur-Ruby Hospital-VIP Nagar-Science City-Metropolitan Housing Estate-EM Bypass Connector-KBKC More-Central Park-Karunamoyee.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 86,
+      "routeNumber": "S-9A",
+      "origin": "Dunlop",
+      "destination": "Ballygunge",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 4
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dunlop-Tobin Rd.-Sinthi More-Chiriamore-Shyambazar-Grey St.-Vivekananda Rd.-M.G. Road-Colutala St.-C.R. Ave.-BBD Bag-Espl.-Park Street-Hazra-Rashbehari Ave.-Deshapriya Park-Gariahat-Ballygunge Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 87,
+      "routeNumber": "S-9C",
+      "origin": "Kamalgazi",
+      "destination": "Eco Space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Patuli-Peerless Hospital-Ajoy Nagar-Kalikapur-Ruby Xing-V.I.P. Bazar-Science City-Metropolitan-Chingrighata-NICCO Park-Swastha Bhawan-College More/SDF-Philips/Technopolis-New Town/DLF-Home Town-Narkel Bagan-Tata Medical Centre.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 88,
+      "routeNumber": "S-10",
+      "origin": "Airport",
+      "destination": "Nabanna",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Airport 3 no. gate-Airport 1 No. gate-Central Jail-Nager Bazar-Dum Dum Stn.-Chiria More-Paikpara Xing-Shyam Bazar-Grey Street-Vivekananda Rd.-M.G. Road-Colutala Street-B.B. Ganguly Xing-Esplanade-Mayo Rd.-PTS-Toll Plaza-Nabanna.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 89,
+      "routeNumber": "S-10A",
+      "origin": "Ballygunge",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ballygunge Stn.-Gariahat-Deshapriya Park-RB Avenue-Hazra-Elgin-Parkstreet-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 90,
+      "routeNumber": "S-11",
+      "origin": "Neilgunj",
+      "destination": "Esplanade",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Nilgunge Depot-Mohanpur-Lalkuthi-BKP Chiriamore-Talpukur-Titagarh P.S.-Khardha-Panihati-Rathtala-Dunlop-Sinthi More-Shyambazar-Gray St.-Vivekananda Rd.-MG Rd.-Kalutala-BB Ganguly St.-Esplanade.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 91,
+      "routeNumber": "S-12",
+      "origin": "New Town",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "SLD Gate-Weble House-Nicco Park-Chinrighata-EM Bypass-Ranirashmoni Bazar-Sealdah-Moulali-S. Mullick Sq.-Esplanade-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 92,
+      "routeNumber": "S-12D",
+      "origin": "Thakurpukur",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Thakurpukur 3A Bus Stand-Thakurpukur Bazar-Silpara-Chowrasta-Menton-Khiddirpor-Casurina Ave.-Espl.-BBD Bag-Howrah Bridge East-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 93,
+      "routeNumber": "S-12E",
+      "origin": "Howrah Station",
+      "destination": "Hiland Willow/Picnic Park",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "BBD Bag-Esplanade-Subodh Mallick Square-Moulali-Sealdah-Cannel Bridge-Rashmoni Bazar-Beliaghata Xing/Paribesh Bhavan-K.B.K.C.-Panchayat Bhawa-Tank No. 16-Techno India-Technopolis-New Town-Narkelbagan-Eco Space-Aliah University-Malanch More.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 94,
+      "routeNumber": "S-14",
+      "origin": "Garia",
+      "destination": "Karunamoyee",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dinobandhu Andrews College-Patuli-Peerless-Ajoy Nagar-Kaikhali-Ruby-VIP Bazar-Science City-Metropolitan-Bldg. More-KBKC More-Central Park.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 95,
+      "routeNumber": "S-16",
+      "origin": "Thakurpukur",
+      "destination": "Salt Lake",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Thakurpukur 3A Bus Stand-Thakurpukur Bazar-Silpara-Chowrasta-Menton-Behala Tram Depot-Taratala More-Mominpore-Khiddirpor-Water Gate-Espl-Subodh Mullick Square-Moulali-Sealdah-Rajabazar-Manicktala-Kankurgachi-Hudco-PNB-C.A. Island-Labony-Seva Hospital-Baisaki-Bhavan-Karunamoyee.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 96,
+      "routeNumber": "S-17A",
+      "origin": "Ariadaha",
+      "destination": "Kundghat",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ariadaha-Dakshineswar-Alambazar-Bonhooghly-Baghajatin Rd.-Baranagar Bazar-Bibir Bazar-Cossipur-Bag Bazar-Sovabazar-M.G. Road Jn.-Colutala St.-B.B. Ganguly St.-B.B.D. Bag-Espl.-Parkstreet-Elgin Rd.-Hazra Rd.-R.B. Ave.-Tollygunge Phari-Tollygunge Tram Depot-Chandi Ghosh-Kudghat.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 97,
+      "routeNumber": "S-21",
+      "origin": "Garia",
+      "destination": "Baghbazar",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Bagbazar-Shyambazar-Khanna-HUDCO-EM Bypass-Ruby-Kalikapur-Ajoynagar-Pearless Hospital-Patuli P.S.-Garia.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 98,
+      "routeNumber": "S-22",
+      "origin": "Karunamoyee",
+      "destination": "Sakuntala Park",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Sakuntala Park-Raidighi-Bakultala-Nutan Para-Behala Chowrasta-Manton-Behala P.S.-Taratala Xing-New Alipore-Chetla-R.B. Ave.-Gariahat-Kasba P.S.-Rubi-Science City-Chingrighata-Sukanta Nagar-Nicco Park-SDF-College More-WIPRO Xing-Karunamoyee.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 99,
+      "routeNumber": "S-23A",
+      "origin": "Rajchandrapur",
+      "destination": "Karunamoyee",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ballyhalt-Balikhal-Nimtala-Dakshineswar-Dunlop-Durganagar-Sreenagar/3 No. Gate-Airport Gate No. 1-Chinar Park-City Center-Nabadiganta More-Eco Park-Narkel Bagan-New Town Central Stand-Technopolis-College More/SDF-Nicco Park-SLD.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 100,
+      "routeNumber": "S-24",
+      "origin": "Kamalgazi",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Patuli-Arabinda Pally-Peerless Hospital-Ajoynagar-Kalikapur-Ruby-Panchanan Gram-EM Bypass-Topsia Rd. Xing-Lohapoll-Middle Rd.-Moulali-S.N. Banarjee Rd.-Esplanade-BBD Bag-Burra Bazar-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 101,
+      "routeNumber": "S-24N",
+      "origin": "Patuli",
+      "destination": "Nabanna",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Patuli-Arabinda Pally-Peerless Hospital-Ajoynagar-Kalikapur-Ruby-Panchanan Gram-EM Bypass-Topsia Rd. Xing-Lohapoll-Middle Rd.-Moulali-S.N. Banarjee Rd.-Esplanade-Rabindra Sadan-PTS-Nabanna.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 102,
+      "routeNumber": "S-30 (IT. Spl.)",
+      "origin": "Ultadanga",
+      "destination": "Eco Space",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ultadanga 15 No. Bus Stand-Kadapara-Chingrighata-Nicco Park-SDF-College More-Technopolis-New Town Bus Stand-Hidco Bhavan/Narkel Bagan-Tata Medical Centre-Eco Space.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 103,
+      "routeNumber": "S-30A",
+      "origin": "Ultadanga - Salt Lake - Ultadanga",
+      "destination": "Circuitous Service",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Ultadanga 15 No. Bus Stand-HUDCO-PNB-C.A. Island-City Centre I-4 No. Tank/Ramkrishna Mission-C.G.O. Complex-Purta Bhawan/Unnayan Bhawan-Karunamoyee-WIPRO-Lock Gate-Technopolis-Philips/R.S. Software-College More-SDG-NICCO Park-Police Camp/G.D. Island-Falguni-Vidyasagar Island-C.A. Island-PNB-HUDCO-Ultadanga 15 No. Bus Stand.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 104,
+      "routeNumber": "S-31",
+      "origin": "Jadavpore",
+      "destination": "Jadavpur",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 5
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Janakalyan Chowrastha-James Long Sarani-Ramkrishna Ashram-Motilal Gupta Rd.-Siriti More-Karunamoyee-D.P. Sasmal Rd.-Lake Gardens-Jadavpur.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 105,
+      "routeNumber": "S-32",
+      "origin": "Barrackpore",
+      "destination": "Howrah",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 6
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Barrackpore Court-Barrackpore College-Barrackpore Chiriamore-Talpukur-Titagarh P.S.-Khardha Bazar-Sukchar Monument-Panihati-Kamarhati-Rathtala-Dunlop Bridge-Tobin Rd.-Sinthi More-Chiria More-Shyambazar-Grey St.-Vivekananda Rd.-Rabindra Sarani-Howrah Bridge-Howrah Stn.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 106,
+      "routeNumber": "S-32A",
+      "origin": "Dunlop",
+      "destination": "Howrah Station",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 6
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Dakshineswar-Vivekananda Bridge-Bally Bazar/Municipality-Belur Math-Liluah-Salkia Chowrastha-Howrah Maidan-Howrah Station.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    },
+    {
+      "registerEntry": 107,
+      "routeNumber": "S-34B",
+      "origin": "Barrackpore Court",
+      "destination": "W. B. State University (Barasat)",
+      "source": {
+        "url": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+        "pageNumber": 6
+      },
+      "recordStatus": "transcribed_pending_visual_qa",
+      "operatingStatus": "unverified",
+      "stopGeocodingStatus": "pending",
+      "roadGeometryStatus": "pending_verified_stop_coordinates",
+      "notes": [],
+      "publishedStoppagesTranscription": "Chiria More-Lalkuthi-Mohanpur-Nilgunge Bazar-Kazibari More-Narayanpur More.",
+      "transcriptionNote": "Transcribed from the official register text extraction; punctuation/spacing may be normalized. Compare against the rendered PDF before treating each stop spelling or sequence as final.",
+      "routeActivationStatus": "not_activated_until_stop_and_geometry_review"
+    }
+  ],
+  "transcriptionStatus": "Initial transcription complete; visual QA against all six rendered PDF pages is still required."
+}

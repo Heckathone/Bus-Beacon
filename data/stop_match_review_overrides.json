@@ -1,0 +1,829 @@
+{
+  "datasetVersion": "2026-12-phase2b-manual-review-seed",
+  "sourceDatasetVersion": "2026-12-phase2-draft",
+  "policy": "Preserve prior human-review queue candidates as suggestions only; never auto-link them.",
+  "items": [
+    {
+      "normalizedLabel": "airport gate no 3",
+      "candidateExistingStops": [
+        {
+          "stopId": "airport-gate-1",
+          "name": "Airport Gate No. 1",
+          "similarity": 0.941
+        },
+        {
+          "stopId": "airport-gate-1",
+          "name": "Airport Gate No. 1",
+          "similarity": 0.839
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "alambazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "lalbazar",
+          "name": "Lalbazar",
+          "similarity": 0.824
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "amratal",
+      "candidateExistingStops": [
+        {
+          "stopId": "taratala",
+          "name": "Taratala Crossing",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "anwar shah road",
+      "candidateExistingStops": [
+        {
+          "stopId": "prince-anwar-shah",
+          "name": "Prince Anwar Shah Road",
+          "similarity": 0.811
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "bag bazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "nager-bazar",
+          "name": "Nager Bazar",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "baghajatin rd",
+      "candidateExistingStops": [
+        {
+          "stopId": "baghajatin",
+          "name": "Baghajatin",
+          "similarity": 0.87
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "baguihati",
+      "candidateExistingStops": [
+        {
+          "stopId": "baguiati",
+          "name": "Baguiati",
+          "similarity": 0.941
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "barabazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "barabazar",
+          "name": "Burrabazar",
+          "similarity": 0.842
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "barrabazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "barabazar",
+          "name": "Burrabazar",
+          "similarity": 0.9
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "bbd bag",
+      "candidateExistingStops": [
+        {
+          "stopId": "bbd-bag",
+          "name": "B.B.D. Bag (Dalhousie)",
+          "similarity": 0.875
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "bura bazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "barabazar",
+          "name": "Burrabazar",
+          "similarity": 0.9
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "burra bazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "barabazar",
+          "name": "Burrabazar",
+          "similarity": 0.952
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "chinghreeghata",
+      "candidateExistingStops": [
+        {
+          "stopId": "chingrighata",
+          "name": "Chingrighata",
+          "similarity": 0.846
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "chingri ghata",
+      "candidateExistingStops": [
+        {
+          "stopId": "chingrighata",
+          "name": "Chingrighata",
+          "similarity": 0.96
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "chingrihata",
+      "candidateExistingStops": [
+        {
+          "stopId": "chingrighata",
+          "name": "Chingrighata",
+          "similarity": 0.957
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "chinrighata",
+      "candidateExistingStops": [
+        {
+          "stopId": "chingrighata",
+          "name": "Chingrighata",
+          "similarity": 0.957
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "elgin rd",
+      "candidateExistingStops": [
+        {
+          "stopId": "elgin",
+          "name": "Elgin Road",
+          "similarity": 0.889
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "esplanade east",
+      "candidateExistingStops": [
+        {
+          "stopId": "esplanade",
+          "name": "Esplanade (Dharmatala)",
+          "similarity": 0.783
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "habra",
+      "candidateExistingStops": [
+        {
+          "stopId": "hazra",
+          "name": "Hazra More",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "hestings",
+      "candidateExistingStops": [
+        {
+          "stopId": "hastings",
+          "name": "Hastings",
+          "similarity": 0.875
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "howrah bridge east barabazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "howrah-bridge-east",
+          "name": "Howrah Bridge East",
+          "similarity": 0.783
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "howrah bridge south",
+      "candidateExistingStops": [
+        {
+          "stopId": "howrah-bridge-east",
+          "name": "Howrah Bridge East",
+          "similarity": 0.865
+        },
+        {
+          "stopId": "howrah-bridge-east",
+          "name": "Howrah Bridge East",
+          "similarity": 0.812
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "howrah stn",
+      "candidateExistingStops": [
+        {
+          "stopId": "howrah-station",
+          "name": "Howrah Station",
+          "similarity": 0.833
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "jadavpore",
+      "candidateExistingStops": [
+        {
+          "stopId": "jadavpur",
+          "name": "Jadavpur (8B)",
+          "similarity": 0.824
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "kankugachi",
+      "candidateExistingStops": [
+        {
+          "stopId": "kankurgachi",
+          "name": "Kankurgachi",
+          "similarity": 0.952
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "khidderpur",
+      "candidateExistingStops": [
+        {
+          "stopId": "khidirpur",
+          "name": "Khidirpur",
+          "similarity": 0.842
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "khiddirpor",
+      "candidateExistingStops": [
+        {
+          "stopId": "khidirpur",
+          "name": "Khidirpur",
+          "similarity": 0.842
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "khiddirpur",
+      "candidateExistingStops": [
+        {
+          "stopId": "khidirpur",
+          "name": "Khidirpur",
+          "similarity": 0.947
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "khiderpur",
+      "candidateExistingStops": [
+        {
+          "stopId": "khidirpur",
+          "name": "Khidirpur",
+          "similarity": 0.889
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "khidirpor",
+      "candidateExistingStops": [
+        {
+          "stopId": "khidirpur",
+          "name": "Khidirpur",
+          "similarity": 0.889
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "khidirpore",
+      "candidateExistingStops": [
+        {
+          "stopId": "khidirpur",
+          "name": "Khidirpur",
+          "similarity": 0.842
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "kundghat",
+      "candidateExistingStops": [
+        {
+          "stopId": "kudghat",
+          "name": "Kudghat (Kundghat)",
+          "similarity": 0.933
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "lake town xing",
+      "candidateExistingStops": [
+        {
+          "stopId": "lake-town",
+          "name": "Lake Town Crossing",
+          "similarity": 0.812
+        },
+        {
+          "stopId": "lake-town",
+          "name": "Lake Town Crossing",
+          "similarity": 0.783
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "laketown",
+      "candidateExistingStops": [
+        {
+          "stopId": "lake-town",
+          "name": "Lake Town Crossing",
+          "similarity": 0.941
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "m g rd",
+      "candidateExistingStops": [
+        {
+          "stopId": "mg-road",
+          "name": "M.G. Road Crossing",
+          "similarity": 0.857
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "m g road jn",
+      "candidateExistingStops": [
+        {
+          "stopId": "mg-road",
+          "name": "M.G. Road Crossing",
+          "similarity": 0.842
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "m g road xing",
+      "candidateExistingStops": [
+        {
+          "stopId": "mg-road",
+          "name": "M.G. Road Crossing",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "madhyamgram chowrasta xing",
+      "candidateExistingStops": [
+        {
+          "stopId": "madhyamgram",
+          "name": "Madhyamgram Chowrasta",
+          "similarity": 0.894
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "mandirtala",
+      "candidateExistingStops": [
+        {
+          "stopId": "manicktala",
+          "name": "Manicktala",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "maniktala",
+      "candidateExistingStops": [
+        {
+          "stopId": "manicktala",
+          "name": "Manicktala",
+          "similarity": 0.947
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "mg road",
+      "candidateExistingStops": [
+        {
+          "stopId": "mg-road",
+          "name": "M.G. Road Crossing",
+          "similarity": 0.933
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "mominpor",
+      "candidateExistingStops": [
+        {
+          "stopId": "mominpur",
+          "name": "Mominpur",
+          "similarity": 0.875
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "mominpore",
+      "candidateExistingStops": [
+        {
+          "stopId": "mominpur",
+          "name": "Mominpur",
+          "similarity": 0.824
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "mouminpur",
+      "candidateExistingStops": [
+        {
+          "stopId": "mominpur",
+          "name": "Mominpur",
+          "similarity": 0.941
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "narkelbagan",
+      "candidateExistingStops": [
+        {
+          "stopId": "narkel-bagan",
+          "name": "Narkel Bagan",
+          "similarity": 0.957
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "new town dlf",
+      "candidateExistingStops": [
+        {
+          "stopId": "newtown",
+          "name": "New Town",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "newtown",
+      "candidateExistingStops": [
+        {
+          "stopId": "newtown",
+          "name": "New Town",
+          "similarity": 0.933
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "nilgunge depot",
+      "candidateExistingStops": [
+        {
+          "stopId": "tollygunge-tram-depot",
+          "name": "Tollygunge Tram Depot",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "p a sha rd",
+      "candidateExistingStops": [
+        {
+          "stopId": "prince-anwar-shah",
+          "name": "Prince Anwar Shah Road",
+          "similarity": 0.952
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "parkstreet",
+      "candidateExistingStops": [
+        {
+          "stopId": "park-street",
+          "name": "Park Street",
+          "similarity": 0.952
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "parnashree",
+      "candidateExistingStops": [
+        {
+          "stopId": "parnasree",
+          "name": "Parnasree",
+          "similarity": 0.947
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "prince a saha rd",
+      "candidateExistingStops": [
+        {
+          "stopId": "prince-anwar-shah",
+          "name": "Prince Anwar Shah Road",
+          "similarity": 0.789
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rabindra sadan pts",
+      "candidateExistingStops": [
+        {
+          "stopId": "rabindra-sadan",
+          "name": "Rabindra Sadan",
+          "similarity": 0.875
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rabindra sarani",
+      "candidateExistingStops": [
+        {
+          "stopId": "rabindra-sadan",
+          "name": "Rabindra Sadan",
+          "similarity": 0.897
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rabindra sarovar",
+      "candidateExistingStops": [
+        {
+          "stopId": "rabindra-sadan",
+          "name": "Rabindra Sadan",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rabindrasadan",
+      "candidateExistingStops": [
+        {
+          "stopId": "rabindra-sadan",
+          "name": "Rabindra Sadan",
+          "similarity": 0.963
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rabinrasadan pts",
+      "candidateExistingStops": [
+        {
+          "stopId": "rabindra-sadan",
+          "name": "Rabindra Sadan",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rashbehari ave",
+      "candidateExistingStops": [
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.903
+        },
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.833
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rashbehari avenue xing",
+      "candidateExistingStops": [
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.872
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rashbehari avn",
+      "candidateExistingStops": [
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.903
+        },
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.833
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rashbehari xing",
+      "candidateExistingStops": [
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "rashbihari",
+      "candidateExistingStops": [
+        {
+          "stopId": "rashbehari",
+          "name": "Rashbehari Avenue",
+          "similarity": 0.9
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "sakher bazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "nager-bazar",
+          "name": "Nager Bazar",
+          "similarity": 0.783
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "sapurji",
+      "candidateExistingStops": [
+        {
+          "stopId": "newtown-sapoorji",
+          "name": "New Town (Sapoorji)",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "shyam bazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "shyambazar",
+          "name": "Shyambazar",
+          "similarity": 0.952
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "siriti more",
+      "candidateExistingStops": [
+        {
+          "stopId": "birati",
+          "name": "Birati More",
+          "similarity": 0.818
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "taratala xing",
+      "candidateExistingStops": [
+        {
+          "stopId": "taratala",
+          "name": "Taratala Crossing",
+          "similarity": 0.8
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "thakurpukur 3a",
+      "candidateExistingStops": [
+        {
+          "stopId": "thakurpukur",
+          "name": "Thakurpukur",
+          "similarity": 0.88
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "thakurpukur bazar",
+      "candidateExistingStops": [
+        {
+          "stopId": "thakurpukur",
+          "name": "Thakurpukur",
+          "similarity": 0.786
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "tollygunge metro",
+      "candidateExistingStops": [
+        {
+          "stopId": "tollygunge-tram-depot",
+          "name": "Tollygunge Tram Depot",
+          "similarity": 0.812
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "tollygunge t depot",
+      "candidateExistingStops": [
+        {
+          "stopId": "tollygunge-tram-depot",
+          "name": "Tollygunge Tram Depot",
+          "similarity": 0.941
+        },
+        {
+          "stopId": "tollygunge-tram-depot",
+          "name": "Tollygunge Tram Depot",
+          "similarity": 0.923
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    },
+    {
+      "normalizedLabel": "tollygunj phari",
+      "candidateExistingStops": [
+        {
+          "stopId": "tollygunge-phari",
+          "name": "Tollygunge Phari",
+          "similarity": 0.903
+        }
+      ],
+      "reviewNote": "Carried forward from Phase 2 fuzzy-match suggestions. Suggestions are not confirmed aliases; human verification required."
+    }
+  ]
+}

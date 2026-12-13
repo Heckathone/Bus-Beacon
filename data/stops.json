@@ -1,0 +1,666 @@
+{
+  "datasetVersion": 1,
+  "note": "Snapshot of the existing application stop registry. Coordinates retain their existing per-stop provenance and verification flags; do not assume every route-register stop is represented.",
+  "stops": [
+    {
+      "id": "howrah-station",
+      "name": "Howrah Station",
+      "shortName": "Howrah",
+      "area": "Central Rail Terminal",
+      "coords": [
+        22.583048,
+        88.340728
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "howrah-maidan",
+      "name": "Howrah Maidan",
+      "shortName": "Howrah Maidan",
+      "area": "Howrah Terminus",
+      "coords": [
+        22.583874,
+        88.334025
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "howrah-bridge-east",
+      "name": "Howrah Bridge East",
+      "shortName": "Howrah Bridge",
+      "area": "River Crossing East",
+      "coords": [
+        22.585053,
+        88.346976
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "bbd-bag",
+      "name": "B.B.D. Bag (Dalhousie)",
+      "shortName": "B.B.D. Bag",
+      "area": "Central Administrative Hub",
+      "coords": [
+        22.57404,
+        88.347755
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "esplanade",
+      "name": "Esplanade (Dharmatala)",
+      "shortName": "Esplanade",
+      "area": "Central Transit Hub",
+      "coords": [
+        22.563292,
+        88.350357
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "park-street",
+      "name": "Park Street",
+      "shortName": "Park Street",
+      "area": "Central Kolkata",
+      "coords": [
+        22.555159,
+        88.350117
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "rabindra-sadan",
+      "name": "Rabindra Sadan",
+      "shortName": "Rabindra Sadan",
+      "area": "Cultural & Metro Corridor",
+      "coords": [
+        22.54149,
+        88.347349
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "exide",
+      "name": "Exide Crossing",
+      "shortName": "Exide",
+      "area": "Chowringhee / AJC Bose Rd",
+      "coords": [
+        22.542611,
+        88.347891
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "elgin",
+      "name": "Elgin Road",
+      "shortName": "Elgin",
+      "area": "Bhowanipore",
+      "coords": [
+        22.537803,
+        88.351573
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "hazra",
+      "name": "Hazra More",
+      "shortName": "Hazra",
+      "area": "South Kolkata Junction",
+      "coords": [
+        22.522723,
+        88.349924
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "rashbehari",
+      "name": "Rashbehari Avenue",
+      "shortName": "Rashbehari",
+      "area": "South Kolkata Corridor",
+      "coords": [
+        22.521221,
+        88.370305
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "tollygunge-phari",
+      "name": "Tollygunge Phari",
+      "shortName": "Tollygunge Phari",
+      "area": "Tollygunge",
+      "coords": [
+        22.498636,
+        88.345391
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "tollygunge-tram-depot",
+      "name": "Tollygunge Tram Depot",
+      "shortName": "Tollygunge Depot",
+      "area": "WBTC Tram Depot",
+      "coords": [
+        22.493976,
+        88.346172
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "kudghat",
+      "name": "Kudghat (Kundghat)",
+      "shortName": "Kudghat",
+      "area": "South Kolkata Terminal",
+      "coords": [
+        22.481371,
+        88.345816
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "jadavpur-ps",
+      "name": "Jadavpur P.S.",
+      "shortName": "Jadavpur P.S.",
+      "area": "Jadavpur",
+      "coords": [
+        22.502768,
+        88.367729
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "jadavpur",
+      "name": "Jadavpur (8B)",
+      "shortName": "Jadavpur",
+      "area": "Jadavpur Terminal",
+      "coords": [
+        22.495654,
+        88.370612
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "prince-anwar-shah",
+      "name": "Prince Anwar Shah Road",
+      "shortName": "P.A. Shah Rd",
+      "area": "South City Corridor",
+      "coords": [
+        22.502175,
+        88.36249
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "dhakuria",
+      "name": "Dhakuria",
+      "shortName": "Dhakuria",
+      "area": "South Kolkata",
+      "coords": [
+        22.509107,
+        88.371131
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "golpark",
+      "name": "Golpark",
+      "shortName": "Golpark",
+      "area": "Gariahat / Southern Ave",
+      "coords": [
+        22.513432,
+        88.401745
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "gariahat",
+      "name": "Gariahat",
+      "shortName": "Gariahat",
+      "area": "South Commercial Hub",
+      "coords": [
+        22.519779,
+        88.36543
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "baghajatin",
+      "name": "Baghajatin",
+      "shortName": "Baghajatin",
+      "area": "South Suburban Corridor",
+      "coords": [
+        22.482739,
+        88.386671
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "garia",
+      "name": "Garia",
+      "shortName": "Garia",
+      "area": "Southern Terminal",
+      "coords": [
+        22.472658,
+        88.397751
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "parnasree",
+      "name": "Parnasree",
+      "shortName": "Parnasree",
+      "area": "Behala West Terminal",
+      "coords": [
+        22.510188,
+        88.306175
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "taratala",
+      "name": "Taratala Crossing",
+      "shortName": "Taratala",
+      "area": "Diamond Harbour Rd",
+      "coords": [
+        22.507686,
+        88.320384
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "mominpur",
+      "name": "Mominpur",
+      "shortName": "Mominpur",
+      "area": "South-West Junction",
+      "coords": [
+        22.524588,
+        88.321875
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "khidirpur",
+      "name": "Khidirpur",
+      "shortName": "Khidirpur",
+      "area": "Port & Dock Corridor",
+      "coords": [
+        22.537618,
+        88.315821
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "hastings",
+      "name": "Hastings",
+      "shortName": "Hastings",
+      "area": "Maidan West",
+      "coords": [
+        22.548978,
+        88.328013
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "pts",
+      "name": "P.T.S.",
+      "shortName": "P.T.S.",
+      "area": "Maidan / Vidyasagar Setu",
+      "coords": [
+        22.550349,
+        88.345713
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "joka",
+      "name": "Joka",
+      "shortName": "Joka",
+      "area": "Diamond Harbour Rd South",
+      "coords": [
+        22.45335,
+        88.30252
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "thakurpukur",
+      "name": "Thakurpukur",
+      "shortName": "Thakurpukur",
+      "area": "Diamond Harbour Rd",
+      "coords": [
+        22.464368,
+        88.307532
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "behala",
+      "name": "Behala",
+      "shortName": "Behala",
+      "area": "Behala Corridor",
+      "coords": [
+        22.501572,
+        88.320943
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "alipore-zoo",
+      "name": "Alipore Zoo",
+      "shortName": "Alipore Zoo",
+      "area": "Alipore",
+      "coords": [
+        22.53659,
+        88.332112
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "newtown-sapoorji",
+      "name": "New Town (Sapoorji)",
+      "shortName": "Sapoorji",
+      "area": "New Town Action Area III",
+      "coords": [
+        22.566963,
+        88.513828
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "narkel-bagan",
+      "name": "Narkel Bagan",
+      "shortName": "Narkel Bagan",
+      "area": "New Town Action Area I",
+      "coords": [
+        22.578575,
+        88.47167
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "newtown",
+      "name": "New Town",
+      "shortName": "New Town",
+      "area": "Smart City Corridor",
+      "coords": [
+        22.588283,
+        88.473448
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "sdf",
+      "name": "SDF (Salt Lake Sector V)",
+      "shortName": "SDF / Sec V",
+      "area": "Salt Lake IT Hub",
+      "coords": [
+        22.56888,
+        88.431054
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "chingrighata",
+      "name": "Chingrighata",
+      "shortName": "Chingrighata",
+      "area": "EM Bypass Junction",
+      "coords": [
+        22.558022,
+        88.411317
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "science-city",
+      "name": "Science City",
+      "shortName": "Science City",
+      "area": "EM Bypass",
+      "coords": [
+        22.54006,
+        88.395847
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "topsia",
+      "name": "Topsia",
+      "shortName": "Topsia",
+      "area": "EM Bypass / Topsia Xing",
+      "coords": [
+        22.532999,
+        88.396419
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "airport-gate-1",
+      "name": "Airport Gate No. 1",
+      "shortName": "Airport Gate 1",
+      "area": "NSCBI Airport",
+      "coords": [
+        22.656462,
+        88.446725
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "kaikhali",
+      "name": "Kaikhali / Haldiram",
+      "shortName": "Kaikhali",
+      "area": "VIP Road",
+      "coords": [
+        22.634421,
+        88.434617
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "baguiati",
+      "name": "Baguiati",
+      "shortName": "Baguiati",
+      "area": "VIP Road",
+      "coords": [
+        22.609668,
+        88.427683
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "lake-town",
+      "name": "Lake Town Crossing",
+      "shortName": "Lake Town",
+      "area": "VIP Road",
+      "coords": [
+        22.605728,
+        88.402961
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "ultadanga",
+      "name": "Ultadanga (HUDCO)",
+      "shortName": "Ultadanga",
+      "area": "VIP Road / EM Bypass",
+      "coords": [
+        22.596128,
+        88.385283
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "kankurgachi",
+      "name": "Kankurgachi",
+      "shortName": "Kankurgachi",
+      "area": "North-East Kolkata",
+      "coords": [
+        22.580257,
+        88.390137
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "manicktala",
+      "name": "Manicktala",
+      "shortName": "Manicktala",
+      "area": "North Kolkata",
+      "coords": [
+        22.581427,
+        88.392786
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "girish-park",
+      "name": "Girish Park",
+      "shortName": "Girish Park",
+      "area": "Central Avenue",
+      "coords": [
+        22.587145,
+        88.362942
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "mg-road",
+      "name": "M.G. Road Crossing",
+      "shortName": "M.G. Road",
+      "area": "Central Kolkata",
+      "coords": [
+        22.580921,
+        88.361327
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "barabazar",
+      "name": "Burrabazar",
+      "shortName": "Burrabazar",
+      "area": "Central Commercial Hub",
+      "coords": [
+        22.581991,
+        88.354169
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "shyambazar",
+      "name": "Shyambazar",
+      "shortName": "Shyambazar",
+      "area": "North Kolkata 5-Point",
+      "coords": [
+        22.601335,
+        88.372497
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "nager-bazar",
+      "name": "Nager Bazar",
+      "shortName": "Nager Bazar",
+      "area": "Dum Dum",
+      "coords": [
+        22.622809,
+        88.414126
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "barasat",
+      "name": "Barasat",
+      "shortName": "Barasat",
+      "area": "North 24 Parganas Terminal",
+      "coords": [
+        22.719107,
+        88.482623
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "madhyamgram",
+      "name": "Madhyamgram Chowrasta",
+      "shortName": "Madhyamgram",
+      "area": "Jessore Road",
+      "coords": [
+        22.694784,
+        88.453018
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "birati",
+      "name": "Birati More",
+      "shortName": "Birati",
+      "area": "Jessore Road",
+      "coords": [
+        22.663212,
+        88.427127
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    },
+    {
+      "id": "lalbazar",
+      "name": "Lalbazar",
+      "shortName": "Lalbazar",
+      "area": "B.B.D. Bag East",
+      "coords": [
+        22.572361,
+        88.352126
+      ],
+      "coordsVerified": true,
+      "coordSource": "OpenStreetMap Nominatim"
+    }
+  ]
+}

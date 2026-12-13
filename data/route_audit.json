@@ -1,0 +1,33 @@
+{
+  "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+  "sourceTitle": "WBTC Intra City Routes",
+  "sourcePages": 6,
+  "registerEntries": 107,
+  "existingApplicationWbtcRoutes": 12,
+  "additionalRegisterEntries": 95,
+  "existingStopRegistryCount": 55,
+  "privateRoutesInOriginalProject": 0,
+  "transcriptionStatus": "initial_transcription_pending_visual_pdf_quality_assurance",
+  "operatingStatus": "not_verified_by_register",
+  "roadGeometryStatus": "pending_stop_coordinate_review_and_road_network_generation",
+  "implementationPolicy": "Do not expose register-only routes as journey-search/map-ready until stop sequence, coordinates and route geometry have passed review.",
+  "existingRouteNumbers": [
+    "AC-1",
+    "AC-2",
+    "AC-4",
+    "AC-5",
+    "AC-12",
+    "AC-12D",
+    "AC-39",
+    "AC-40",
+    "E-1",
+    "E-4",
+    "S-2",
+    "AC-30"
+  ],
+  "checks": {
+    "uniqueRegisterEntryNumbers": true,
+    "uniqueRouteNumbers": true,
+    "existingRoutesPresentInRegister": true
+  }
+}

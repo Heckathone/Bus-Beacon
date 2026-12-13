@@ -1,0 +1,108 @@
+﻿registerEntry,routeNumber,origin,destination,publishedStopCount,canonicalStopCount,originIncludedInStoppages,destinationIncludedInStoppages,slashCompoundCount,slashCompoundCountIncludingEndpoints,directionConflict,reviewFlags,sequenceReviewStatus
+1,3,Dahighat,Sealdah,8,8,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+2,15,Ultadanga,Howrah,8,8,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+3,33,Chetla,Paikpara,13,13,False,False,0,0,True,visual_pdf_qa_required;direction_conflict,needs_manual_review
+4,7A,Sarsuna,Howrah,12,12,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+5,11A,Dum Dum,Howrah,7,7,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+6,14A,Bichalighat,Bikash Bhavan,22,22,True,False,1,1,False,visual_pdf_qa_required;endpoint_overlap_normalized;slash_compound_pending,needs_manual_review
+7,5-N,Garia,Nabanna,13,13,True,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+8,6-N,Garia,Nabanna,12,12,True,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+9,12N,Thakurpukur,Nabanna,8,8,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+10,AC-1,Jadavpore,Howrah,6,6,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+11,AC-2,Barasat,Howrah Station,20,20,False,False,5,5,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+12,AC-4,Parnasree,Howrah,10,10,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+13,AC-4A,Parnashri,Sapoorji,25,25,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+14,AC-4B,Joka,New Town,13,13,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+15,AC-5,Garia,Howrah,15,15,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+16,AC-6,Garia,Howrah,14,14,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+17,AC-9,Jadavpore,Karunamoyee,5,5,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+18,AC-9B,Jadavpore,Eco Space,9,9,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+19,AC-12,New Town (Sapoorji),Howrah,9,9,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+20,AC-12D,Joka,Howrah,9,9,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+21,AC-14,Baruipur New Terminus,Karunamoyee (Salt Lake),15,15,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+22,AC-20,Santragachi,Barrackpore,8,8,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+23,AC-23A,Salt Lake Depot Gate,Rajchandrapur,13,13,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+24,AC-24,Patuli,Howrah,6,6,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+25,AC-24A,Kamalgazi,Howrah Station,14,14,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+26,AC-30,Lake Town (Jaya Cinema),Howrah Station,5,5,False,False,2,2,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+27,AC-30S (IT Spl.),Ultadanga,Sapoorji,7,7,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+28,AC-31,Behala Chowrastha,Jadavpur,6,6,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+29,AC-37,Garia,Barasat,10,10,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+30,AC-37A,Garia,Air Port,22,22,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+31,AC-38,Dum Dum 11A Stand,Karunamoyee,9,9,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+32,AC-39,Howrah,Air Port,15,15,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+33,AC-40,Airport Gate No. 1,Howrah Maidan,9,9,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+34,AC-43,Golf Green,Air Port,21,21,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+35,AC-47,Kundghat,Sapoorji,11,11,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+36,AC-50A,Garia,Rajchandrapur,12,12,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+37,AC-52,Amtala,Howrah,8,8,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+38,C2A,Tollygunge,Ghatatkpukur,20,20,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+39,C7,Howrah,H M Ghosh College,14,14,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+40,C8,Barasat,Joka,16,16,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+41,C23,Park Circus,Dankuni,13,13,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+42,C24,Rajabazar,Howrah,3,3,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+43,C26,Baruipur,Howrah,28,28,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+44,C28,Barrackpur,Howrah,16,16,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+45,C29,Barrackpur,Barasat,13,13,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+46,C31,Karunamoyee,Bhattanagar,11,11,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+47,C36,Rajabazar,Hanskhali,4,4,False,False,2,2,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+48,C37,Amtala,Howrah,16,16,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+49,C42,Ganganagar,Howrah,18,18,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+50,C43,Habra,Garia,18,18,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+51,C46,Baruipur,Nabanna,16,16,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+52,C48,Barasat/Ecospace,Baruipur,19,19,False,False,0,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+53,D17,Garia,KWIC,9,9,False,False,3,3,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+54,D1A,Barasat,Tollygunge,16,16,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+55,E-1,Jadavpore,Howrah,12,12,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+56,E-4,Parnasree,Howrah,9,9,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+57,E-32,Neilgunj,Howrah,20,20,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+58,E36,Habra,Santragachi,22,22,False,False,2,2,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+59,E 36 Spl,Barasat,Santragachi,17,17,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+60,E 37A,Barasat,Esplanade,13,13,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+61,E43A,Howrah,Bhebia,22,22,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+62,E75,Barasat,Baruipur,22,22,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+63,E77,Esplanade,Sukanta Park,15,15,False,False,2,2,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+64,EB1,Nabanna,Newtown,12,12,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+65,EB3,Tollygunge,Eco space,17,17,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+66,EB-12,Barasat,Sapoorji,10,10,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+67,EB-14,Santragachi,Eco Space,16,16,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+68,M-7B,Shibrampur,Howrah Station,10,10,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+69,M-7C,Sasthir More,Howrah,13,13,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+70,M-7D,Sonamukhi Bazar,Kankurgachi,20,20,True,True,1,1,False,visual_pdf_qa_required;endpoint_overlap_normalized;slash_compound_pending,needs_manual_review
+71,M-7E,Bagpota,Howrah,12,12,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+72,M-7K,Khudiram Park (Sarsuna),Sealdah (Rajabazar T.D.),10,10,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+73,M-14,Behala,New Town,12,12,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+74,M-24,Shibtala Math,Howrah Station,7,7,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+75,MIDI - 1,Howrah Maidan,Rajabazar Tram Depot,6,6,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+76,S-2,Kundghat,Howrah,11,11,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+77,S-3A,Thakurpukur,Sealdah,14,14,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+78,S-3B,Behala,Kankurgachi,12,12,True,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+79,S-3W,Joka,Eco Space,26,26,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+80,S-4,Parnashree,Karunamoyee,10,10,False,False,1,1,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+81,S-4C,Haridebpur,Howrah,12,12,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+82,S-4D,Parnashri,Eco Space,18,18,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+83,S-5,Garia,Howrah,16,16,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+84,S-7,Garia,Howrah,14,14,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+85,S-9,Jadavpore,Karunamoyee,11,11,True,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+86,S-9A,Dunlop,Ballygunge,18,18,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+87,S-9C,Kamalgazi,Eco Space,17,17,False,False,3,3,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+88,S-10,Airport,Nabanna,18,18,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+89,S-10A,Ballygunge,Howrah,11,11,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+90,S-11,Neilgunj,Esplanade,18,18,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+91,S-12,New Town,Howrah,13,13,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+92,S-12D,Thakurpukur,Howrah,11,11,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+93,S-12E,Howrah Station,Hiland Willow/Picnic Park,18,18,False,False,1,2,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+94,S-14,Garia,Karunamoyee,12,12,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+95,S-16,Thakurpukur,Salt Lake,25,25,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+96,S-17A,Ariadaha,Kundghat,23,23,True,False,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+97,S-21,Garia,Baghbazar,11,11,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+98,S-22,Karunamoyee,Sakuntala Park,22,22,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+99,S-23A,Rajchandrapur,Karunamoyee,18,18,False,False,2,2,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+100,S-24,Kamalgazi,Howrah,17,17,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+101,S-24N,Patuli,Nabanna,17,17,True,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+102,S-30 (IT. Spl.),Ultadanga,Eco Space,11,11,False,True,1,1,False,visual_pdf_qa_required;endpoint_overlap_normalized;slash_compound_pending,needs_manual_review
+103,S-30A,Ultadanga - Salt Lake - Ultadanga,Circuitous Service,23,23,False,False,4,4,False,visual_pdf_qa_required;slash_compound_pending,needs_manual_review
+104,S-31,Jadavpore,Jadavpur,9,9,False,True,0,0,False,visual_pdf_qa_required;endpoint_overlap_normalized,needs_visual_pdf_qa
+105,S-32,Barrackpore,Howrah,20,20,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
+106,S-32A,Dunlop,Howrah Station,8,8,False,True,1,1,False,visual_pdf_qa_required;endpoint_overlap_normalized;slash_compound_pending,needs_manual_review
+107,S-34B,Barrackpore Court,W. B. State University (Barasat),6,6,False,False,0,0,False,visual_pdf_qa_required,needs_visual_pdf_qa
