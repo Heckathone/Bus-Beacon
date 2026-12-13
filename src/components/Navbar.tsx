@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Bus, Compass, MapPin, Menu, Radio, X } from 'lucide-react';
+import { Bell, Bus, Compass, Database, MapPin, Menu, Radio, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import type { BackendConnectionStatus } from '../services/transitApi';
@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { id: 'results', label: 'Live Buses', icon: Bus },
   { id: 'map-section', label: 'Live Map', icon: MapPin },
   { id: 'progress-section', label: 'Timeline & Alerts', icon: Radio },
+  { id: 'catalog-review', label: 'Route Data', icon: Database },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({

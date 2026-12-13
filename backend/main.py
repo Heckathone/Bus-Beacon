@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -91,14 +92,20 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_default_cors_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+]
+_cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("BUS_BEACON_CORS_ORIGINS", "").split(",")
+    if origin.strip() and origin.strip() != "*"
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-    ],
+    allow_origins=_cors_origins or _default_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

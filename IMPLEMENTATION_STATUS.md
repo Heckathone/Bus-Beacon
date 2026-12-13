@@ -58,3 +58,25 @@ Frontend build was attempted with `npm run build` but could not run because this
 - Flagged Route 33's origin/destination versus printed stoppage-order conflict; source order is preserved.
 - Added JSON and CSV route-sequence audit reports.
 - All 107 routes remain pending visual PDF QA; no coordinates, geometry, operating status, or route activation has been inferred.
+
+
+## Frontend integration update — 13 December 2026
+
+- Added catalog response types in `src/types/transit.ts`.
+- Added typed read-only API functions for `/api/catalog/wbtc`, `/api/catalog/private`, `/api/catalog/stop-review`, and `/api/catalog/route-stop-sequences` in `src/services/transitApi.ts`.
+- Added one retry for catalog fetch failures.
+- Added `src/components/RouteDataReview.tsx` with WBTC catalog search, route sequence selection, canonical stop display, endpoint/direction flags, stop review search and match-status filtering.
+- Added Route Data navigation in `src/components/Navbar.tsx`.
+- Kept the catalog read-only and separate from the existing 12-route journey planner.
+- Corrected the initial notification text to include AC-30 and to describe map positions as simulated coordinate interpolation rather than road-following or live GPS.
+- Added configurable exact-origin CORS via `BUS_BEACON_CORS_ORIGINS`.
+
+## Additional validation and tests
+
+- `scripts/audit_catalog_data.py` writes `data/validation_report.json` from current checked-in data.
+- `backend/tests/test_catalog_api.py` adds five FastAPI endpoint/regression tests.
+- Python catalog validation, Python compilation and all five API tests pass.
+- TypeScript app and Vite config type checks pass using the available global TypeScript 5.8.3 compiler.
+- Production Vite build and Oxlint remain blocked in the Linux audit environment because the supplied `node_modules` archive lacks Linux-native TypeScript/Rolldown/Oxlint bindings. See `TEST_RESULTS.md`.
+
+See `PROJECT_AUDIT.md`, `NEXT_PHASE_PLAN.md`, and `TEST_RESULTS.md` for the current audit and next-phase gates.

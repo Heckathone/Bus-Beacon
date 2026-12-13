@@ -1,0 +1,26 @@
+{
+  "generatedFrom": "checked-in project data",
+  "counts": {
+    "wbtcRoutes": 107,
+    "uniqueWbtcRouteNumbers": 107,
+    "existingStops": 55,
+    "privateRoutes": 0,
+    "draftStopLabels": 679,
+    "draftStopOccurrencesIncludingEndpoints": 1680,
+    "canonicalSequenceEntries": 1466,
+    "slashCompoundLabels": 41,
+    "directionConflictRoutes": 1,
+    "endpointOverlapRoutes": 30,
+    "endpointOverlapOccurrences": 36,
+    "routesPendingVisualPdfQa": 107
+  },
+  "directionConflictRouteNumbers": [
+    "33"
+  ],
+  "policy": {
+    "coordinatesInferred": false,
+    "routeGeometryGenerated": false,
+    "catalogRoutesActivated": false,
+    "visualPdfQaCompleted": false
+  }
+}

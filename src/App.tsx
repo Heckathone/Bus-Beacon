@@ -21,13 +21,14 @@ import { JourneyProgress } from './components/JourneyProgress';
 import { SmartDestinationAlert } from './components/SmartDestinationAlert';
 import { NotificationPanel } from './components/NotificationPanel';
 import { Footer } from './components/Footer';
+import { RouteDataReview } from './components/RouteDataReview';
 
 const INITIAL_NOTIFICATIONS: TransitNotification[] = [
   {
     id: 'notif-1',
     title: 'WBTC Route Register Loaded',
     message:
-      'Official WBTC intra-city routes (AC-1, AC-2, AC-4, AC-5, AC-12, AC-12D, AC-39, AC-40, E-1, E-4, S-2) active.',
+      'Existing application routes (AC-1, AC-2, AC-4, AC-5, AC-12, AC-12D, AC-39, AC-40, E-1, E-4, S-2, AC-30) retained.',
     timestamp: 'Just now',
     type: 'system',
     read: false,
@@ -36,7 +37,7 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
     id: 'notif-2',
     title: 'Simulated GPS Telemetry',
     message:
-      'Live bus positions on the map are simulated along OSM-verified Kolkata stop coordinates.',
+      'Map positions are simulated between configured stop coordinates; they are not live vehicle GPS or road-following trajectories.',
     timestamp: '1 min ago',
     type: 'route',
     read: false,
@@ -361,6 +362,8 @@ export function App() {
           onQuickPreset={handleQuickPreset}
           resultCount={matchedBuses.length}
         />
+
+        <RouteDataReview />
 
         <BusResults
           buses={matchedBuses}

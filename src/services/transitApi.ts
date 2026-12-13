@@ -1,4 +1,7 @@
-import type { BusStop, MatchedBus } from '../types/transit';
+import type {
+  BusStop, MatchedBus, WbtcCatalogResponse, PrivateCatalogResponse,
+  StopReviewResponse, RouteStopSequencesResponse,
+} from '../types/transit';
 
 export type BackendConnectionStatus =
   | 'connected'
@@ -16,7 +19,7 @@ export interface GpsFramePayload {
   buses: MatchedBus[];
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '');
 const WS_BASE =
   import.meta.env.VITE_WS_BASE_URL ??
   API_BASE.replace(/^http/, 'ws');
@@ -153,3 +156,35 @@ export function createTrackingSocket(
     },
   };
 }
+
+
+async function fetchCatalogResource<T>(path: string): Promise<T> {
+  let lastError: Error | null = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(`${API_BASE}${path}`, { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) {
+        throw new Error(`Catalog request failed (${response.status})`);
+      }
+      return (await response.json()) as T;
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error('Catalog service unavailable');
+      if (attempt === 0) {
+        await new Promise((resolve) => window.setTimeout(resolve, 500));
+      }
+    }
+  }
+  throw lastError ?? new Error('Catalog service unavailable');
+}
+
+export const fetchWbtcCatalog = (): Promise<WbtcCatalogResponse> =>
+  fetchCatalogResource<WbtcCatalogResponse>('/api/catalog/wbtc');
+
+export const fetchPrivateCatalog = (): Promise<PrivateCatalogResponse> =>
+  fetchCatalogResource<PrivateCatalogResponse>('/api/catalog/private');
+
+export const fetchStopReviewQueue = (): Promise<StopReviewResponse> =>
+  fetchCatalogResource<StopReviewResponse>('/api/catalog/stop-review');
+
+export const fetchRouteStopSequences = (): Promise<RouteStopSequencesResponse> =>
+  fetchCatalogResource<RouteStopSequencesResponse>('/api/catalog/route-stop-sequences');

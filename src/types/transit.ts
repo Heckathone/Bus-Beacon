@@ -77,3 +77,126 @@ export interface TransitNotification {
   type: 'alert' | 'arrival' | 'route' | 'system';
   read: boolean;
 }
+
+
+export type CatalogMatchStatus =
+  | 'matched_existing_stop_exact_alias'
+  | 'needs_manual_match_review'
+  | 'needs_new_stop_verification';
+
+export interface WbtcCatalogRoute {
+  registerEntry: number;
+  routeNumber: string;
+  origin: string;
+  destination: string;
+  source: { url: string; pageNumber: number };
+  recordStatus: string;
+  operatingStatus: string;
+  stopGeocodingStatus: string;
+  roadGeometryStatus: string;
+  notes: string[];
+  publishedStoppagesTranscription: string;
+  transcriptionNote: string;
+  routeActivationStatus: string;
+}
+
+export interface WbtcCatalogResponse {
+  datasetVersion: string;
+  operator: string;
+  sourceUrl: string;
+  sourceTitle: string;
+  registerEntryCount: number;
+  routes: WbtcCatalogRoute[];
+  transcriptionStatus: string;
+}
+
+export interface PrivateCatalogResponse {
+  datasetVersion: string;
+  operatorType: string;
+  routes: Array<Record<string, unknown>>;
+  note: string;
+}
+
+export interface StopReviewRecord {
+  stopKey: string;
+  normalizedLabel: string;
+  labelVariants: Array<{ label: string; occurrences: number }>;
+  occurrenceCount: number;
+  routeReferences: Array<{ routeNumber: string; registerEntry: number; sequence: number }>;
+  matchStatus: CatalogMatchStatus;
+  matchedExistingStopId: string | null;
+  candidateExistingStops: Array<{ stopId: string; name: string; similarity: number }>;
+  coordinateStatus: string;
+  segmentationReviewStatus: string;
+  reviewNote: string;
+}
+
+export interface StopReviewResponse {
+  datasetVersion: string;
+  sourceUrl: string;
+  existingStopRegistryCount: number;
+  uniquePublishedStopLabels: number;
+  totalStopOccurrencesIncludingEndpoints: number;
+  matchingPolicy: string;
+  summary: Record<CatalogMatchStatus, number>;
+  segmentationSummary: {
+    clear_delimiter_candidates_pending_visual_qa: number;
+    slash_compounds_requiring_manual_review: number;
+    long_labels_over_70_characters: number;
+    consecutive_duplicate_pairs_retained: number;
+  };
+  stops: StopReviewRecord[];
+}
+
+export interface CanonicalStopRecord {
+  sequence: number;
+  label: string;
+  normalizedLabel: string;
+  stopKey: string;
+  segmentType: string;
+  delimiterBefore?: string | null;
+  segmentationReviewStatus: string;
+  matchStatus: CatalogMatchStatus;
+  matchedExistingStopId: string | null;
+}
+
+export interface RouteStopSequenceRecord {
+  registerEntry: number;
+  routeNumber: string;
+  origin: string;
+  destination: string;
+  source: { url: string; pageNumber: number };
+  publishedStoppagesTranscription: string;
+  stopSequence: CanonicalStopRecord[];
+  canonicalStopSequence: CanonicalStopRecord[];
+  canonicalSequenceSource: string;
+  endpointOverlapReview: {
+    hasOverlap: boolean;
+    handling: string;
+    [key: string]: unknown;
+  };
+  directionReview: {
+    status: string;
+    [key: string]: unknown;
+  };
+  reviewFlags: string[];
+  canonicalSequenceReviewStatus: string;
+  sequenceReviewStatus: string;
+}
+
+export interface RouteStopSequencesResponse {
+  datasetVersion: string;
+  sourceUrl: string;
+  note: string;
+  routes: RouteStopSequenceRecord[];
+  reviewSummary: {
+    routeCount: number;
+    canonicalSequenceCount: number;
+    endpointOverlapRoutes: number;
+    endpointOverlapOccurrences: number;
+    slashCompoundRoutes: number;
+    slashCompoundLabels: number;
+    directionConflictRoutes: number;
+    routesPendingVisualPdfQa: number;
+  };
+}
