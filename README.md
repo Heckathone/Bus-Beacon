@@ -1,125 +1,76 @@
 # Bus Beacon
 
-Kolkata public-bus journey discovery prototype with a React + TypeScript frontend and FastAPI backend.
-
-The application currently combines:
-- A journey planner using the original 12 map-ready application routes.
-- A Leaflet map and timeline/notification experience.
-- A clearly labelled simulated GPS mode.
-- A source-backed WBTC register catalog with draft stop-review and canonical sequence data.
-- A read-only Route Data Review workspace for catalog verification.
-
-**Important data boundary:** the 107 WBTC register entries are transcribed records, not proof of current operation. They remain pending visual QA against the official PDF. They are not automatically added to the active journey planner. The register does not supply coordinates, road geometry, live GPS, fares or service status.
+Bus Beacon is a React + TypeScript + Vite transit dashboard backed by FastAPI. It currently uses the project's Kolkata stop/route dataset and **simulated GPS telemetry**. It is not connected to a verified live bus GPS feed.
 
 ## Requirements
 
-- Node.js compatible with the Vite version in `package.json`.
-- Python 3.11+ recommended.
-- PowerShell on Windows (commands below).
+- Node.js 22 or newer and npm
+- Python 3.10 or newer
+- A modern browser with WebGL enabled for the Maptoolkit vector basemap
 
-## Run locally
+## Run on Windows
+
+Open two PowerShell terminals in the extracted `bus_beacon_project` folder.
 
 ### 1. Backend
 
-From the repository root:
-
 ```powershell
-py -m venv backend\.venv
-.\backend\.venv\Scripts\Activate.ps1
-py -m pip install -r backend\requirements.txt
 cd backend
-py -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The API is available at `http://127.0.0.1:8000`. Interactive API docs: `http://127.0.0.1:8000/docs`.
+If PowerShell blocks activation, use `\.venv\Scripts\python.exe -m pip install -r requirements.txt` and `\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8000` instead.
+
+Backend health check: <http://127.0.0.1:8000/api/health>
 
 ### 2. Frontend
 
-Open a second PowerShell terminal at the repository root:
+In a second terminal, from the project root:
 
 ```powershell
 npm ci
-$env:VITE_API_BASE_URL="http://127.0.0.1:8000"
-$env:VITE_WS_BASE_URL="ws://127.0.0.1:8000"
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
+Open the Vite URL printed in the terminal (normally <http://localhost:5173>).
 
-The frontend defaults to the local API base URL if `VITE_API_BASE_URL` is not set. For deployment, configure both frontend API/WebSocket URLs and the backend CORS allowlist.
+### 3. Optional environment settings
 
-## Configuration
+Copy `.env.example` to `.env` and set values only when you need to override local defaults:
 
-Frontend build-time variables:
+- `VITE_API_BASE_URL`: FastAPI HTTP origin; defaults to `http://127.0.0.1:8000`.
+- `VITE_WS_BASE_URL`: FastAPI WebSocket origin; defaults to the HTTP origin with `ws`/`wss`.
+- `VITE_MAPTOOLKIT_STYLE`: one of `summer`, `winter`, `street`, `light`, `dark`, `cycling`, or `hiking`; defaults to `dark`.
+- `BUS_BEACON_CORS_ORIGINS`: comma-separated allowed frontend origins for the backend. Defaults to localhost ports 5173 and 5174. Set it in the backend PowerShell terminal before starting Uvicorn, for example: `$env:BUS_BEACON_CORS_ORIGINS = "http://localhost:5173"`.
 
-```dotenv
-VITE_API_BASE_URL=http://127.0.0.1:8000
-VITE_WS_BASE_URL=ws://127.0.0.1:8000
-```
+Maptoolkit's Community Vector Tiles style URLs currently require **no API key**. The map uses `https://styles.maptoolkit.org/dark.json` by default. Keep the Maptoolkit logo and copyright links visible on the map.
 
-Backend CORS configuration is an explicit comma-separated list of origins (scheme + host + optional port; no path):
-
-```powershell
-$env:BUS_BEACON_CORS_ORIGINS="https://your-frontend.example,http://localhost:5173"
-```
-
-Do not use a wildcard origin with credentialed CORS. The backend retains local development origins when this variable is unset.
-
-## API overview
-
-- `GET /api/health`
-- `GET /api/stops`
-- `GET /api/routes` — original 12 active/map-ready application routes
-- `GET /api/buses?source={stopId}&destination={stopId}`
-- `POST /api/simulation/pause`
-- `POST /api/simulation/resume`
-- `POST /api/simulation/reset`
-- `WS /ws/tracking`
-- `GET /api/catalog/wbtc`
-- `GET /api/catalog/private`
-- `GET /api/catalog/stop-review`
-- `GET /api/catalog/route-stop-sequences`
-
-The catalog endpoints are read-only. The frontend Route Data Review workspace consumes all four catalog endpoints.
-
-## Data validation and tests
-
-From the repository root:
+## Checks
 
 ```powershell
-py scripts\validate_route_catalog.py
-py scripts\audit_catalog_data.py
-py -m compileall -q backend
-```
-
-Install test dependencies and run the API regression suite:
-
-```powershell
-py -m pip install -r backend\requirements-dev.txt
-cd backend
-py -m unittest discover -s tests -v
-cd ..
-```
-
-Frontend checks:
-
-```powershell
-npm ci
+# Frontend
 npm run build
 npm run lint
+
+# Backend (from project root)
+py -3 -m compileall backend
+py -3 scripts\validate_route_catalog.py
 ```
 
-See `PROJECT_AUDIT.md`, `TEST_RESULTS.md`, and `NEXT_PHASE_PLAN.md` for audit findings, current limitations and gated next steps.
+## Current data and limitations
 
-## GPS and verification limitations
+- The backend's GPS provider is simulated. A production live service requires a real GPS/GTFS-Realtime provider.
+- The current `data/geometry/` directory does not contain reviewed road-following GeoJSON. Stop-to-stop coordinates alone are not verified road geometry. Do not treat straight segments between stops as a road-accurate bus route.
+- Route-register records and draft stop sequences are deliberately kept separate from the smaller map-ready route dataset until stop identity, sequence and coordinates are reviewed.
+- No database is configured; the current backend serves in-memory simulation and repository datasets.
 
-The current GPS engine is a demo simulation. It interpolates positions between configured stop coordinates and does not follow road geometry. It is not live vehicle telemetry and must not be presented as operational bus tracking or used for production ETA.
+## Architecture
 
-Before adding catalog routes to journey search:
-1. Visually verify the source transcription.
-2. Confirm stop identities.
-3. Verify coordinates with trustworthy evidence.
-4. Generate and review road-following geometry.
-5. Record an auditable approval.
-
-Do not infer operation status, fares, coordinates, geometry or vehicle locations from the WBTC register.
+- `src/`: React dashboard, Leaflet map, MapLibre vector basemap adapter, markers, UI and transit API client.
+- `backend/`: FastAPI REST/WebSocket service and simulated GPS engine.
+- `data/`: source-backed route catalogs, review queues and audit records.

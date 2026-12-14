@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               Next-generation urban transit intelligence built for Kolkata
-              commuters. Predictive ETAs, live corridor radar, and smart
+              commuters. Simulated ETAs, corridor mapping, and smart
               destination alerts.
             </p>
           </div>
@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="inline-flex items-center gap-2 transition-colors hover:text-cyan-300"
                 >
                   <Bus className="h-3.5 w-3.5 text-cyan-400" />
-                  Live Bus Arrivals
+                  Simulated Bus Arrivals
                 </button>
               </li>
               <li>

@@ -23,7 +23,7 @@ export const JourneyProgress: React.FC<JourneyProgressProps> = ({
           Journey Progress Timeline
         </h3>
         <p className="mt-1.5 text-sm text-slate-400">
-          Select a bus route above to view live stop-by-stop progression from{' '}
+          Select a bus route above to view simulated stop-by-stop progression from{' '}
           {sourceStop.shortName} to {destinationStop.shortName}.
         </p>
       </div>
@@ -196,7 +196,7 @@ export const JourneyProgress: React.FC<JourneyProgressProps> = ({
                   {isPassed ? (
                     <span className="text-slate-500">Departed</span>
                   ) : isCurrentSegment ? (
-                    <span className="font-semibold text-cyan-300">Live Now</span>
+                    <span className="font-semibold text-cyan-300">Current</span>
                   ) : (
                     <span className="text-slate-300">+{etaMins} min</span>
                   )}

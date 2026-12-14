@@ -236,7 +236,7 @@ export const BusResults: React.FC<BusResultsProps> = ({
                   {isSelected && (
                     <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Tracking live on map & timeline
+                      Tracking on map & timeline · simulated GPS
                     </div>
                   )}
                 </div>

@@ -64,14 +64,3 @@ Private routes have their own `data/private_routes.json`. The original project h
 5. Gradually enable routes in journey search only when their required data is ready.
 6. Extend GPS simulation to move along reviewed road geometry while retaining the current simulation mode and API compatibility.
 7. Add verified private routes independently.
-
-
-## 13 December 2026 — recalculated data audit and frontend integration
-
-The checked-in data was recalculated with `scripts/audit_catalog_data.py`. Current results: 107 unique WBTC route entries; 55 existing stops; 0 private routes; 679 draft labels; 1,680 occurrences including endpoints; 1,466 canonical sequence entries; 30 endpoint-overlap routes with 36 overlap occurrences; 41 slash compounds; one direction conflict (Route 33); and all 107 routes still pending visual PDF QA. Machine-readable output is in `data/validation_report.json`.
-
-The four catalog endpoints were not consumed by the original frontend. This has now been addressed with typed API functions and a read-only Route Data Review workspace. The original 12 active routes remain the only route set used by the existing journey planner.
-
-The map simulation interpolates between configured stop coordinates. This is not road-following route geometry and is not live vehicle GPS. No catalog route has been activated, and no operational ETA is claimed.
-
-See `PROJECT_AUDIT.md` for feature-by-feature findings and `TEST_RESULTS.md` for executed checks and environment limitations.

@@ -54,12 +54,3 @@ Additional outputs:
 - `directionReview` — Route 33 is flagged because the register's origin/destination columns say Chetla → Paikpara while its stoppage list is printed Paikpara → Chetla. The printed order is preserved; no automatic reversal is performed.
 
 Current review totals: 107 routes; 1,466 canonical published stoppage candidates; 30 routes with 36 endpoint overlaps represented once; 41 slash compounds across 24 routes; one explicit direction conflict (Route 33). All 107 routes remain pending visual PDF QA. No stop coordinates, road geometry, operating status, or activation is inferred.
-
-
-## 13 December 2026 — current status
-
-The current checked-in parser outputs were recalculated. The 679 unique labels, 1,680 occurrences including endpoints, 41 slash compounds and 36 consecutive duplicate pairs remain present. Phase 2C reports 1,466 canonical sequence entries, 30 endpoint-overlap routes, 36 endpoint-overlap occurrences, 41 slash compounds across 24 routes, and one direction conflict (Route 33).
-
-The frontend now displays the draft sequence and review flags through the Route Data Review workspace. This does not complete visual QA or approve any stop identity. All 107 routes remain pending visual PDF QA. No coordinates or geometry were generated.
-
-Run `py scripts/audit_catalog_data.py` to write `data/validation_report.json`, then `py scripts/validate_route_catalog.py` to run the existing assertions.

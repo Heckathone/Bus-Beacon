@@ -92,23 +92,24 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-_default_cors_origins = [
+DEFAULT_CORS_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:5174",
     "http://127.0.0.1:5174",
 ]
-_cors_origins = [
-    origin.strip().rstrip("/")
-    for origin in os.getenv("BUS_BEACON_CORS_ORIGINS", "").split(",")
-    if origin.strip() and origin.strip() != "*"
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("BUS_BEACON_CORS_ORIGINS", ",".join(DEFAULT_CORS_ORIGINS)).split(",")
+    if origin.strip()
 ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_cors_origins or _default_cors_origins,
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 

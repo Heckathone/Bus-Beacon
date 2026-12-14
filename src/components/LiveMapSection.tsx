@@ -1,353 +1,522 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
-import {
-  Crosshair,
-  Layers,
-  MapPin,
-  Navigation2,
-  Radio,
-  ShieldCheck,
-} from 'lucide-react';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { MaptoolkitLogoControl } from '@maptoolkit/leaflet-logo';
+import { Crosshair, LocateFixed } from 'lucide-react';
 import { STOP_BY_ID } from '../data/kolkataTransit';
 import type { BusStop, MatchedBus } from '../types/transit';
+import {
+  attachMaptoolkitBasemap,
+  type BasemapController,
+  type BasemapStatus,
+} from './map/maptoolkitBasemap';
+import { busMatchesQuery, stopMatchesQuery } from '../utils/busSearch';
+import {
+  applyHeading,
+  busIcon,
+  busPopupHtml,
+  escapeHtml,
+  headingFor,
+  stopIcon,
+  stopPopupHtml,
+  type StopRole,
+} from './map/mapMarkers';
+import { MapStatusOverlay } from './map/MapStatusOverlay';
+import './map/map.css';
 
 interface LiveMapSectionProps {
   selectedBus: MatchedBus | null;
   sourceStop: BusStop;
   destinationStop: BusStop;
+  /** All buses to show on the map. Falls back to just the selected bus. */
+  buses?: MatchedBus[];
+  /** Called when the user picks a bus by clicking its marker or route line. */
+  onSelectBus?: (busId: string) => void;
+  /** Current search text: non-matching buses dim, matching stops get a ring. */
+  searchQuery?: string;
+  /** Stop highlighted on the map (and shown in the right panel). */
+  selectedStopId?: string | null;
+  /** Called when a stop is picked on the map, or its popup is closed (null). */
+  onSelectStop?: (stopId: string | null) => void;
+}
+
+const DEFAULT_CENTER: [number, number] = [22.555, 88.38];
+const DEFAULT_ZOOM = 12;
+const GOLD = '#f4c84a';
+const MUTED_ROUTE = '#8b9498';
+
+const PANE_MUTED_ROUTES = 'bb-routes-muted';
+const PANE_SELECTED_ROUTE = 'bb-route-selected';
+
+interface BusMarkerEntry {
+  marker: L.Marker;
+  selected: boolean;
+  bus: MatchedBus;
+}
+
+interface StopMarkerEntry {
+  marker: L.Marker;
+  role: StopRole;
+  stop: BusStop;
+  selected: boolean;
+}
+
+function routeCoords(stopIds: string[]): [number, number][] {
+  return stopIds
+    .map((id) => STOP_BY_ID[id]?.coords)
+    .filter(Boolean) as [number, number][];
 }
 
 export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
   selectedBus,
   sourceStop,
   destinationStop,
+  buses,
+  onSelectBus,
+  searchQuery = '',
+  selectedStopId = null,
+  onSelectStop,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const layerGroupRef = useRef<L.LayerGroup | null>(null);
-  const busMarkerRef = useRef<L.Marker | null>(null);
-  const tileLayerRef = useRef<L.TileLayer | null>(null);
+  const basemapRef = useRef<BasemapController | null>(null);
+  const selectedRouteGroupRef = useRef<L.LayerGroup | null>(null);
+  const mutedRoutesGroupRef = useRef<L.LayerGroup | null>(null);
+  const busGroupRef = useRef<L.LayerGroup | null>(null);
+  const userGroupRef = useRef<L.LayerGroup | null>(null);
 
-  const [mapStyle, setMapStyle] = useState<'dark' | 'osm'>('dark');
+  const busMarkersRef = useRef<Map<string, BusMarkerEntry>>(new Map());
+  const stopMarkersRef = useRef<Map<string, StopMarkerEntry>>(new Map());
+  const redrawingRef = useRef(false);
+  const lastFitKeyRef = useRef<string>('');
+  const locationTimerRef = useRef<number | null>(null);
 
-  // Initialize Leaflet map once
+  const [basemapStatus, setBasemapStatus] = useState<BasemapStatus>({
+    state: 'loading',
+  });
+  const [locating, setLocating] = useState(false);
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [locationMessage, setLocationMessage] = useState<string | null>(null);
+
+  const busList = useMemo<MatchedBus[]>(
+    () => buses ?? (selectedBus ? [selectedBus] : []),
+    [buses, selectedBus]
+  );
+  const selectedBusId = selectedBus?.id ?? null;
+
+  // Latest props for effects/handlers that should not re-run on every WebSocket frame.
+  const latestRef = useRef({
+    selectedBus,
+    sourceStop,
+    destinationStop,
+    busList,
+    onSelectBus,
+    searchQuery,
+    selectedStopId,
+    onSelectStop,
+  });
   useEffect(() => {
-    if (!mapContainerRef.current || mapRef.current) return;
+    latestRef.current = {
+      selectedBus,
+      sourceStop,
+      destinationStop,
+      busList,
+      onSelectBus,
+      searchQuery,
+      selectedStopId,
+      onSelectStop,
+    };
+  });
 
-    const map = L.map(mapContainerRef.current, {
-      center: [22.555, 88.38],
-      zoom: 12,
+  // Keys that change only when geometry actually changes (not on every position tick).
+  const selectedRouteKey = selectedBus
+    ? `${selectedBus.id}|${selectedBus.stopIds.join(',')}`
+    : 'none';
+  const journeyKey = `${sourceStop.id}:${sourceStop.coords.join(',')}|${destinationStop.id}:${destinationStop.coords.join(',')}`;
+  const mutedRoutesKey = busList
+    .filter((b) => b.id !== selectedBusId)
+    .map((b) => `${b.id}|${b.stopIds.join(',')}|${busMatchesQuery(b, searchQuery) ? 1 : 0}`)
+    .join(';');
+
+  const showLocationMessage = useCallback((message: string) => {
+    setLocationMessage(message);
+    if (locationTimerRef.current !== null) window.clearTimeout(locationTimerRef.current);
+    locationTimerRef.current = window.setTimeout(() => setLocationMessage(null), 5000);
+  }, []);
+
+  // ── Create the Leaflet map once; attach the Maptoolkit basemap ────────────
+  useEffect(() => {
+    const container = mapContainerRef.current;
+    if (!container) return;
+
+    const map = L.map(container, {
+      center: DEFAULT_CENTER,
+      zoom: DEFAULT_ZOOM,
+      minZoom: 8,
+      maxZoom: 18,
       zoomControl: false,
+      zoomAnimation: true,
     });
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    const tile = L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; CARTO',
-        maxZoom: 19,
-      }
-    ).addTo(map);
+    map.createPane(PANE_MUTED_ROUTES).style.zIndex = '410';
+    map.createPane(PANE_SELECTED_ROUTE).style.zIndex = '420';
 
-    tileLayerRef.current = tile;
-    layerGroupRef.current = L.layerGroup().addTo(map);
-    mapRef.current = map;
+    mutedRoutesGroupRef.current = L.layerGroup().addTo(map);
+    selectedRouteGroupRef.current = L.layerGroup().addTo(map);
+    userGroupRef.current = L.layerGroup().addTo(map);
+    busGroupRef.current = L.layerGroup().addTo(map);
 
-    return () => {
-      map.remove();
-      mapRef.current = null;
-      layerGroupRef.current = null;
-      busMarkerRef.current = null;
-      tileLayerRef.current = null;
-    };
-  }, []);
+    // Required Maptoolkit logo (24px high, links to maptoolkit.org).
+    const logo = new MaptoolkitLogoControl().addTo(map);
+    basemapRef.current = attachMaptoolkitBasemap(map, setBasemapStatus);
 
-  // Switch tile style
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
+    // Keep the basemap and overlays aligned when the pane resizes (layout changes, mobile rotation).
+    let resizeFrame = 0;
+    const resizeObserver = new ResizeObserver(() => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => map.invalidateSize({ animate: false }));
+    });
+    resizeObserver.observe(container);
 
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
-    }
-
-    const url =
-      mapStyle === 'dark'
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-
-    const attribution =
-      mapStyle === 'dark'
-        ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; CARTO'
-        : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-
-    tileLayerRef.current = L.tileLayer(url, {
-      attribution,
-      maxZoom: 19,
-    }).addTo(map);
-  }, [mapStyle]);
-
-  // Render route polyline & stop markers when route or stops change
-  const selectedBusKey = selectedBus?.id ?? null;
-  const selectedStopIds = selectedBus?.stopIds;
-
-  useEffect(() => {
-    const map = mapRef.current;
-    const group = layerGroupRef.current;
-    if (!map || !group) return;
-
-    group.clearLayers();
-    busMarkerRef.current = null;
-
-    if (!selectedBusKey || !selectedStopIds) {
-      // Show source & destination markers even if no direct bus
-      const bounds = L.latLngBounds([
-        sourceStop.coords,
-        destinationStop.coords,
-      ]);
-
-      [
-        { stop: sourceStop, role: 'Source', color: '#34d399' },
-        { stop: destinationStop, role: 'Destination', color: '#22d3ee' },
-      ].forEach(({ stop, role, color }) => {
-        const icon = L.divIcon({
-          className: '',
-          html: `<div style="width:16px;height:16px;border-radius:9999px;background:${color};border:3px solid #050b16;box-shadow:0 0 12px ${color};"></div>`,
-          iconSize: [16, 16],
-          iconAnchor: [8, 8],
-        });
-        L.marker(stop.coords, { icon })
-          .bindPopup(
-            `<div style="font-size:12px;"><strong>${stop.name}</strong><br/><span style="color:#94a3b8;">${role} Stop</span></div>`
-          )
-          .addTo(group);
-      });
-
-      map.fitBounds(bounds.pad(0.35), { animate: true });
-      return;
-    }
-
-    const routeCoords = selectedStopIds
-      .map((id) => STOP_BY_ID[id]?.coords)
-      .filter(Boolean) as [number, number][];
-
-    // Outer glow polyline
-    L.polyline(routeCoords, {
-      color: '#0ea5e9',
-      weight: 9,
-      opacity: 0.22,
-      lineCap: 'round',
-      lineJoin: 'round',
-    }).addTo(group);
-
-    // Core route polyline
-    const mainLine = L.polyline(routeCoords, {
-      color: '#22d3ee',
-      weight: 3.5,
-      opacity: 0.9,
-      dashArray: '8 6',
-      lineCap: 'round',
-      lineJoin: 'round',
-    }).addTo(group);
-
-    // Stop markers
-    selectedStopIds.forEach((stopId) => {
-      const stop = STOP_BY_ID[stopId];
-      if (!stop) return;
-      const isSource = stop.id === sourceStop.id;
-      const isDest = stop.id === destinationStop.id;
-
-      let html = `<div style="width:10px;height:10px;border-radius:9999px;background:#0f172a;border:2px solid #38bdf8;"></div>`;
-      let size: [number, number] = [10, 10];
-      let anchor: [number, number] = [5, 5];
-
-      if (isSource) {
-        html = `<div style="width:18px;height:18px;border-radius:9999px;background:#10b981;border:3px solid #050b16;box-shadow:0 0 14px #10b981;"></div>`;
-        size = [18, 18];
-        anchor = [9, 9];
-      } else if (isDest) {
-        html = `<div style="width:18px;height:18px;border-radius:9999px;background:#38bdf8;border:3px solid #050b16;box-shadow:0 0 14px #38bdf8;"></div>`;
-        size = [18, 18];
-        anchor = [9, 9];
-      }
-
-      const icon = L.divIcon({
-        className: '',
-        html,
-        iconSize: size,
-        iconAnchor: anchor,
-      });
-
-      const roleLabel = isSource
-        ? 'Boarding Point'
-        : isDest
-        ? 'Destination'
-        : 'Corridor Stop';
-
-      L.marker(stop.coords, { icon })
-        .bindPopup(
-          `<div style="font-size:12px;line-height:1.4;">
-            <strong style="color:#f8fafc;">${stop.name}</strong><br/>
-            <span style="color:#38bdf8;font-size:11px;">${roleLabel}</span><br/>
-            <span style="color:#94a3b8;font-size:11px;">${stop.area}</span>
-          </div>`
-        )
+    map.on('locationfound', (event: L.LocationEvent) => {
+      const group = userGroupRef.current;
+      if (!group) return;
+      group.clearLayers();
+      L.circle(event.latlng, {
+        radius: event.accuracy,
+        color: '#6ab7ff',
+        weight: 1,
+        opacity: 0.6,
+        fillColor: '#6ab7ff',
+        fillOpacity: 0.12,
+        interactive: false,
+      }).addTo(group);
+      L.circleMarker(event.latlng, {
+        radius: 7,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#3b9cff',
+        fillOpacity: 1,
+      })
+        .bindTooltip('You are here', { direction: 'top', offset: [0, -8] })
         .addTo(group);
+      map.setView(event.latlng, Math.max(map.getZoom(), 15), { animate: true });
+      setLocating(false);
+    });
+    // The floating bus card would cover a popup's title, so it steps aside while one is open.
+    map.on('popupopen', () => setPopupOpen(true));
+    map.on('popupclose', () => setPopupOpen(false));
+    map.on('locationerror', (event: L.ErrorEvent) => {
+      setLocating(false);
+      showLocationMessage(
+        event.code === 1
+          ? 'Location permission was denied. Allow it in your browser to see where you are.'
+          : "Couldn't determine your location. Try again outdoors or check your device settings."
+      );
     });
 
-    map.fitBounds(mainLine.getBounds().pad(0.2), { animate: true });
-  }, [selectedBusKey, selectedStopIds, sourceStop, destinationStop]);
+    mapRef.current = map;
+    const busMarkers = busMarkersRef.current;
+    const stopMarkers = stopMarkersRef.current;
 
-  // Update live simulated bus marker smoothly on every tick
+    return () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeObserver.disconnect();
+      if (locationTimerRef.current !== null) window.clearTimeout(locationTimerRef.current);
+      map.stopLocate();
+      basemapRef.current?.destroy();
+      basemapRef.current = null;
+      logo.remove();
+      map.remove();
+      mapRef.current = null;
+      selectedRouteGroupRef.current = null;
+      mutedRoutesGroupRef.current = null;
+      busGroupRef.current = null;
+      userGroupRef.current = null;
+      busMarkers.clear();
+      stopMarkers.clear();
+      lastFitKeyRef.current = '';
+    };
+  }, [showLocationMessage]);
+
+  // ── Stop state: selected stop, search matches, popup ─────────────────────
+  const syncStopSelection = useCallback(() => {
+    const { selectedStopId: activeId, searchQuery: query } = latestRef.current;
+    stopMarkersRef.current.forEach((entry, stopId) => {
+      const isSelected = stopId === activeId;
+      if (entry.selected !== isSelected) {
+        entry.selected = isSelected;
+        entry.marker.setIcon(stopIcon(entry.role, isSelected));
+      }
+      // Classes are re-applied after setIcon, which replaces the marker element.
+      entry.marker
+        .getElement()
+        ?.classList.toggle('is-match', stopMatchesQuery(entry.stop, query));
+
+      if (isSelected && !entry.marker.isPopupOpen()) entry.marker.openPopup();
+      if (!isSelected && entry.marker.isPopupOpen()) entry.marker.closePopup();
+    });
+  }, []);
+
+  const syncBusDimming = useCallback(() => {
+    const { searchQuery: query, selectedBus: current } = latestRef.current;
+    busMarkersRef.current.forEach((entry) => {
+      const dim = entry.bus.id !== current?.id && !busMatchesQuery(entry.bus, query);
+      entry.marker.getElement()?.classList.toggle('is-dimmed', dim);
+    });
+  }, []);
+
+  // ── Selected route, its stops, and journey endpoints ──────────────────────
   useEffect(() => {
-    const group = layerGroupRef.current;
-    if (!group || !selectedBus) return;
+    const map = mapRef.current;
+    const group = selectedRouteGroupRef.current;
+    if (!map || !group) return;
+    const { selectedBus: bus, sourceStop: src, destinationStop: dst } = latestRef.current;
 
-    const busHtml = `
-      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;">
-        <span class="beacon-pulse-ring" style="position:absolute;width:34px;height:34px;border-radius:9999px;background:rgba(34,211,238,0.45);"></span>
-        <div style="position:relative;display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#020617;font-weight:800;font-size:11px;border:2px solid #e0f2fe;box-shadow:0 4px 18px rgba(6,182,212,0.65);white-space:nowrap;">
-          ${selectedBus.busNumber}
-        </div>
-      </div>
-    `;
+    // Removing markers closes their popups; that must not clear the user's stop selection.
+    redrawingRef.current = true;
+    group.clearLayers();
+    redrawingRef.current = false;
+    stopMarkersRef.current.clear();
 
-    if (!busMarkerRef.current) {
-      const busIcon = L.divIcon({
-        className: '',
-        html: busHtml,
-        iconSize: [36, 36],
-        iconAnchor: [18, 18],
+    const addStopMarker = (stop: BusStop, role: StopRole) => {
+      const marker = L.marker(stop.coords, {
+        icon: stopIcon(role, false),
+        pane: 'markerPane',
+        title: stop.name,
+        alt: `${stop.name}, ${role === 'corridor' ? 'bus stop' : role}`,
+        zIndexOffset: role === 'corridor' ? 0 : 200,
+      }).bindPopup(stopPopupHtml(stop, role), {
+        className: 'bb-popup',
+        closeButton: false,
       });
 
-      busMarkerRef.current = L.marker(selectedBus.currentCoords, {
-        icon: busIcon,
-        zIndexOffset: 1000,
-      })
-        .bindPopup(
-          `<div style="font-size:12px;line-height:1.45;">
-            <strong style="color:#22d3ee;">${selectedBus.busNumber} • ${selectedBus.category}</strong><br/>
-            <span>${selectedBus.vehicleReg ?? 'WBTC Registered Route'}</span><br/>
-            <span style="color:#94a3b8;">Next: ${selectedBus.nextStop.name}</span><br/>
-            <span style="color:#34d399;font-size:10px;">Simulated GPS Telemetry</span>
-          </div>`
-        )
-        .addTo(group);
+      if (role !== 'corridor') {
+        marker.bindTooltip(
+          `${role === 'source' ? 'Start' : 'Destination'} · ${escapeHtml(stop.shortName)}`,
+          { permanent: true, direction: 'top', offset: [0, -10], className: 'bb-stop-label', interactive: false }
+        );
+      }
+
+      marker.on('click', () => latestRef.current.onSelectStop?.(stop.id));
+      marker.on('popupclose', () => {
+        if (redrawingRef.current) return;
+        if (latestRef.current.selectedStopId === stop.id) latestRef.current.onSelectStop?.(null);
+      });
+
+      marker.addTo(group);
+      stopMarkersRef.current.set(stop.id, { marker, role, stop, selected: false });
+    };
+
+    let bounds: L.LatLngBounds;
+
+    if (!bus) {
+      addStopMarker(src, 'source');
+      addStopMarker(dst, 'destination');
+      bounds = L.latLngBounds([src.coords, dst.coords]).pad(0.35);
     } else {
-      busMarkerRef.current.setLatLng(selectedBus.currentCoords);
+      const coords = routeCoords(bus.stopIds);
+
+      // Soft glow under the main line keeps the route readable on dark roads without being heavy.
+      L.polyline(coords, {
+        pane: PANE_SELECTED_ROUTE,
+        color: GOLD,
+        weight: 8,
+        opacity: 0.16,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+      }).addTo(group);
+      const line = L.polyline(coords, {
+        pane: PANE_SELECTED_ROUTE,
+        color: GOLD,
+        weight: 3.5,
+        opacity: 0.95,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+      }).addTo(group);
+
+      bus.stopIds.forEach((stopId) => {
+        const stop = STOP_BY_ID[stopId];
+        if (!stop) return;
+        const role: StopRole =
+          stop.id === src.id ? 'source' : stop.id === dst.id ? 'destination' : 'corridor';
+        addStopMarker(stop, role);
+      });
+      bounds = line.getBounds().pad(0.2);
     }
-  }, [selectedBus]);
+
+    // Only re-fit when the route or journey actually changed, never on position updates.
+    const fitKey = `${selectedRouteKey}#${journeyKey}`;
+    if (lastFitKeyRef.current !== fitKey) {
+      lastFitKeyRef.current = fitKey;
+      map.fitBounds(bounds, { animate: true });
+    }
+    syncStopSelection();
+  }, [selectedRouteKey, journeyKey, syncStopSelection]);
+
+  // Selection from outside the map (search, right panel) or a search-text change.
+  useEffect(() => {
+    syncStopSelection();
+  }, [selectedStopId, searchQuery, syncStopSelection]);
+
+  // ── Other buses' routes: muted, clickable to select ───────────────────────
+  useEffect(() => {
+    const group = mutedRoutesGroupRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    const { busList: list, selectedBus: current } = latestRef.current;
+    list.forEach((bus) => {
+      if (bus.id === current?.id) return;
+      const coords = routeCoords(bus.stopIds);
+      if (coords.length < 2) return;
+
+      const matches = busMatchesQuery(bus, latestRef.current.searchQuery);
+      L.polyline(coords, {
+        pane: PANE_MUTED_ROUTES,
+        color: MUTED_ROUTE,
+        weight: 2,
+        opacity: matches ? 0.5 : 0.15,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+      }).addTo(group);
+
+      // Wide transparent line = comfortable click/tap target for route selection.
+      L.polyline(coords, {
+        pane: PANE_MUTED_ROUTES,
+        color: MUTED_ROUTE,
+        weight: 16,
+        opacity: 0.01,
+        interactive: true,
+        bubblingMouseEvents: false,
+      })
+        .bindTooltip(`${escapeHtml(bus.busNumber)} · ${escapeHtml(bus.name)}`, {
+          sticky: true,
+          className: 'bb-stop-label',
+        })
+        .on('click', () => latestRef.current.onSelectBus?.(bus.id))
+        .addTo(group);
+    });
+  }, [mutedRoutesKey, selectedBusId]);
+
+  // ── Bus markers: update in place on every tick, never rebuild ─────────────
+  useEffect(() => {
+    const group = busGroupRef.current;
+    const markers = busMarkersRef.current;
+    if (!group) return;
+
+    const seen = new Set<string>();
+    busList.forEach((bus) => {
+      seen.add(bus.id);
+      const isSelected = bus.id === selectedBusId;
+      const entry = markers.get(bus.id);
+
+      if (!entry) {
+        const marker = L.marker(bus.currentCoords, {
+          icon: busIcon(bus, isSelected),
+          zIndexOffset: isSelected ? 1000 : 400,
+          title: `Bus ${bus.busNumber}`,
+          alt: `Bus ${bus.busNumber}`,
+          riseOnHover: true,
+        })
+          .bindPopup(busPopupHtml(bus), { className: 'bb-popup' })
+          .on('click', () => latestRef.current.onSelectBus?.(bus.id))
+          .addTo(group);
+        markers.set(bus.id, { marker, selected: isSelected, bus });
+        return;
+      }
+
+      entry.bus = bus;
+      entry.marker.setLatLng(bus.currentCoords);
+      applyHeading(entry.marker.getElement(), headingFor(bus));
+      if (entry.selected !== isSelected) {
+        entry.selected = isSelected;
+        entry.marker.setIcon(busIcon(bus, isSelected));
+        entry.marker.setZIndexOffset(isSelected ? 1000 : 400);
+        if (!isSelected) entry.marker.closePopup();
+      }
+      // Keeps an open popup current (next stop changes); a closed popup just stores the text.
+      entry.marker.setPopupContent(busPopupHtml(bus));
+    });
+
+    markers.forEach((entry, id) => {
+      if (!seen.has(id)) {
+        entry.marker.remove();
+        group.removeLayer(entry.marker);
+        markers.delete(id);
+      }
+    });
+    syncBusDimming();
+  }, [busList, selectedBusId, searchQuery, syncBusDimming]);
 
   const handleRecenter = () => {
     const map = mapRef.current;
     if (!map) return;
     if (selectedBus) {
-      const coords = selectedBus.stopIds
-        .map((id) => STOP_BY_ID[id]?.coords)
-        .filter(Boolean) as [number, number][];
+      const coords = routeCoords(selectedBus.stopIds);
       map.fitBounds(L.latLngBounds(coords).pad(0.2), { animate: true });
     } else {
-      map.setView([22.555, 88.38], 12, { animate: true });
+      map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: true });
     }
   };
 
+  const handleLocate = () => {
+    const map = mapRef.current;
+    if (!map || locating) return;
+    if (!('geolocation' in navigator)) {
+      showLocationMessage('This browser does not support location.');
+      return;
+    }
+    setLocating(true);
+    map.locate({ setView: false, enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+  };
+
   return (
-    <section
-      id="map-section"
-      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
-    >
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-            <Navigation2 className="h-3.5 w-3.5" />
-            Interactive Geospatial Radar
+    <section id="map-section" className="beacon-map-section">
+      <div
+        ref={mapContainerRef}
+        role="region"
+        aria-label="Interactive Kolkata bus tracking map"
+        className="beacon-leaflet-map"
+      />
+      {selectedBus && (
+        <div className={`map-floating-route${popupOpen ? ' is-faded' : ''}`}>
+          <span className="map-route-dot" />
+          <div>
+            <strong>{selectedBus.busNumber} · {selectedBus.name}</strong>
+            <small>Next stop: {selectedBus.nextStop.shortName}</small>
           </div>
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-            Live Kolkata Corridor Map
-          </h2>
+          <b>{selectedBus.etaToSourceMinutes} min</b>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
-            <Radio className="h-3.5 w-3.5 animate-pulse" />
-            Simulated GPS Telemetry
-          </span>
-
-          <button
-            type="button"
-            onClick={() =>
-              setMapStyle((prev) => (prev === 'dark' ? 'osm' : 'dark'))
-            }
-            aria-label={`Switch map style, currently ${
-              mapStyle === 'dark' ? 'Dark Vector' : 'OSM Standard'
-            }`}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
-          >
-            <Layers className="h-3.5 w-3.5 text-cyan-400" />
-            {mapStyle === 'dark' ? 'Dark Vector' : 'OSM Standard'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleRecenter}
-            aria-label="Recenter map to active route"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
-          >
-            <Crosshair className="h-3.5 w-3.5 text-cyan-400" />
-            Recenter
-          </button>
+      )}
+      <div className="map-floating-controls">
+        <button
+          type="button"
+          onClick={handleLocate}
+          disabled={locating}
+          aria-label="Show my location"
+          title="Show my location"
+        >
+          <LocateFixed size={18} />
+        </button>
+        <button type="button" onClick={handleRecenter} aria-label="Fit route to map" title="Fit route to map">
+          <Crosshair size={18} />
+        </button>
+      </div>
+      {locationMessage && (
+        <div className="bb-map-toast" role="status">
+          {locationMessage}
         </div>
-      </div>
-
-      {/* Map Container */}
-      <div className="glass-panel relative overflow-hidden rounded-2xl p-1.5">
-        <div
-          ref={mapContainerRef}
-          role="region"
-          aria-label="Interactive Kolkata live bus tracking map"
-          className="h-[340px] w-full rounded-xl sm:h-[440px] lg:h-[520px]"
-        />
-
-        {/* Floating HUD Overlay */}
-        {selectedBus && (
-          <div className="pointer-events-none absolute top-4 left-4 right-4 z-[400] flex flex-wrap items-start justify-between gap-3">
-            <div className="glass-panel pointer-events-auto rounded-xl px-4 py-3">
-              <div className="flex items-center gap-2.5">
-                <span className="rounded-lg bg-gradient-to-r from-blue-500 to-cyan-400 px-2.5 py-1 font-display text-xs font-extrabold text-slate-950">
-                  {selectedBus.busNumber}
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-white">
-                    {selectedBus.name}
-                  </p>
-                  <p className="font-mono text-[11px] text-cyan-300">
-                    Next: {selectedBus.nextStop.shortName} •{' '}
-                    {selectedBus.etaToSourceMinutes}m ETA
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-panel pointer-events-auto hidden items-center gap-4 rounded-xl px-4 py-2.5 text-xs sm:flex">
-              <span className="flex items-center gap-1.5 text-slate-300">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                {sourceStop.shortName}
-              </span>
-              <span className="text-slate-600">→</span>
-              <span className="flex items-center gap-1.5 text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
-                {destinationStop.shortName}
-              </span>
-              <span className="flex items-center gap-1 border-l border-slate-700/80 pl-3 text-[11px] text-slate-400">
-                <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
-                {selectedBus.vehicleReg ?? 'WBTC Official'}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
+      )}
+      <MapStatusOverlay
+        status={basemapStatus}
+        onRetry={() => basemapRef.current?.retry()}
+      />
     </section>
   );
 };
