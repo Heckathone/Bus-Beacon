@@ -15,6 +15,17 @@ route geometry. Route requests are cached in the backend (default 24 hours) and
 deduplicated in the frontend while a request is pending. GPS ticks do not trigger
 route requests or recreate route lines.
 
+The backend GPS engine loads the same route geometry before publishing a vehicle.
+It advances a persistent distance-along-route state with gradual acceleration,
+controlled traffic slowdowns and station dwell times. REST and WebSocket responses
+serialize that same state. The frontend interpolates markers only between those
+backend fixes. If road geometry cannot be loaded, the route is not emitted as a
+moving GPS vehicle.
+
+The map-ready route records do not include verified fleet sizes or vehicle IDs.
+The simulator maintains one synthetic vehicle per mapped route rather than
+inventing additional buses on a route.
+
 ## Important accuracy limitation
 
 The current project has no GTFS `shapes.txt` or reviewed route GeoJSON. Its route

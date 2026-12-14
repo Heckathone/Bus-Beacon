@@ -21,9 +21,17 @@ interface Service {
 
 const AT_STOP_TOLERANCE = 0.05;
 
-function describe(stopsAway: number): string {
+function describe(bus: MatchedBus, stopsAway: number, statusTargetsThisStop: boolean): string {
+  if (statusTargetsThisStop && bus.stationStatus === 'AT_STATION') return 'At station';
+  if (statusTargetsThisStop && bus.stationStatus === 'ARRIVING') return 'Arriving';
+  if (statusTargetsThisStop && bus.stationStatus === 'JUST_DEPARTED') return 'Just departed';
+  if (statusTargetsThisStop && bus.stationStatus === 'PASSED') return 'Passed';
+  if (statusTargetsThisStop && bus.stationStatus === 'NOT_REACHABLE') return 'Not reachable';
+  if (statusTargetsThisStop && bus.stationStatus === 'APPROACHING' && bus.etaToStationMinutes != null) {
+    return bus.etaToStationMinutes < 1 ? 'Under 1 min' : `~${Math.round(bus.etaToStationMinutes)} min`;
+  }
   if (Math.abs(stopsAway) <= AT_STOP_TOLERANCE) return 'At this stop';
-  if (stopsAway < 0) return 'Already passed';
+  if (stopsAway < 0) return 'Passed';
   const n = Math.ceil(stopsAway);
   return `${n} stop${n === 1 ? '' : 's'} away`;
 }
@@ -92,7 +100,7 @@ export const StopDetailsCard: React.FC<StopDetailsCardProps> = ({
                   <strong>BUS {bus.busNumber}</strong>
                   <small>{bus.name}</small>
                 </span>
-                <span className="stop-card-status">{describe(stopsAway)}</span>
+                <span className="stop-card-status">{describe(bus, stopsAway, bus.sourceStop.id === stop.id)}</span>
               </button>
             </li>
           ))}

@@ -1,19 +1,40 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import AsyncMock, patch
 from fastapi.testclient import TestClient
 
-from main import app
+from main import app, gps_engine
+from data.kolkata_routes import KOLKATA_ROUTES, STOP_BY_ID
 
 
 class CatalogApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        async def geometry_for(route_id: str) -> dict:
+            route = next(route for route in KOLKATA_ROUTES if route["id"] == route_id)
+            coordinates = [STOP_BY_ID[stop_id]["coords"] for stop_id in route["stopIds"]]
+            return {
+                "coordinates": coordinates,
+                "geometry": {"type": "LineString", "coordinates": [[point[1], point[0]] for point in coordinates]},
+                "geometryType": "road-network-approximation",
+                "geometrySource": "Test fixture",
+                "distanceMeters": 1000,
+                "durationSeconds": 120,
+                "isActualBusServiceGeometry": False,
+            }
+
+        cls.geometry_patch = patch("main.get_route_geometry", new_callable=AsyncMock, side_effect=geometry_for)
+        cls.geometry_patch.start()
         cls.client = TestClient(app)
+
+    def setUp(self) -> None:
+        gps_engine.reset()
 
     @classmethod
     def tearDownClass(cls) -> None:
         cls.client.close()
+        cls.geometry_patch.stop()
 
     def test_health_and_active_routes_remain_available(self) -> None:
         self.assertEqual(self.client.get("/api/health").status_code, 200)
@@ -23,6 +44,71 @@ class CatalogApiTests(unittest.TestCase):
         self.assertEqual(routes.status_code, 200)
         self.assertEqual(stops.json()["count"], 55)
         self.assertEqual(routes.json()["count"], 12)
+
+    def test_station_search_and_station_wide_routes(self) -> None:
+        search = self.client.get("/api/stations/search", params={"q": "howrah sta"})
+        self.assertEqual(search.status_code, 200)
+        self.assertTrue(any(stop["id"] == "howrah-station" for stop in search.json()["stations"]))
+
+        # Lake Town is outside the default Howrah -> Jadavpur journey, but its
+        # own route catalogue must still be returned by station discovery.
+        routes = self.client.get("/api/stations/lake-town/routes")
+        self.assertEqual(routes.status_code, 200)
+        self.assertGreater(routes.json()["count"], 0)
+        self.assertTrue(all("lake-town" in route["stopIds"] for route in routes.json()["routes"]))
+
+        buses = self.client.get("/api/stations/lake-town/buses")
+        self.assertEqual(buses.status_code, 200)
+        self.assertEqual({bus["id"] for bus in buses.json()["buses"]}, {route["id"] for route in routes.json()["routes"]})
+        self.assertTrue(all("currentCoords" in bus for bus in buses.json()["buses"]))
+
+    def test_route_geometry_endpoint_uses_validated_geometry(self) -> None:
+        response = self.client.get("/api/routes/wbtc-ac-2/geometry")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["geometryType"], "road-network-approximation")
+        self.assertEqual(body["coordinates"][0], STOP_BY_ID["barasat"]["coords"])
+        self.assertGreaterEqual(len(body["coordinates"]), 2)
+
+    def test_journey_segment_is_clipped_and_reverses_direction(self) -> None:
+        route = next(route for route in KOLKATA_ROUTES if route["id"] == "wbtc-ac-2")
+        pickup, destination = route["stopIds"][1], route["stopIds"][3]
+        forward = self.client.get("/api/journey/segment", params={"route_id": route["id"], "pickup_id": pickup, "destination_id": destination})
+        reverse = self.client.get("/api/journey/segment", params={"route_id": route["id"], "pickup_id": destination, "destination_id": pickup})
+        self.assertEqual(forward.status_code, 200)
+        self.assertEqual(reverse.status_code, 200)
+        body = forward.json()
+        self.assertEqual(body["stopIds"], route["stopIds"][1:4])
+        self.assertEqual(body["coordinates"][0], STOP_BY_ID[pickup]["coords"])
+        self.assertEqual(body["coordinates"][-1], STOP_BY_ID[destination]["coords"])
+        self.assertEqual(reverse.json()["coordinates"], list(reversed(body["coordinates"])))
+        self.assertGreater(len(body["coordinates"]), 2)
+
+    def test_journey_options_reject_invalid_stations_and_return_route_candidates(self) -> None:
+        invalid = self.client.get("/api/journey/options", params={"pickup_id": "not-a-stop", "destination_id": "howrah-station"})
+        self.assertEqual(invalid.status_code, 400)
+        same = self.client.get("/api/journey/options", params={"pickup_id": "howrah-station", "destination_id": "howrah-station"})
+        self.assertEqual(same.status_code, 400)
+        options = self.client.get("/api/journey/options", params={"pickup_id": "barasat", "destination_id": "airport-gate-1"})
+        self.assertEqual(options.status_code, 200)
+        self.assertTrue(all("barasat" in route["stopIds"] and "airport-gate-1" in route["stopIds"] for route in options.json()["routes"]))
+        self.assertTrue(all(bus["stationStatus"] in {"APPROACHING", "ARRIVING", "AT_STATION"} for route in options.json()["routes"] for bus in route["buses"]))
+
+    def test_unknown_station_returns_not_found(self) -> None:
+        self.assertEqual(self.client.get("/api/stations/not-a-station/routes").status_code, 404)
+        self.assertEqual(self.client.get("/api/stations/not-a-station/buses").status_code, 404)
+
+    def test_websocket_sends_the_same_route_aware_gps_state(self) -> None:
+        with TestClient(app) as client:
+            with client.websocket_connect("/ws/tracking?source=howrah-station&destination=airport-gate-1") as socket:
+                frame = socket.receive_json()
+                self.assertEqual(frame["type"], "gps_update")
+                self.assertGreater(len(frame["buses"]), 0)
+                bus = frame["buses"][0]
+                self.assertIn("currentSpeedKph", bus)
+                self.assertIn("stationStatus", bus)
+                self.assertIn("lastGpsUpdate", bus)
+                self.assertEqual(len(bus["currentCoords"]), 2)
 
     def test_wbtc_catalog_contract(self) -> None:
         response = self.client.get("/api/catalog/wbtc")

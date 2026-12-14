@@ -45,6 +45,14 @@ export interface BusRoute {
   vehicleReg: string | null;
 }
 
+export interface JourneyRouteOption extends BusRoute { buses: MatchedBus[] }
+export interface JourneyOptionsResponse { pickup: BusStop; destination: BusStop; routes: JourneyRouteOption[]; count: number }
+export interface JourneySegmentResponse {
+  routeId: string; pickupStop: BusStop; destinationStop: BusStop; stopIds: string[]; stops: BusStop[];
+  intermediateStops: BusStop[]; coordinates: [number, number][]; distanceMeters: number;
+  estimatedDurationMinutes: number; geometrySource: string; geometryType: string;
+}
+
 export interface MatchedBus extends BusRoute {
   sourceStop: BusStop;
   destinationStop: BusStop;
@@ -67,6 +75,84 @@ export interface MatchedBus extends BusRoute {
   hasDepartedPrecedingStop: boolean;
   hasReachedDestination: boolean;
   gpsMode?: string;
+  stationStatus?: 'APPROACHING' | 'ARRIVING' | 'AT_STATION' | 'JUST_DEPARTED' | 'PASSED' | 'NOT_REACHABLE';
+  etaToStationMinutes?: number | null;
+  departureEtaSeconds?: number | null;
+  distanceToStationMeters?: number | null;
+  currentSpeedKph?: number;
+  directionOfTravel?: string;
+  headingDegrees?: number;
+  movementState?: string;
+  lastGpsUpdate?: string;
+}
+
+export interface WbtcCatalogResponse {
+  datasetVersion: number;
+  operator: string;
+  sourceUrl: string;
+  sourceTitle: string;
+  registerEntryCount: number;
+  routes: Array<{
+    registerEntry: number;
+    routeNumber: string;
+    origin: string;
+    destination: string;
+    source: { url: string; pageNumber: number };
+    recordStatus: string;
+    operatingStatus: string;
+    stopGeocodingStatus: string;
+    roadGeometryStatus: string;
+    notes: string[];
+    publishedStoppagesTranscription: string;
+    transcriptionNote: string;
+    routeActivationStatus: string;
+  }>;
+}
+
+export interface PrivateCatalogResponse {
+  datasetVersion: number;
+  operatorType: string;
+  routes: unknown[];
+  note: string;
+}
+
+export interface StopReviewResponse {
+  uniquePublishedStopLabels: number;
+  summary: {
+    matched_existing_stop_exact_alias: number;
+    needs_manual_match_review: number;
+    needs_new_stop_verification: number;
+  };
+  stops: Array<{
+    stopKey: string;
+    normalizedLabel: string;
+    occurrenceCount: number;
+    matchStatus: string;
+    routeReferences: Array<{ routeNumber: string }>;
+    labelVariants: Array<{ label: string; occurrences: number }>;
+    candidateExistingStops: Array<{ name: string; similarity: number }>;
+  }>;
+}
+
+export interface RouteStopSequencesResponse {
+  reviewSummary: { canonicalSequenceCount: number };
+  routes: Array<{
+    routeNumber: string;
+    origin: string;
+    destination: string;
+    source: { pageNumber: number };
+    publishedStoppagesTranscription: string;
+    endpointOverlapReview: { handling: string };
+    directionReview: { status: string };
+    reviewFlags: string[];
+    canonicalStopSequence: Array<{
+      sequence: number;
+      stopKey: string;
+      label: string;
+      matchStatus: string;
+      segmentationReviewStatus: string;
+    }>;
+  }>;
 }
 
 export interface TransitNotification {

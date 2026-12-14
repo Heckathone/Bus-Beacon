@@ -1,4 +1,13 @@
-import type { BusStop, MatchedBus } from '../types/transit';
+import type {
+  BusStop,
+  MatchedBus,
+  PrivateCatalogResponse,
+  RouteStopSequencesResponse,
+  StopReviewResponse,
+  WbtcCatalogResponse,
+  JourneyOptionsResponse,
+  JourneySegmentResponse,
+} from '../types/transit';
 
 export type BackendConnectionStatus =
   | 'connected'
@@ -113,7 +122,7 @@ export function createTrackingSocket(
     };
 
     ws.onerror = () => {
-      handlers.onError('WebSocket connection error — using fallback mode.');
+      handlers.onError('WebSocket connection error — waiting for the GPS feed to reconnect.');
     };
 
     ws.onclose = () => {
@@ -153,3 +162,51 @@ export function createTrackingSocket(
     },
   };
 }
+
+export async function fetchRoutesForStation(stationId: string): Promise<import('../types/transit').BusRoute[]> {
+  const res = await fetch(`${API_BASE}/api/stations/${encodeURIComponent(stationId)}/routes`);
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error((body as { detail?: string }).detail ?? `Failed to load station routes (${res.status})`);
+  }
+  const data = (await res.json()) as { routes: import('../types/transit').BusRoute[] };
+  return data.routes;
+}
+
+export async function fetchBusesForStation(stationId: string): Promise<MatchedBus[]> {
+  const res = await fetch(`${API_BASE}/api/stations/${encodeURIComponent(stationId)}/buses`);
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error((body as { detail?: string }).detail ?? `Failed to load station buses (${res.status})`);
+  }
+  const data = (await res.json()) as { buses: MatchedBus[] };
+  return data.buses;
+}
+
+export async function fetchJourneyOptions(pickupId: string, destinationId: string): Promise<JourneyOptionsResponse> {
+  const params = new URLSearchParams({ pickup_id: pickupId, destination_id: destinationId });
+  const res = await fetch(`${API_BASE}/api/journey/options?${params}`);
+  if (!res.ok) { const body = await res.json().catch(() => ({})); throw new Error((body as { detail?: string }).detail ?? `Journey search failed (${res.status})`); }
+  return await res.json() as JourneyOptionsResponse;
+}
+
+export async function fetchJourneySegment(routeId: string, pickupId: string, destinationId: string): Promise<JourneySegmentResponse> {
+  const params = new URLSearchParams({ route_id: routeId, pickup_id: pickupId, destination_id: destinationId });
+  const res = await fetch(`${API_BASE}/api/journey/segment?${params}`);
+  if (!res.ok) { const body = await res.json().catch(() => ({})); throw new Error((body as { detail?: string }).detail ?? `Route segment failed (${res.status})`); }
+  return await res.json() as JourneySegmentResponse;
+}
+
+async function fetchCatalog<T>(path: string): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`);
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error((body as { detail?: string }).detail ?? `Catalog request failed (${response.status})`);
+  }
+  return (await response.json()) as T;
+}
+
+export const fetchWbtcCatalog = () => fetchCatalog<WbtcCatalogResponse>('/api/catalog/wbtc');
+export const fetchPrivateCatalog = () => fetchCatalog<PrivateCatalogResponse>('/api/catalog/private');
+export const fetchStopReviewQueue = () => fetchCatalog<StopReviewResponse>('/api/catalog/stop-review');
+export const fetchRouteStopSequences = () => fetchCatalog<RouteStopSequencesResponse>('/api/catalog/route-stop-sequences');

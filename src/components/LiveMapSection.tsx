@@ -5,12 +5,14 @@ import { MaptoolkitLogoControl } from '@maptoolkit/leaflet-logo';
 import { Crosshair, LocateFixed } from 'lucide-react';
 import { STOP_BY_ID } from '../data/kolkataTransit';
 import type { BusStop, MatchedBus } from '../types/transit';
+import type { JourneySegmentResponse } from '../types/transit';
 import {
   attachMaptoolkitBasemap,
   type BasemapController,
   type BasemapStatus,
 } from './map/maptoolkitBasemap';
 import { busMatchesQuery, stopMatchesQuery } from '../utils/busSearch';
+import { fetchRoadRouteLatLngs } from '../services/roadRouting';
 import {
   applyHeading,
   busIcon,
@@ -38,6 +40,11 @@ interface LiveMapSectionProps {
   selectedStopId?: string | null;
   /** Called when a stop is picked on the map, or its popup is closed (null). */
   onSelectStop?: (stopId: string | null) => void;
+  /** Station selected from autocomplete; used to centre the map before a route is chosen. */
+  focusStop?: BusStop | null;
+  journeyMode?: boolean;
+  journeySegment?: JourneySegmentResponse | null;
+  journeySegmentLoading?: boolean;
 }
 
 const DEFAULT_CENTER: [number, number] = [22.555, 88.38];
@@ -52,6 +59,7 @@ interface BusMarkerEntry {
   marker: L.Marker;
   selected: boolean;
   bus: MatchedBus;
+  animationFrame: number | null;
 }
 
 interface StopMarkerEntry {
@@ -67,6 +75,23 @@ function routeCoords(stopIds: string[]): [number, number][] {
     .filter(Boolean) as [number, number][];
 }
 
+function animateMarker(entry: BusMarkerEntry, target: [number, number], durationMs = 1350): void {
+  if (entry.animationFrame !== null) cancelAnimationFrame(entry.animationFrame);
+  const start = entry.marker.getLatLng();
+  const startedAt = performance.now();
+  const frame = (now: number) => {
+    const progress = Math.min(1, (now - startedAt) / durationMs);
+    const eased = progress * progress * (3 - 2 * progress);
+    entry.marker.setLatLng([
+      start.lat + (target[0] - start.lat) * eased,
+      start.lng + (target[1] - start.lng) * eased,
+    ]);
+    if (progress < 1) entry.animationFrame = requestAnimationFrame(frame);
+    else entry.animationFrame = null;
+  };
+  entry.animationFrame = requestAnimationFrame(frame);
+}
+
 export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
   selectedBus,
   sourceStop,
@@ -76,6 +101,10 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
   searchQuery = '',
   selectedStopId = null,
   onSelectStop,
+  focusStop = null,
+  journeyMode = false,
+  journeySegment = null,
+  journeySegmentLoading = false,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -114,6 +143,9 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
     searchQuery,
     selectedStopId,
     onSelectStop,
+    focusStop,
+    journeyMode,
+    journeySegment,
   });
   useEffect(() => {
     latestRef.current = {
@@ -125,6 +157,9 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
       searchQuery,
       selectedStopId,
       onSelectStop,
+      focusStop,
+      journeyMode,
+      journeySegment,
     };
   });
 
@@ -132,7 +167,7 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
   const selectedRouteKey = selectedBus
     ? `${selectedBus.id}|${selectedBus.stopIds.join(',')}`
     : 'none';
-  const journeyKey = `${sourceStop.id}:${sourceStop.coords.join(',')}|${destinationStop.id}:${destinationStop.coords.join(',')}`;
+  const journeyKey = `${journeyMode ? 'journey' : 'discovery'}:${sourceStop.id}:${sourceStop.coords.join(',')}|${destinationStop.id}:${destinationStop.coords.join(',')}|${focusStop?.id ?? 'none'}|${journeySegment?.routeId ?? ''}|${journeySegment?.coordinates.length ?? 0}`;
   const mutedRoutesKey = busList
     .filter((b) => b.id !== selectedBusId)
     .map((b) => `${b.id}|${b.stopIds.join(',')}|${busMatchesQuery(b, searchQuery) ? 1 : 0}`)
@@ -235,6 +270,9 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
       mutedRoutesGroupRef.current = null;
       busGroupRef.current = null;
       userGroupRef.current = null;
+      busMarkers.forEach((entry) => {
+        if (entry.animationFrame !== null) cancelAnimationFrame(entry.animationFrame);
+      });
       busMarkers.clear();
       stopMarkers.clear();
       lastFitKeyRef.current = '';
@@ -273,7 +311,8 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
     const map = mapRef.current;
     const group = selectedRouteGroupRef.current;
     if (!map || !group) return;
-    const { selectedBus: bus, sourceStop: src, destinationStop: dst } = latestRef.current;
+    const controller = new AbortController();
+    const { selectedBus: bus, sourceStop: src, destinationStop: dst, focusStop: focus, journeyMode: planning, journeySegment: segment } = latestRef.current;
 
     // Removing markers closes their popups; that must not clear the user's stop selection.
     redrawingRef.current = true;
@@ -312,33 +351,26 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
 
     let bounds: L.LatLngBounds;
 
-    if (!bus) {
+    if (planning && segment) {
+      segment.stops.forEach((stop) => addStopMarker(stop, stop.id === src.id ? 'source' : stop.id === dst.id ? 'destination' : 'corridor'));
+      const line = L.polyline(segment.coordinates, { pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 3.5, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(group);
+      L.polyline(segment.coordinates, { pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 8, opacity: 0.16, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(group);
+      bounds = line.getBounds().pad(0.2);
+    } else if (planning) {
       addStopMarker(src, 'source');
       addStopMarker(dst, 'destination');
       bounds = L.latLngBounds([src.coords, dst.coords]).pad(0.35);
+    } else if (!bus) {
+      if (focus) {
+        addStopMarker(focus, 'source');
+        bounds = L.latLngBounds([focus.coords]).pad(0.35);
+        map.setView(focus.coords, 15, { animate: true });
+      } else {
+        addStopMarker(src, 'source');
+        addStopMarker(dst, 'destination');
+        bounds = L.latLngBounds([src.coords, dst.coords]).pad(0.35);
+      }
     } else {
-      const coords = routeCoords(bus.stopIds);
-
-      // Soft glow under the main line keeps the route readable on dark roads without being heavy.
-      L.polyline(coords, {
-        pane: PANE_SELECTED_ROUTE,
-        color: GOLD,
-        weight: 8,
-        opacity: 0.16,
-        lineCap: 'round',
-        lineJoin: 'round',
-        interactive: false,
-      }).addTo(group);
-      const line = L.polyline(coords, {
-        pane: PANE_SELECTED_ROUTE,
-        color: GOLD,
-        weight: 3.5,
-        opacity: 0.95,
-        lineCap: 'round',
-        lineJoin: 'round',
-        interactive: false,
-      }).addTo(group);
-
       bus.stopIds.forEach((stopId) => {
         const stop = STOP_BY_ID[stopId];
         if (!stop) return;
@@ -346,7 +378,26 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
           stop.id === src.id ? 'source' : stop.id === dst.id ? 'destination' : 'corridor';
         addStopMarker(stop, role);
       });
-      bounds = line.getBounds().pad(0.2);
+      bounds = L.latLngBounds(routeCoords(bus.stopIds)).pad(0.2);
+      void fetchRoadRouteLatLngs(bus.id, controller.signal)
+        .then((coords) => {
+          if (controller.signal.aborted || mapRef.current !== map) return;
+          // Keep the existing route colors and line styling; only the geometry follows roads.
+          L.polyline(coords, {
+            pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 8, opacity: 0.16,
+            lineCap: 'round', lineJoin: 'round', interactive: false,
+          }).addTo(group);
+          const line = L.polyline(coords, {
+            pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 3.5, opacity: 0.95,
+            lineCap: 'round', lineJoin: 'round', interactive: false,
+          }).addTo(group);
+          bounds = line.getBounds().pad(0.2);
+          const fitKey = `${selectedRouteKey}#${journeyKey}`;
+          if (lastFitKeyRef.current === fitKey) map.fitBounds(bounds, { animate: true });
+        })
+        .catch(() => {
+          // No straight-line substitute: leave the basemap and stop markers visible.
+        });
     }
 
     // Only re-fit when the route or journey actually changed, never on position updates.
@@ -356,7 +407,8 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
       map.fitBounds(bounds, { animate: true });
     }
     syncStopSelection();
-  }, [selectedRouteKey, journeyKey, syncStopSelection]);
+    return () => controller.abort();
+  }, [selectedRouteKey, journeyKey, syncStopSelection, journeyMode, journeySegment, journeySegmentLoading]);
 
   // Selection from outside the map (search, right panel) or a search-text change.
   useEffect(() => {
@@ -369,13 +421,18 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
     if (!group) return;
     group.clearLayers();
 
-    const { busList: list, selectedBus: current } = latestRef.current;
+    const { busList: list, selectedBus: current, journeyMode: planning } = latestRef.current;
+    if (planning) return;
+    const controller = new AbortController();
     list.forEach((bus) => {
       if (bus.id === current?.id) return;
-      const coords = routeCoords(bus.stopIds);
-      if (coords.length < 2) return;
+      const stops = bus.stopIds.map((id) => STOP_BY_ID[id]).filter(Boolean);
+      if (stops.length < 2) return;
 
       const matches = busMatchesQuery(bus, latestRef.current.searchQuery);
+      void fetchRoadRouteLatLngs(bus.id, controller.signal)
+        .then((coords) => {
+      if (controller.signal.aborted) return;
       L.polyline(coords, {
         pane: PANE_MUTED_ROUTES,
         color: MUTED_ROUTE,
@@ -401,7 +458,12 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
         })
         .on('click', () => latestRef.current.onSelectBus?.(bus.id))
         .addTo(group);
+        })
+        .catch(() => {
+          // Skip unavailable routes rather than drawing a straight line.
+        });
     });
+    return () => controller.abort();
   }, [mutedRoutesKey, selectedBusId]);
 
   // ── Bus markers: update in place on every tick, never rebuild ─────────────
@@ -427,12 +489,12 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
           .bindPopup(busPopupHtml(bus), { className: 'bb-popup' })
           .on('click', () => latestRef.current.onSelectBus?.(bus.id))
           .addTo(group);
-        markers.set(bus.id, { marker, selected: isSelected, bus });
+        markers.set(bus.id, { marker, selected: isSelected, bus, animationFrame: null });
         return;
       }
 
       entry.bus = bus;
-      entry.marker.setLatLng(bus.currentCoords);
+      animateMarker(entry, bus.currentCoords);
       applyHeading(entry.marker.getElement(), headingFor(bus));
       if (entry.selected !== isSelected) {
         entry.selected = isSelected;
@@ -446,6 +508,7 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
 
     markers.forEach((entry, id) => {
       if (!seen.has(id)) {
+        if (entry.animationFrame !== null) cancelAnimationFrame(entry.animationFrame);
         entry.marker.remove();
         group.removeLayer(entry.marker);
         markers.delete(id);

@@ -47,6 +47,9 @@ function distanceMeters(a: [number, number], b: [number, number]): number {
  * Null when the bus is at/near that stop or has finished.
  */
 export function headingFor(bus: MatchedBus): number | null {
+  if (bus.headingDegrees !== undefined && bus.movementState !== 'dwelling' && bus.movementState !== 'at_terminal') {
+    return Math.round(bus.headingDegrees);
+  }
   if (bus.hasReachedDestination) return null;
   const target = bus.nextStop?.coords;
   if (!target) return null;
@@ -111,6 +114,10 @@ export function busPopupHtml(bus: MatchedBus): string {
     <span>${escapeHtml(bus.name)}</span>
     <span class="bb-popup-meta">${escapeHtml(bus.vehicleReg ?? 'Registration not published')}</span>
     <span class="bb-popup-meta">Next stop: ${escapeHtml(bus.nextStop.name)}</span>
+    ${bus.stationStatus ? `<span class="bb-popup-meta">${escapeHtml(bus.stationStatus.replaceAll('_', ' '))} ${escapeHtml(bus.sourceStop.shortName)}</span>` : ''}
+    ${bus.currentSpeedKph !== undefined ? `<span class="bb-popup-meta">Speed: ${bus.currentSpeedKph.toFixed(1)} km/h</span>` : ''}
+    ${bus.directionOfTravel ? `<span class="bb-popup-meta">Direction: ${escapeHtml(bus.directionOfTravel)}</span>` : ''}
+    ${bus.lastGpsUpdate ? `<span class="bb-popup-meta">GPS: ${escapeHtml(new Date(bus.lastGpsUpdate).toLocaleTimeString())}</span>` : ''}
     <span class="bb-popup-sim">Simulated GPS telemetry</span>
   </div>`;
 }
