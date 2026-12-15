@@ -1,5 +1,7 @@
 # Bus Beacon — Project Audit
 
+> **Historical snapshot:** This audit documents the project before the final complete-route activation. Its statements that only 12 routes were active, coordinates were incomplete, and the full catalogue was not journey-searchable have been superseded by `COMPLETE_ROUTE_ACTIVATION_REPORT.md` and `IMPLEMENTATION_STATUS.md`. The current runtime contains 110 journey-ready routes. The original transcription visual-QA and live OSRM limitations remain.
+
 Audit basis: the supplied repository archive, inspected on 13 December 2026. This audit distinguishes checked-in implementation from claims that require external or visual evidence.
 
 ## Executive summary

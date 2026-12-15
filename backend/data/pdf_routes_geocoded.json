@@ -1,0 +1,4772 @@
+{
+  "sourceFile": "BUS_ROUTES_BACKEND_READY.pdf",
+  "geocoder": "OpenStreetMap Nominatim-compatible endpoint",
+  "coordinatePolicy": "Approximate stop-name geocodes; coordsVerified=false",
+  "routeCountInSource": 74,
+  "activeRouteCount": 1,
+  "pendingRouteCount": 73,
+  "geocodedStopCount": 336,
+  "routes": [
+    {
+      "id": "pdf-e-4",
+      "busNumber": "E-4",
+      "sourcePdfRouteNumber": "E-4",
+      "name": "Parnasree — Howrah Station",
+      "category": "WBTC",
+      "operator": "West Bengal Transport Corporation (WBTC)",
+      "originTerminal": "Parnasree",
+      "destinationTerminal": "Howrah Station",
+      "direction": "PDF stop order (direction not independently verified)",
+      "operatingStatus": "published_in_supplied_pdf_unverified",
+      "liveStatusVerified": false,
+      "sourceUrl": "user-supplied BUS_ROUTES_BACKEND_READY.pdf",
+      "verificationStatus": "pdf_sequence_with_approximate_osm_geocodes",
+      "stopIds": [
+        "parnasree",
+        "taratala",
+        "pdf-majherhat",
+        "mominpur",
+        "pdf-ekbalpur",
+        "khidirpur",
+        "hastings",
+        "pdf-fort-william",
+        "pdf-mayo-road",
+        "esplanade",
+        "bbd-bag",
+        "barabazar",
+        "howrah-station"
+      ],
+      "officialStopSequence": [
+        "Parnasree",
+        "Taratala",
+        "Majherhat",
+        "Mominpur",
+        "Ekbalpur",
+        "Khidirpur",
+        "Hastings",
+        "Fort William",
+        "Mayo Road",
+        "Esplanade",
+        "B.B.D. Bag",
+        "Burrabazar",
+        "Howrah Station"
+      ],
+      "initialProgress": 0.18,
+      "speedPerTick": 0.014,
+      "baseEtaMinutes": 5,
+      "nextHeadwayMinutes": 15,
+      "routeDataNote": "Stop order comes from the supplied PDF; stop coordinates are approximate name geocodes; road geometry is an OSRM approximation, not verified WBTC service geometry.",
+      "coordinateVerification": "unverified_approximate",
+      "gpsDataSource": "simulated_not_vehicle_telemetry"
+    }
+  ],
+  "stops": [
+    {
+      "id": "pdf-tank-no-10",
+      "name": "Tank No. 10",
+      "shortName": "Tank No. 10",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.582184,
+        88.423967
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Tank No 10, Sector II, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-techno-india",
+      "name": "Techno India",
+      "shortName": "Techno India",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.578685,
+        88.476005
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Techno India College of Technology, New Town Road, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "id": "pdf-swasthya-bhawan",
+      "name": "Swasthya Bhawan",
+      "shortName": "Swasthya Bhawan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.57153,
+        88.428787
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Swasthya Bhawan, Street Number 13, DN Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-sdf-building",
+      "name": "SDF Building",
+      "shortName": "SDF Building",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.56888,
+        88.431054
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "SDF Building, Ring Road, GP Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-webel-more",
+      "name": "Webel More",
+      "shortName": "Webel More",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.571976,
+        88.432287
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Webel More, Street Number 13, EN Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-college-more-sector-v",
+      "name": "College More (Sector V)",
+      "shortName": "College More (Sector V)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.574925,
+        88.433904
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "College More, Street Number 13, DN Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-technopolis",
+      "name": "Technopolis",
+      "shortName": "Technopolis",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.579711,
+        88.437881
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Technopolis, Ring Road, CP Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700102, India"
+    },
+    {
+      "id": "pdf-dlf-1",
+      "name": "DLF-1",
+      "shortName": "DLF-1",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.581384,
+        88.450772
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "DLF 1, Street Number 64, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700163, India"
+    },
+    {
+      "id": "pdf-nazrul-tirtha",
+      "name": "Nazrul Tirtha",
+      "shortName": "Nazrul Tirtha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.581665,
+        88.453242
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nazrul Tirtha, NBCC, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700163, India"
+    },
+    {
+      "id": "pdf-new-town-bus-stand",
+      "name": "New Town Bus Stand",
+      "shortName": "New Town Bus Stand",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.581609,
+        88.45273
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "New Town Bus Stand, NBCC, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700163, India"
+    },
+    {
+      "id": "pdf-axis-mall",
+      "name": "Axis Mall",
+      "shortName": "Axis Mall",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.579502,
+        88.459921
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Axis Mall, Biswa Bangla Sarani, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700162, India"
+    },
+    {
+      "id": "pdf-rabindra-tirtha",
+      "name": "Rabindra Tirtha",
+      "shortName": "Rabindra Tirtha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.57908,
+        88.473528
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rabindra Tirtha, DG-17, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700156, India"
+    },
+    {
+      "id": "pdf-tata-medical-centre",
+      "name": "Tata Medical Centre",
+      "shortName": "Tata Medical Centre",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.577624,
+        88.480083
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Tata Medical Centre, Street 247, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "id": "pdf-unitech",
+      "name": "Unitech",
+      "shortName": "Unitech",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.575053,
+        88.483059
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Unitech Infospace, Action Area III, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "id": "pdf-dlf-2",
+      "name": "DLF-2",
+      "shortName": "DLF-2",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.565934,
+        88.516868
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "DLF New Town Heights, Action Area III, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-ecospace",
+      "name": "Ecospace",
+      "shortName": "Ecospace",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.585944,
+        88.490186
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ecospace Seating Area Path2, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "id": "pdf-aliah-university",
+      "name": "Aliah University",
+      "shortName": "Aliah University",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.590435,
+        88.485724
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Aliah University, Street 333, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "id": "pdf-the-westin",
+      "name": "The Westin",
+      "shortName": "The Westin",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.592253,
+        88.475212
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "The Westin, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700156, India"
+    },
+    {
+      "id": "pdf-eco-park",
+      "name": "Eco Park",
+      "shortName": "Eco Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.602236,
+        88.464741
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Eco Park, Action Area II, Kolkata, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700156, India"
+    },
+    {
+      "id": "pdf-city-centre-2",
+      "name": "City Centre 2",
+      "shortName": "City Centre 2",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.62328,
+        88.450398
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "City Centre 2, Rajarhat Gopalpur, Kolkata, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700157, India"
+    },
+    {
+      "id": "pdf-chinar-park",
+      "name": "Chinar Park",
+      "shortName": "Chinar Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.623593,
+        88.441046
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chinar Park, Rajarhat Gopalpur, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700157, India"
+    },
+    {
+      "id": "pdf-haldiram",
+      "name": "Haldiram",
+      "shortName": "Haldiram",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.541381,
+        88.347533
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Haldiram, Acharya Jagadish Chandra Bose Road, Bhowanipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700020, India"
+    },
+    {
+      "id": "pdf-belghoria-expressway",
+      "name": "Belghoria Expressway",
+      "shortName": "Belghoria Expressway",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.651391,
+        88.398271
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Belghoria Expressway, Belgharia, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700056, India"
+    },
+    {
+      "id": "pdf-durganagar",
+      "name": "Durganagar",
+      "shortName": "Durganagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.650497,
+        88.419215
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Durganagar, N.S.Sarani Road, Birati, Dum Dum, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700079, India"
+    },
+    {
+      "id": "pdf-prafulla-nagar",
+      "name": "Prafulla Nagar",
+      "shortName": "Prafulla Nagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.618394,
+        88.406853
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Prafulla Nagar Road, Chhatakal, Nagerbazar, South Dumdum, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700074, India"
+    },
+    {
+      "id": "pdf-baranagar-road-station",
+      "name": "Baranagar Road Station",
+      "shortName": "Baranagar Road Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.653486,
+        88.378858
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Baranagar Road, Belghoria Expressway, Dunlop, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700108, India"
+    },
+    {
+      "id": "pdf-dakshineswar",
+      "name": "Dakshineswar",
+      "shortName": "Dakshineswar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.654827,
+        88.357578
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dakshineswar Kali Hindu Temple, Vivekananda Setu, Dakshineswar, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700076, India"
+    },
+    {
+      "id": "pdf-bally-ghat",
+      "name": "Bally Ghat",
+      "shortName": "Bally Ghat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.652471,
+        88.347925
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bally Ghat, SH2, Bally, Greater Kolkata, Bally Jagachha, Howrah, West Bengal, 712258, India"
+    },
+    {
+      "id": "pdf-bally-halt",
+      "name": "Bally Halt",
+      "shortName": "Bally Halt",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.652328,
+        88.338538
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bally Halt, Belghoria Expressway, Bally, Greater Kolkata, Bally Jagachha, Howrah, West Bengal, 711227, India"
+    },
+    {
+      "id": "pdf-rajchandrapur",
+      "name": "Rajchandrapur",
+      "shortName": "Rajchandrapur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.652914,
+        88.321314
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rajchandrapur, Belghoria Expressway, Bally, Greater Kolkata, Bally Jagachha, Howrah, West Bengal, 711227, India"
+    },
+    {
+      "id": "pdf-patuli",
+      "name": "Patuli",
+      "shortName": "Patuli",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.471865,
+        88.38979
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Patuli, Baghajatin, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700094, India"
+    },
+    {
+      "id": "pdf-hiland-park",
+      "name": "Hiland Park",
+      "shortName": "Hiland Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.484775,
+        88.388393
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hiland Park, Baghajatin, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700094, India"
+    },
+    {
+      "id": "pdf-peerless-hospital",
+      "name": "Peerless Hospital",
+      "shortName": "Peerless Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.480964,
+        88.393821
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Peerless Hospital and B.K.Roy Research Center, Krishak Pally Road, Panchasayar, Baghajatin, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700094, India"
+    },
+    {
+      "id": "pdf-mukundapur",
+      "name": "Mukundapur",
+      "shortName": "Mukundapur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.495626,
+        88.398449
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jyotirindra Nandi, Eastern Metropolitan Bypass, Ajoynagar, Mukundapur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700099, India"
+    },
+    {
+      "id": "pdf-kalikapur",
+      "name": "Kalikapur",
+      "shortName": "Kalikapur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.505302,
+        88.400996
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kavi Sukanta, Eastern Metropolitan Bypass, Mukundapur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-ruby-hospital",
+      "name": "Ruby Hospital",
+      "shortName": "Ruby Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.514851,
+        88.401428
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hemanta Mukhopadhyay, Eastern Metropolitan Bypass, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-rajdanga",
+      "name": "Rajdanga",
+      "shortName": "Rajdanga",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.514413,
+        88.392977
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rajdanga, Rash Behari Avenue Connector, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-acropolis-mall",
+      "name": "Acropolis Mall",
+      "shortName": "Acropolis Mall",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.515204,
+        88.393258
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Acropolis, 1858, Rajdanga Main Road, Ruby Park East, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-bosepukur",
+      "name": "Bosepukur",
+      "shortName": "Bosepukur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.51917,
+        88.384754
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bosepukur Sitala Mandir, Rash Behari Avenue Connector, Ruby Park East, Kushtia, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700039, India"
+    },
+    {
+      "id": "pdf-ballygunge-station",
+      "name": "Ballygunge Station",
+      "shortName": "Ballygunge Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.519341,
+        88.371978
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ballygunge Junction, Ballygunge Station Road, Kushtia, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700042, India"
+    },
+    {
+      "id": "pdf-deshapriya-park",
+      "name": "Deshapriya Park",
+      "shortName": "Deshapriya Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.518435,
+        88.353515
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Deshapriya Park, Manoharpukur, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-lake-mall",
+      "name": "Lake Mall",
+      "shortName": "Lake Mall",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.516501,
+        88.348851
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Lake Mall, Parasar Road, Kalighat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700026, India"
+    },
+    {
+      "id": "pdf-kalighat",
+      "name": "Kalighat",
+      "shortName": "Kalighat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.515331,
+        88.347705
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kalighat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700026, India"
+    },
+    {
+      "id": "pdf-maidan",
+      "name": "Maidan",
+      "shortName": "Maidan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.550349,
+        88.345713
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Maidan, Esplanade, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700038, India"
+    },
+    {
+      "id": "pdf-mayo-road",
+      "name": "Mayo Road",
+      "shortName": "Mayo Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.561804,
+        88.347824
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mayo Road, Esplanade, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700001, India"
+    },
+    {
+      "id": "pdf-bbd-bag",
+      "name": "BBD Bag",
+      "shortName": "BBD Bag",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.573176,
+        88.349605
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "BBD Bag North, B. B. D. Bagh, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700069, India"
+    },
+    {
+      "id": "pdf-kamalgazi",
+      "name": "Kamalgazi",
+      "shortName": "Kamalgazi",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.449524,
+        88.395539
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kamalgazi, Rajpur Sonarpur, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 700150, India"
+    },
+    {
+      "id": "pdf-pepsi-factory",
+      "name": "Pepsi Factory",
+      "shortName": "Pepsi Factory",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.456876,
+        88.394254
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Pepsi Factory, Eastern Metropolitan Bypass, Garia, Rajpur Sonarpur, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 700150, India"
+    },
+    {
+      "id": "pdf-golaghata",
+      "name": "Golaghata",
+      "shortName": "Golaghata",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.596106,
+        88.400305
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Golaghata, Kazi Nazrul Islam Avenue, AA Block, Lake Town, South Dumdum, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700089, India"
+    },
+    {
+      "id": "pdf-maniktala",
+      "name": "Maniktala",
+      "shortName": "Maniktala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.58809,
+        88.385283
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700067, India"
+    },
+    {
+      "id": "pdf-bidhannagar-station",
+      "name": "Bidhannagar Station",
+      "shortName": "Bidhannagar Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.59126,
+        88.390964
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bidhannagar Road, CIT Road, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700054, India"
+    },
+    {
+      "id": "pdf-hudco",
+      "name": "HUDCO",
+      "shortName": "HUDCO",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.590024,
+        88.393302
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hudco, CIT Road, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700067, India"
+    },
+    {
+      "id": "pdf-mani-square",
+      "name": "Mani Square",
+      "shortName": "Mani Square",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.577767,
+        88.400552
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mani Square Mall, Eastern Metropolitan Bypass, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700048, India"
+    },
+    {
+      "id": "pdf-nicco-park",
+      "name": "Nicco Park",
+      "shortName": "Nicco Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.570933,
+        88.422182
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nicco Park, Salt Lake Bypass, KC Block, Sector IV, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700098, India"
+    },
+    {
+      "id": "pdf-wipro",
+      "name": "Wipro",
+      "shortName": "Wipro",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.579196,
+        88.430768
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Wipro Tower 5, CN-1,, CN-1, Camac St, DN Block, Sector V,, Salt Lake Bypass, EM Block, Sector V, Kolkata, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-shapoorji-housing-complex",
+      "name": "Shapoorji Housing Complex",
+      "shortName": "Shapoorji Housing Complex",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.566963,
+        88.513828
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Shapoorji Pallonji Sukhobrishti Housing Complex, A48, Newtown Heights, DLF New Town Heights, Action Area III, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700135, India"
+    },
+    {
+      "id": "pdf-sakherbazar",
+      "name": "Sakherbazar",
+      "shortName": "Sakherbazar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.474897,
+        88.309889
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sakherbazar, Diamond Harbour Road, Thakurpukur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700008, India"
+    },
+    {
+      "id": "pdf-motilal-gupta-road",
+      "name": "Motilal Gupta Road",
+      "shortName": "Motilal Gupta Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.486565,
+        88.331713
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Motilal Gupta Road, Ashok Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700082, India"
+    },
+    {
+      "id": "pdf-sitala-mandir",
+      "name": "Sitala Mandir",
+      "shortName": "Sitala Mandir",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.63066,
+        88.380658
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sitala Mandir, KC Ghosh Road, Cossipore, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700050, India"
+    },
+    {
+      "id": "pdf-sodepur-behala",
+      "name": "Sodepur (Behala)",
+      "shortName": "Sodepur (Behala)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.48161,
+        88.331715
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sodepur Pragati Sangha, Motilal Gupta Rd, Ashok Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700008, India"
+    },
+    {
+      "id": "pdf-muchipara",
+      "name": "Muchipara",
+      "shortName": "Muchipara",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.566664,
+        88.365341
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Muchipara Police Station, Refugee Lane, Chandni Chowk East, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700009, India"
+    },
+    {
+      "id": "pdf-karunamoyee-tollygunge",
+      "name": "Karunamoyee (Tollygunge)",
+      "shortName": "Karunamoyee (Tollygunge)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.48515,
+        88.334945
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Karunamoyee Ghat Road, Paschim Putiary, Ashok Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700082, India"
+    },
+    {
+      "id": "pdf-mr-bangur-hospital",
+      "name": "MR Bangur Hospital",
+      "shortName": "MR Bangur Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.499444,
+        88.346465
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "MR Bangur Hospital, Deshapran Sashmal Road, Tollygunge, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700033, India"
+    },
+    {
+      "id": "pdf-lake-gardens",
+      "name": "Lake Gardens",
+      "shortName": "Lake Gardens",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.508055,
+        88.353329
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Lake Gardens, Lake Gardens Flyover, Lake Gardens, Charu Market Area, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700033, India"
+    },
+    {
+      "id": "pdf-south-city-mall",
+      "name": "South City Mall",
+      "shortName": "South City Mall",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.501584,
+        88.36171
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "South City Mall, Prince Anwar Shah Road, South City Mall, Katju Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700068, India"
+    },
+    {
+      "id": "pdf-jadavpur-police-station",
+      "name": "Jadavpur Police Station",
+      "shortName": "Jadavpur Police Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.502768,
+        88.367729
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jadavpur Police Station, Raja Subodh Chandra Mullick Road, Jadavpur Police Quarters, Jadavpur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700032, India"
+    },
+    {
+      "id": "pdf-vip-bazar",
+      "name": "VIP Bazar",
+      "shortName": "VIP Bazar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.524685,
+        88.396233
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "VIP Bazar, Eastern Metropolitan Bypass, Kushtia, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700100, India"
+    },
+    {
+      "id": "pdf-salt-lake-stadium",
+      "name": "Salt Lake Stadium",
+      "shortName": "Salt Lake Stadium",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.573111,
+        88.403089
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Salt Lake Stadium, Eastern Metropolitan Bypass, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700048, India"
+    },
+    {
+      "id": "pdf-hudco-ultadanga",
+      "name": "HUDCO (Ultadanga)",
+      "shortName": "HUDCO (Ultadanga)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.590024,
+        88.393302
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hudco, CIT Road, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700067, India"
+    },
+    {
+      "id": "pdf-bangur",
+      "name": "Bangur",
+      "shortName": "Bangur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.605919,
+        88.411109
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bangur Avenue, AE Block, Bangur, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700055, India"
+    },
+    {
+      "id": "pdf-dum-dum-park",
+      "name": "Dum Dum Park",
+      "shortName": "Dum Dum Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.603428,
+        88.423038
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dum Dum Park, Kestopur-Baguiati Flyover, AF Block, Baguiati, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700101, India"
+    },
+    {
+      "id": "pdf-kestopur",
+      "name": "Kestopur",
+      "shortName": "Kestopur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.597333,
+        88.433852
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Keshtopur, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700101, India"
+    },
+    {
+      "id": "pdf-joramandir",
+      "name": "Joramandir",
+      "shortName": "Joramandir",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.561588,
+        88.402697
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Joramandir Bazar, Beleghata Main Road, Beleghata, Tapuriaghat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700010, India"
+    },
+    {
+      "id": "pdf-teghoria",
+      "name": "Teghoria",
+      "shortName": "Teghoria",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.63012,
+        88.433849
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Teghoria, Kazi Nazrul Islam Avenue, Rajarhat Gopalpur, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700052, India"
+    },
+    {
+      "id": "pdf-doltala",
+      "name": "Doltala",
+      "shortName": "Doltala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.940225,
+        88.421981
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "DOLTALA, Halisahar, Greater Kolkata, Barrackpur - I, North 24 Parganas, West Bengal, 743134, India"
+    },
+    {
+      "id": "pdf-hridaypur",
+      "name": "Hridaypur",
+      "shortName": "Hridaypur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.710997,
+        88.469999
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hridaypur, Hridaypur Station road, Barasat, Greater Kolkata, Barasat - II, North 24 Parganas, West Bengal, 700127, India"
+    },
+    {
+      "id": "pdf-baishnabghata",
+      "name": "Baishnabghata",
+      "shortName": "Baishnabghata",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.470996,
+        88.371589
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Baishnabghata Bye Lane, Baghajatin, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700047, India"
+    },
+    {
+      "id": "pdf-metropolitan",
+      "name": "Metropolitan",
+      "shortName": "Metropolitan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.552558,
+        88.406376
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Metropolitan, Eastern Metropolitan Bypass, Tapuriaghat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700105, India"
+    },
+    {
+      "id": "pdf-home-town",
+      "name": "Home Town",
+      "shortName": "Home Town",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.61529,
+        88.432412
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "New Town Nursing Home, Rajarhat Main Road, Baguiati, Bidhannagar, Greater Kolkata, Rajarhat, Kolkata, West Bengal, 700059, India"
+    },
+    {
+      "id": "pdf-central-jail",
+      "name": "Central Jail",
+      "shortName": "Central Jail",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.525173,
+        88.33957
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Alipore Central Jail, Street 1, Alipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700027, India"
+    },
+    {
+      "id": "pdf-akankha-more",
+      "name": "Akankha More",
+      "shortName": "Akankha More",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.619253,
+        88.46438
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Akankha More, Biswa Bangla Sarani, Rajarhat Gopalpur, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700136, India"
+    },
+    {
+      "id": "pdf-esplanade-east",
+      "name": "Esplanade East",
+      "shortName": "Esplanade East",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.565981,
+        88.349523
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Esplanade Row East, Esplanade, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700001, India"
+    },
+    {
+      "id": "pdf-mg-road",
+      "name": "MG Road",
+      "shortName": "MG Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.720172,
+        88.36412
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "MG Road, SK Path, Khardaha, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700116, India"
+    },
+    {
+      "id": "pdf-jessore-road",
+      "name": "Jessore Road",
+      "shortName": "Jessore Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.608096,
+        88.394243
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jessore Road, Paikpara, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700089, India"
+    },
+    {
+      "id": "pdf-patipukur",
+      "name": "Patipukur",
+      "shortName": "Patipukur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.606551,
+        88.395245
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Patipukur, Radha Gobinda Kar Road, Paikpara, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700089, India"
+    },
+    {
+      "id": "pdf-belgachhia",
+      "name": "Belgachhia",
+      "shortName": "Belgachhia",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.606777,
+        88.385201
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Belgachhia bus depot, Paikpara, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-golf-green",
+      "name": "Golf Green",
+      "shortName": "Golf Green",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.491333,
+        88.361838
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Golf Green, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700095, India"
+    },
+    {
+      "id": "pdf-jadavpur-thana",
+      "name": "Jadavpur Thana",
+      "shortName": "Jadavpur Thana",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.502958,
+        88.367733
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jadavpur Thana, Prince Anwar Shah Road, Poddar Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700068, India"
+    },
+    {
+      "id": "pdf-south-city",
+      "name": "South City",
+      "shortName": "South City",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.501584,
+        88.36171
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "South City Mall, Prince Anwar Shah Road, South City Mall, Katju Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700068, India"
+    },
+    {
+      "id": "pdf-anwar-shah-road",
+      "name": "Anwar Shah Road",
+      "shortName": "Anwar Shah Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.502241,
+        88.362401
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Prince Anwar Shah Road, Lake Gardens, Jodhpur Park, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700068, India"
+    },
+    {
+      "id": "pdf-em-bypass",
+      "name": "EM Bypass",
+      "shortName": "EM Bypass",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.469072,
+        88.391284
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "EM Bypass, Baghajatin, Kolkata, Greater Kolkata, Sonarpur, Kolkata, West Bengal, 700094, India"
+    },
+    {
+      "id": "pdf-college-more",
+      "name": "College More",
+      "shortName": "College More",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.607274,
+        88.426488
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "College More, Kestopur-Baguiati Flyover, AF Block, Baguiati, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700101, India"
+    },
+    {
+      "id": "pdf-ballygunge",
+      "name": "Ballygunge",
+      "shortName": "Ballygunge",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.528034,
+        88.365908
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ballygunge, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700019, India"
+    },
+    {
+      "id": "pdf-sector-v",
+      "name": "Sector V",
+      "shortName": "Sector V",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.575454,
+        88.432257
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-shapoorji",
+      "name": "Shapoorji",
+      "shortName": "Shapoorji",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.553386,
+        88.511077
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Shapoorji-Sukhobrishti More, Chandakanthal Beria, Greater Kolkata, Bhangar - II, South 24 Parganas, West Bengal, 700156, India"
+    },
+    {
+      "id": "pdf-garia-6-no",
+      "name": "Garia 6 No.",
+      "shortName": "Garia 6 No.",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.456525,
+        88.386511
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "ELDYNE @ Garia IC, Holding No. 219, Laskarpur, Kolkata, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 700084, India"
+    },
+    {
+      "id": "pdf-baranagar-road",
+      "name": "Baranagar Road",
+      "shortName": "Baranagar Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.653486,
+        88.378858
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Baranagar Road, Belghoria Expressway, Dunlop, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700108, India"
+    },
+    {
+      "id": "pdf-amtala",
+      "name": "Amtala",
+      "shortName": "Amtala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.366879,
+        88.277749
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Amtala, Greater Kolkata, Bishnupur - II, South 24 Parganas, West Bengal, 743337, India"
+    },
+    {
+      "id": "pdf-bishnupur",
+      "name": "Bishnupur",
+      "shortName": "Bishnupur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.381184,
+        88.268017
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bishnupur, Greater Kolkata, Bishnupur - I, South 24 Parganas, West Bengal, 743503, India"
+    },
+    {
+      "id": "pdf-thakurpukur-3a",
+      "name": "Thakurpukur 3A",
+      "shortName": "Thakurpukur 3A",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.462537,
+        88.315526
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Thakurpukur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700063, India"
+    },
+    {
+      "id": "pdf-fort-william",
+      "name": "Fort William",
+      "shortName": "Fort William",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.554497,
+        88.338013
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Vijay Durg, Maidan, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-charu-market",
+      "name": "Charu Market",
+      "shortName": "Charu Market",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.515685,
+        88.365705
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "State Bank of India, 102, Dr. Meghnad Saha Road, Kalighat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700029, India"
+    },
+    {
+      "id": "pdf-lake-market",
+      "name": "Lake Market",
+      "shortName": "Lake Market",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.516379,
+        88.348723
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Lake Market, Kalighat, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-triangular-park",
+      "name": "Triangular Park",
+      "shortName": "Triangular Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.517997,
+        88.35772
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Triangular Park, Manoharpukur, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-chowbaga",
+      "name": "Chowbaga",
+      "shortName": "Chowbaga",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.523335,
+        88.421113
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chowbaga Canal Road, Chak Kolarkhal, Kolkata, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 700100, India"
+    },
+    {
+      "id": "pdf-leather-complex",
+      "name": "Leather Complex",
+      "shortName": "Leather Complex",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.497107,
+        88.5159
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kolkata Leather Complex, Gangapur, Greater Kolkata, Bhangar - I, South 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-nalmuri",
+      "name": "Nalmuri",
+      "shortName": "Nalmuri",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.491018,
+        88.59746
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nalmuri, Greater Kolkata, Bhangar - I, South 24 Parganas, West Bengal, 743502, India"
+    },
+    {
+      "id": "pdf-babughat",
+      "name": "Babughat",
+      "shortName": "Babughat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.567904,
+        88.341288
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Babughat ferry to Howrah, Strand Road, B. B. D. Bagh, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700021, India"
+    },
+    {
+      "id": "pdf-princep-ghat",
+      "name": "Princep Ghat",
+      "shortName": "Princep Ghat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.556672,
+        88.331198
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Princep Ghat-I, Strand Road, Hastings, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700022, India"
+    },
+    {
+      "id": "pdf-fancy-market",
+      "name": "Fancy Market",
+      "shortName": "Fancy Market",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.53904,
+        88.323003
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Fancy Market, Karl Marx Sarani, Watganj, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700023, India"
+    },
+    {
+      "id": "pdf-mudiali",
+      "name": "Mudiali",
+      "shortName": "Mudiali",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.510075,
+        88.346626
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mudiali Club, SR Das Road, Kalighat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700033, India"
+    },
+    {
+      "id": "pdf-garden-reach",
+      "name": "Garden Reach",
+      "shortName": "Garden Reach",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.525001,
+        88.305802
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Garden Reach Flyover, Mominpur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700043, India"
+    },
+    {
+      "id": "pdf-ramnagar",
+      "name": "Ramnagar",
+      "shortName": "Ramnagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.450251,
+        88.329936
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chak Ramnagar, Kolkata, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700063, India"
+    },
+    {
+      "id": "pdf-fatehpur",
+      "name": "Fatehpur",
+      "shortName": "Fatehpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.952392,
+        88.599198
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dakshin Duttapara - Fatehpur Rd, Nagarukhra, Haripukur, Greater Kolkata, Haringhata, Nadia, West Bengal, 741257, India"
+    },
+    {
+      "id": "pdf-sector-v-wipro",
+      "name": "Sector V (Wipro)",
+      "shortName": "Sector V (Wipro)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.579196,
+        88.430768
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Wipro Tower 5, CN-1,, CN-1, Camac St, DN Block, Sector V,, Salt Lake Bypass, EM Block, Sector V, Kolkata, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-kasba",
+      "name": "Kasba",
+      "shortName": "Kasba",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.504435,
+        88.372166
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Vodafone Idea, Selimpur Road, Dhakuria, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700031, India"
+    },
+    {
+      "id": "pdf-tollygunge",
+      "name": "Tollygunge",
+      "shortName": "Tollygunge",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.498636,
+        88.345391
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Tollygunge, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700033, India"
+    },
+    {
+      "id": "pdf-airport",
+      "name": "Airport",
+      "shortName": "Airport",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.49086,
+        88.395856
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "New Garia - Airport (Line 6), Manisha Road, Mukundapur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700099, India"
+    },
+    {
+      "id": "pdf-beleghata",
+      "name": "Beleghata",
+      "shortName": "Beleghata",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.550708,
+        88.403985
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Beleghata, Beleghata Metro Station Road, Tapuriaghat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700105, India"
+    },
+    {
+      "id": "pdf-dunlop",
+      "name": "Dunlop",
+      "shortName": "Dunlop",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.652496,
+        88.3773
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dunlop, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700108, India"
+    },
+    {
+      "id": "pdf-karunamoyee",
+      "name": "Karunamoyee",
+      "shortName": "Karunamoyee",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.58638,
+        88.421531
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Karunamoyee, Shastipada Chattopadhyay Sarani, DJ Block, Sector II, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-bhowanipore",
+      "name": "Bhowanipore",
+      "shortName": "Bhowanipore",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.532584,
+        88.345443
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bhowanipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-pg-hospital-sskm",
+      "name": "PG Hospital (SSKM)",
+      "shortName": "PG Hospital (SSKM)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.539998,
+        88.341763
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "SSKM College and Hospital, Harish Mukherjee Road, Bhowanipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700020, India"
+    },
+    {
+      "id": "pdf-carry-road",
+      "name": "Carry Road",
+      "shortName": "Carry Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.567935,
+        88.303535
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Carry Road, Shibpur, Haora, Greater Kolkata, Howrah, West Bengal, 711103, India"
+    },
+    {
+      "id": "pdf-belepole",
+      "name": "Belepole",
+      "shortName": "Belepole",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.57813,
+        88.305463
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Belepole Students athaletic club, Shibpur, Haora, Greater Kolkata, Howrah, West Bengal, India"
+    },
+    {
+      "id": "pdf-santragachi",
+      "name": "Santragachi",
+      "shortName": "Santragachi",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.593971,
+        88.280097
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "CGHS Dispensary, Santragachi, Santragachi Station Road, Santragachi, Shibpur, Haora, Greater Kolkata, Kolkata, West Bengal, 711110, India"
+    },
+    {
+      "id": "pdf-jadavpur-university",
+      "name": "Jadavpur University",
+      "shortName": "Jadavpur University",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.499531,
+        88.371595
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jadavpur University, 188, Kalikapur Road (Prince Anwar Shah Bypass Connector), Dhakuria, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700032, India"
+    },
+    {
+      "id": "pdf-jodhpur-park",
+      "name": "Jodhpur Park",
+      "shortName": "Jodhpur Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.505606,
+        88.363674
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jodhpur Park, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700068, India"
+    },
+    {
+      "id": "pdf-lake-kalibari",
+      "name": "Lake Kalibari",
+      "shortName": "Lake Kalibari",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.513571,
+        88.355006
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Lake Kalibari, Dr. Meghnad Saha Road, Kalighat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700029, India"
+    },
+    {
+      "id": "pdf-majherhat",
+      "name": "Majherhat",
+      "shortName": "Majherhat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.519054,
+        88.322131
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Majherhat, Helen Keller Sarani, Mominpur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700027, India"
+    },
+    {
+      "id": "pdf-ekbalpur",
+      "name": "Ekbalpur",
+      "shortName": "Ekbalpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.532482,
+        88.321401
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ekbalpur Lane, Alipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700023, India"
+    },
+    {
+      "id": "pdf-mohanpur",
+      "name": "Mohanpur",
+      "shortName": "Mohanpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.954791,
+        88.527941
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mohanpur, Haringhata Municipality, Greater Kolkata, Haringhata, Nadia, West Bengal, 741246, India"
+    },
+    {
+      "id": "pdf-jaffarpur",
+      "name": "Jaffarpur",
+      "shortName": "Jaffarpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.787364,
+        88.372991
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jaffarpur, East Land, Bhatpara, Greater Kolkata, Barrackpur - I, North 24 Parganas, West Bengal, 743144, India"
+    },
+    {
+      "id": "pdf-nonachandanpukur",
+      "name": "Nonachandanpukur",
+      "shortName": "Nonachandanpukur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.766613,
+        88.377396
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nonachandanpukur Municipal Market, Talbagan Main Road, Jafarpur, Barrackpore, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700122, India"
+    },
+    {
+      "id": "pdf-lalkuthi",
+      "name": "Lalkuthi",
+      "shortName": "Lalkuthi",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.7668,
+        88.369047
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Lalkuthi, SH1, Yogipara, Choumatha, Bhatpara, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 743122, India"
+    },
+    {
+      "id": "pdf-barrackpore-station",
+      "name": "Barrackpore Station",
+      "shortName": "Barrackpore Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.760336,
+        88.371099
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Barrackpore, Barrackpore Trunk Road, Barrackpore, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700120, India"
+    },
+    {
+      "id": "pdf-talpukur",
+      "name": "Talpukur",
+      "shortName": "Talpukur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.74582,
+        88.329676
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Talpukur, Serampore, Greater Kolkata, Serampur Uttarpara, Hooghly, West Bengal, 712201, India"
+    },
+    {
+      "id": "pdf-titagarh",
+      "name": "Titagarh",
+      "shortName": "Titagarh",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.74192,
+        88.379201
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Titagarh, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700119, India"
+    },
+    {
+      "id": "pdf-khardah",
+      "name": "Khardah",
+      "shortName": "Khardah",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.720616,
+        88.373306
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Khardah Police Station, Barrackpore Trunk Road, SK Path, Sodepur, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700116, India"
+    },
+    {
+      "id": "pdf-sukchar",
+      "name": "Sukchar",
+      "shortName": "Sukchar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.705015,
+        88.372545
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sukchar Math, Sodepur, Khardaha, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-panihati",
+      "name": "Panihati",
+      "shortName": "Panihati",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.695034,
+        88.407359
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Panihati, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700111, India"
+    },
+    {
+      "id": "pdf-kamarhati",
+      "name": "Kamarhati",
+      "shortName": "Kamarhati",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.681294,
+        88.365452
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kamarhati Municipality children's park, Hindmotor, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700058, India"
+    },
+    {
+      "id": "pdf-rathtala",
+      "name": "Rathtala",
+      "shortName": "Rathtala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.513561,
+        88.381216
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rathtala Mor, Ruby Park, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700042, India"
+    },
+    {
+      "id": "pdf-tobin-road",
+      "name": "Tobin Road",
+      "shortName": "Tobin Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.638336,
+        88.375905
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Tobin Road, Dunlop, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700090, India"
+    },
+    {
+      "id": "pdf-sinthi",
+      "name": "Sinthi",
+      "shortName": "Sinthi",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.630991,
+        88.380226
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sinthi R. B. T. Vidyapith(H.S), KC Ghosh Road, Cossipore, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700050, India"
+    },
+    {
+      "id": "pdf-rabindra-bharati",
+      "name": "Rabindra Bharati",
+      "shortName": "Rabindra Bharati",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.626966,
+        88.380498
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rabindra Bharati University, Barrackpore Trunk Road, Cossipore, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700050, India"
+    },
+    {
+      "id": "pdf-paikpara",
+      "name": "Paikpara",
+      "shortName": "Paikpara",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.612051,
+        88.385565
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Paikpara, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700002, India"
+    },
+    {
+      "id": "pdf-tala-park",
+      "name": "Tala Park",
+      "shortName": "Tala Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.611671,
+        88.38419
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Tala Park, Paikpara, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-ram-mandir",
+      "name": "Ram Mandir",
+      "shortName": "Ram Mandir",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.60848,
+        88.456565
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ram Mandir, Street Number 706, Rajarhat Gopalpur, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700136, India"
+    },
+    {
+      "id": "pdf-mahajati-sadan",
+      "name": "Mahajati Sadan",
+      "shortName": "Mahajati Sadan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.581169,
+        88.361877
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mahajati Sadan Auditorium, Ramanath Sadhu Ln, Machua Bazar North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700007, India"
+    },
+    {
+      "id": "pdf-chitpur",
+      "name": "Chitpur",
+      "shortName": "Chitpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.616156,
+        88.371136
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chitpur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700035, India"
+    },
+    {
+      "id": "pdf-habra",
+      "name": "Habra",
+      "shortName": "Habra",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.828243,
+        88.660297
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "South Habra, Habra - I, North 24 Parganas, West Bengal, 743263, India"
+    },
+    {
+      "id": "pdf-ashoknagar",
+      "name": "Ashoknagar",
+      "shortName": "Ashoknagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.826755,
+        88.628623
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ashoknagar Road, Barasat - Petrapole Highway, Ashoknagar, Ashoknagar Kalyangarh, Habra - II, North 24 Parganas, West Bengal, 743222, India"
+    },
+    {
+      "id": "pdf-guma",
+      "name": "Guma",
+      "shortName": "Guma",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.808582,
+        88.600893
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Guma, Barasat - Petrapole Highway, Ashoknagar, Ashoknagar Kalyangarh, Habra - II, North 24 Parganas, West Bengal, 743222, India"
+    },
+    {
+      "id": "pdf-bira",
+      "name": "Bira",
+      "shortName": "Bira",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.789751,
+        88.572234
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bira, Bira Station Road, Bira, Barasat - I, North 24 Parganas, West Bengal, 743248, India"
+    },
+    {
+      "id": "pdf-duttapukur",
+      "name": "Duttapukur",
+      "shortName": "Duttapukur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.768698,
+        88.540144
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dattapukur, Duttapukur Station Road, Netaji Nagar, Chandrapur, Duttapukur, Barasat - I, North 24 Parganas, West Bengal, 743248, India"
+    },
+    {
+      "id": "pdf-dakbunglow-more",
+      "name": "Dakbunglow More",
+      "shortName": "Dakbunglow More",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.711389,
+        88.475487
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dakbunglow More, NH112, Madhyamgram, Greater Kolkata, Barasat - II, North 24 Parganas, West Bengal, 700124, India"
+    },
+    {
+      "id": "pdf-michael-nagar",
+      "name": "Michael Nagar",
+      "shortName": "Michael Nagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.932127,
+        88.637147
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Michael Nagar, New Town, Nagarukhra, Nagarukhra I, Greater Kolkata, Nagarukhra, Nadia, West Bengal, 741257, India"
+    },
+    {
+      "id": "pdf-park-circus",
+      "name": "Park Circus",
+      "shortName": "Park Circus",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.54078,
+        88.373881
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Park Circus, Maa Flyover, Park Circus, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700046, India"
+    },
+    {
+      "id": "pdf-bantala",
+      "name": "Bantala",
+      "shortName": "Bantala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.532999,
+        88.396419
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ritwik Ghatak, Eastern Metropolitan Bypass, Kushtia, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700100, India"
+    },
+    {
+      "id": "pdf-chandipur",
+      "name": "Chandipur",
+      "shortName": "Chandipur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.438236,
+        88.172409
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chandipur, Greater Kolkata, Budge Budge - I, South 24 Parganas, West Bengal, 700137, India"
+    },
+    {
+      "id": "pdf-malancha",
+      "name": "Malancha",
+      "shortName": "Malancha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.488297,
+        88.584755
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Malancha, Greater Kolkata, Bhangar - I, South 24 Parganas, West Bengal, 743502, India"
+    },
+    {
+      "id": "pdf-battala",
+      "name": "Battala",
+      "shortName": "Battala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.450589,
+        88.38651
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Battala shib Mandir Playground, Laskarpur, Rajpur Sonarpur, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 700153, India"
+    },
+    {
+      "id": "pdf-sector-5",
+      "name": "Sector 5",
+      "shortName": "Sector 5",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.594954,
+        88.405891
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "5, BD Block, Sector I, Kolkata, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700064, India"
+    },
+    {
+      "id": "pdf-bodra",
+      "name": "Bodra",
+      "shortName": "Bodra",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.444577,
+        88.615272
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bodra, Greater Kolkata, Bhangar - I, South 24 Parganas, West Bengal, 743502, India"
+    },
+    {
+      "id": "pdf-champahati",
+      "name": "Champahati",
+      "shortName": "Champahati",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.404283,
+        88.493659
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Champahati, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 743330, India"
+    },
+    {
+      "id": "pdf-baruipur",
+      "name": "Baruipur",
+      "shortName": "Baruipur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.360715,
+        88.432558
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Baruipur, Greater Kolkata, Baruipur, South 24 Parganas, West Bengal, 700144, India"
+    },
+    {
+      "id": "pdf-nh-6-crossing",
+      "name": "NH-6 Crossing",
+      "shortName": "NH-6 Crossing",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.513637,
+        88.399279
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ruby Crossing, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-makardaha",
+      "name": "Makardaha",
+      "shortName": "Makardaha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.628688,
+        88.236682
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Makardaha, SH15, Domjur, Greater Kolkata, Domjur, Howrah, West Bengal, 711405, India"
+    },
+    {
+      "id": "pdf-domjur",
+      "name": "Domjur",
+      "shortName": "Domjur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.643163,
+        88.209549
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Domjur, SH15, Domjur, Greater Kolkata, Domjur, Howrah, West Bengal, 711405, India"
+    },
+    {
+      "id": "pdf-rajapur",
+      "name": "Rajapur",
+      "shortName": "Rajapur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.217358,
+        88.427125
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rajapur, Greater Kolkata, Jaynagar - I, South 24 Parganas, West Bengal, 743372, India"
+    },
+    {
+      "id": "pdf-bargachia",
+      "name": "Bargachia",
+      "shortName": "Bargachia",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.666749,
+        88.13807
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bargachia, SH15, Jagatballavpur, Howrah, West Bengal, 711404, India"
+    },
+    {
+      "id": "pdf-jagatballavpur",
+      "name": "Jagatballavpur",
+      "shortName": "Jagatballavpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.442723,
+        88.137734
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Jagatballavpur, Greater Kolkata, Budge Budge - I, South 24 Parganas, West Bengal, 700138, India"
+    },
+    {
+      "id": "pdf-sukanta-park",
+      "name": "Sukanta Park",
+      "shortName": "Sukanta Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.696885,
+        88.45132
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sukanta Sayar Children's Park, Madhyamgram, Greater Kolkata, Barasat - II, North 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-nabanna",
+      "name": "Nabanna",
+      "shortName": "Nabanna",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.567568,
+        88.313683
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nabanna, NH12, Shibpur, Haora, Greater Kolkata, Howrah, West Bengal, 711102, India"
+    },
+    {
+      "id": "pdf-mandirtala",
+      "name": "Mandirtala",
+      "shortName": "Mandirtala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.569605,
+        88.317077
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mandirtala ground, Howrah Maidan, Haora, Greater Kolkata, Howrah, West Bengal, India"
+    },
+    {
+      "id": "pdf-minto-park",
+      "name": "Minto Park",
+      "shortName": "Minto Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.541947,
+        88.354714
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Minto Park, Ho Chi Minh Sarani, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-beckbagan",
+      "name": "Beckbagan",
+      "shortName": "Beckbagan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.540833,
+        88.359216
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Beckbagan, Circus Avenue, Park Circus, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700017, India"
+    },
+    {
+      "id": "pdf-building-more",
+      "name": "Building More",
+      "shortName": "Building More",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.561469,
+        88.408803
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Paribesh Bhavan, Eastern Metropolitan Bypass, Tapuriaghat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700098, India"
+    },
+    {
+      "id": "pdf-tagore-park",
+      "name": "Tagore Park",
+      "shortName": "Tagore Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.521595,
+        88.39564
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Tagore Park, Kushtia, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-unitech-gate-2",
+      "name": "Unitech Gate 2",
+      "shortName": "Unitech Gate 2",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.575053,
+        88.483059
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Unitech Infospace, Action Area III, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "id": "pdf-baksara",
+      "name": "Baksara",
+      "shortName": "Baksara",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.577416,
+        88.291591
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Baksara Water Tank Playground, Shibpur, Haora, Greater Kolkata, Howrah, West Bengal, India"
+    },
+    {
+      "id": "pdf-camac-street",
+      "name": "Camac Street",
+      "shortName": "Camac Street",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.543283,
+        88.352087
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Camac Street, Bhowanipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700071, India"
+    },
+    {
+      "id": "pdf-ring-road",
+      "name": "Ring Road",
+      "shortName": "Ring Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.570084,
+        88.436984
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ring Road, GP Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "id": "pdf-kulberia",
+      "name": "Kulberia",
+      "shortName": "Kulberia",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.548241,
+        88.503307
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kulberia, Chandakanthal Beria, Greater Kolkata, Bhangar - II, South 24 Parganas, West Bengal, 743502, India"
+    },
+    {
+      "id": "pdf-shibrampur",
+      "name": "Shibrampur",
+      "shortName": "Shibrampur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.482881,
+        88.27196
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Shibrampur, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 743357, India"
+    },
+    {
+      "id": "pdf-shakuntala-park",
+      "name": "Shakuntala Park",
+      "shortName": "Shakuntala Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.485084,
+        88.28958
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Shakuntala Park Bus Terminal, Biren Roy Road West, Diamond City West, Sarsuna, Kolkata, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700061, India"
+    },
+    {
+      "id": "pdf-raidighi",
+      "name": "Raidighi",
+      "shortName": "Raidighi",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.484609,
+        88.295904
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Raidighi, Biren Roy Road West, Diamond City West, Sarsuna, Kolkata, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700061, India"
+    },
+    {
+      "id": "pdf-bakultala",
+      "name": "Bakultala",
+      "shortName": "Bakultala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.484018,
+        88.302391
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bakultala, Biren Roy Road West, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700008, India"
+    },
+    {
+      "id": "pdf-behala-chowrasta",
+      "name": "Behala Chowrasta",
+      "shortName": "Behala Chowrasta",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.487355,
+        88.313379
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Behala Chowrasta, Diamond Harbour Road, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700034, India"
+    },
+    {
+      "id": "pdf-raja-rammohan-roy-road",
+      "name": "Raja Rammohan Roy Road",
+      "shortName": "Raja Rammohan Roy Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.488112,
+        88.324183
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Raja Rammohan Roy Road, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700008, India"
+    },
+    {
+      "id": "pdf-panchanantala",
+      "name": "Panchanantala",
+      "shortName": "Panchanantala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.503565,
+        88.316847
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Panchanantala Lane, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700034, India"
+    },
+    {
+      "id": "pdf-manton",
+      "name": "Manton",
+      "shortName": "Manton",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.494863,
+        88.316607
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Manton, Diamond Harbour Road, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700034, India"
+    },
+    {
+      "id": "pdf-khidderpore",
+      "name": "Khidderpore",
+      "shortName": "Khidderpore",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.538697,
+        88.317765
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Khidderpore, Karl Marx Sarani, BNR South Colony, Kidderpore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700023, India"
+    },
+    {
+      "id": "pdf-sarsuna",
+      "name": "Sarsuna",
+      "shortName": "Sarsuna",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.480999,
+        88.284838
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sarsuna College, 4/HB/A, Ho Chi Minh Sarani, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700061, India"
+    },
+    {
+      "id": "pdf-behala-tram-depot",
+      "name": "Behala Tram Depot",
+      "shortName": "Behala Tram Depot",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.499411,
+        88.317797
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Behala Tram Depot, Diamond Harbour Road, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700034, India"
+    },
+    {
+      "id": "pdf-mint",
+      "name": "Mint",
+      "shortName": "Mint",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.515967,
+        88.322955
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mint, NH12, Mominpur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700053, India"
+    },
+    {
+      "id": "pdf-gopalnagar",
+      "name": "Gopalnagar",
+      "shortName": "Gopalnagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.440677,
+        88.319597
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Gopalnagar, Kolkata, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700063, India"
+    },
+    {
+      "id": "pdf-sealdah",
+      "name": "Sealdah",
+      "shortName": "Sealdah",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.567966,
+        88.371105
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sealdah, Vidyapati Flyover, Sealdah, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700009, India"
+    },
+    {
+      "id": "pdf-rashmoni-bazar",
+      "name": "Rashmoni Bazar",
+      "shortName": "Rashmoni Bazar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.563658,
+        88.392186
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rashmoni Bazar, Beleghata Main Road, Beleghata, Tangra North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700010, India"
+    },
+    {
+      "id": "pdf-phoolbagan",
+      "name": "Phoolbagan",
+      "shortName": "Phoolbagan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.572159,
+        88.389421
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Phoolbagan, Narkeldanga, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700010, India"
+    },
+    {
+      "id": "pdf-bagpota",
+      "name": "Bagpota",
+      "shortName": "Bagpota",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.461048,
+        88.27947
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bagpota, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700104, India"
+    },
+    {
+      "id": "pdf-sarkarhat",
+      "name": "Sarkarhat",
+      "shortName": "Sarkarhat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.478862,
+        88.299206
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sarkarhat Lane, Thakurpukur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700061, India"
+    },
+    {
+      "id": "pdf-nrs-hospital",
+      "name": "NRS Hospital",
+      "shortName": "NRS Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.564893,
+        88.368514
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "NRS Hospital, AJC Bose Road, Chandni Chowk East, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700009, India"
+    },
+    {
+      "id": "pdf-sealdah-station",
+      "name": "Sealdah Station",
+      "shortName": "Sealdah Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.565288,
+        88.370198
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sealdah Station, Parikshit Roy Lane, Sealdah, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700009, India"
+    },
+    {
+      "id": "pdf-rajabazar-tram-depot",
+      "name": "Rajabazar Tram Depot",
+      "shortName": "Rajabazar Tram Depot",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.574169,
+        88.373814
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rajabazar Tram Depot, Munshi Nakibulla Lane, Baitakkhana North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700009, India"
+    },
+    {
+      "id": "pdf-chanditala",
+      "name": "Chanditala",
+      "shortName": "Chanditala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.488016,
+        88.347983
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chanditala Lane, Nehru Colony, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700040, India"
+    },
+    {
+      "id": "pdf-new-alipore-petrol-pump",
+      "name": "New Alipore Petrol Pump",
+      "shortName": "New Alipore Petrol Pump",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.509026,
+        88.332844
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "New Alipore Petrol Pump, New Alipore Road, New Alipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700053, India"
+    },
+    {
+      "id": "pdf-chetla",
+      "name": "Chetla",
+      "shortName": "Chetla",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.514325,
+        88.336958
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chetla, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700027, India"
+    },
+    {
+      "id": "pdf-nabadiganta-bus-terminus",
+      "name": "Nabadiganta Bus Terminus",
+      "shortName": "Nabadiganta Bus Terminus",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.576885,
+        88.439225
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nabadiganta Bus Terminus, Ring Road, CP Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700102, India"
+    },
+    {
+      "id": "pdf-eastern-enclave",
+      "name": "Eastern Enclave",
+      "shortName": "Eastern Enclave",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.526678,
+        88.336042
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Belvedere Park Eastern Railway Officers's Enclave, 23, Belvedere Road, Alipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700027, India"
+    },
+    {
+      "id": "pdf-shibtala-math",
+      "name": "Shibtala Math",
+      "shortName": "Shibtala Math",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.545061,
+        88.37805
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Shibtala Math, Beniapukur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700046, India"
+    },
+    {
+      "id": "pdf-ananda-palit",
+      "name": "Ananda Palit",
+      "shortName": "Ananda Palit",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.556339,
+        88.370965
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ananda Palit Road, Entali, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700014, India"
+    },
+    {
+      "id": "pdf-college-street",
+      "name": "College Street",
+      "shortName": "College Street",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.567216,
+        88.360134
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "College Street, Bowbazar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700013, India"
+    },
+    {
+      "id": "pdf-chandi-ghosh-road",
+      "name": "Chandi Ghosh Road",
+      "shortName": "Chandi Ghosh Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.478702,
+        88.35166
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chandi Ghosh Road, Purba Putiary, Moore Avenue, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700092, India"
+    },
+    {
+      "id": "pdf-taratala-more",
+      "name": "Taratala More",
+      "shortName": "Taratala More",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.512422,
+        88.321977
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Taratala more, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700053, India"
+    },
+    {
+      "id": "pdf-rajabazar",
+      "name": "Rajabazar",
+      "shortName": "Rajabazar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.574243,
+        88.373441
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rajabazar, Acharya Prafulla Chandra Road, Baitakkhana North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700009, India"
+    },
+    {
+      "id": "pdf-new-alipore",
+      "name": "New Alipore",
+      "shortName": "New Alipore",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.511165,
+        88.328112
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "New Alipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700053, India"
+    },
+    {
+      "id": "pdf-sukanta-nagar",
+      "name": "Sukanta Nagar",
+      "shortName": "Sukanta Nagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.560507,
+        88.414727
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "SUKANTA NAGAR SCHOOL, Salt Lake Bypass, Sukant Nagar, Sector IV, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700098, India"
+    },
+    {
+      "id": "pdf-apollo-hospital",
+      "name": "Apollo Hospital",
+      "shortName": "Apollo Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.574391,
+        88.40167
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Apollo Gleneagles Hospitals, 58, Canal Circular Road, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700067, India"
+    },
+    {
+      "id": "pdf-baisakhi",
+      "name": "Baisakhi",
+      "shortName": "Baisakhi",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.655287,
+        88.395308
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Baisakhi Ground, Janakalyan Road - জনকল্যন রোড, Belgharia, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700056, India"
+    },
+    {
+      "id": "pdf-haridevpur",
+      "name": "Haridevpur",
+      "shortName": "Haridevpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.465295,
+        88.331128
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Haridevpur, Kolkata, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700082, India"
+    },
+    {
+      "id": "pdf-ramgarh",
+      "name": "Ramgarh",
+      "shortName": "Ramgarh",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.47568,
+        88.374931
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ramgarh Lake, Baghajatin, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-sulekha",
+      "name": "Sulekha",
+      "shortName": "Sulekha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.491555,
+        88.372673
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sulekha, Santoshpur Avenue, Ananda Pally, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700032, India"
+    },
+    {
+      "id": "pdf-naktala",
+      "name": "Naktala",
+      "shortName": "Naktala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.47387,
+        88.361968
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Naktala, Netaji Subhash Chandra Bose Road, Bansdroni, Shanti Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700047, India"
+    },
+    {
+      "id": "pdf-bansdroni",
+      "name": "Bansdroni",
+      "shortName": "Bansdroni",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.473586,
+        88.360673
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Masterda Surya Sen, Sahapara - Fartabad Road, Bansdroni, Shanti Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700070, India"
+    },
+    {
+      "id": "pdf-netaji-nagar",
+      "name": "Netaji Nagar",
+      "shortName": "Netaji Nagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.770816,
+        88.541759
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Netaji Nagar, Chandrapur, Duttapukur, Barasat - I, North 24 Parganas, West Bengal, 743248, India"
+    },
+    {
+      "id": "pdf-regent-park",
+      "name": "Regent Park",
+      "shortName": "Regent Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.488447,
+        88.356013
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Regent Park, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700040, India"
+    },
+    {
+      "id": "pdf-sukanta-setu",
+      "name": "Sukanta Setu",
+      "shortName": "Sukanta Setu",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.49123,
+        88.37231
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sukanta Setu, Raja Subodh Chandra Mullick Road, Bapuji Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700032, India"
+    },
+    {
+      "id": "pdf-santoshpur",
+      "name": "Santoshpur",
+      "shortName": "Santoshpur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.496048,
+        88.38223
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Santoshpur, Jadavpur, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700075, India"
+    },
+    {
+      "id": "pdf-central-park",
+      "name": "Central Park",
+      "shortName": "Central Park",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.49356,
+        88.362528
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Central Park, Golf Green, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-rabindra-bharati-university",
+      "name": "Rabindra Bharati University",
+      "shortName": "Rabindra Bharati University",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.626966,
+        88.380498
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rabindra Bharati University, Barrackpore Trunk Road, Cossipore, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700050, India"
+    },
+    {
+      "id": "pdf-vivekananda-road",
+      "name": "Vivekananda Road",
+      "shortName": "Vivekananda Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.585894,
+        88.365135
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Vivekananda Road, Girish Park, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700003, India"
+    },
+    {
+      "id": "pdf-colootola-street",
+      "name": "Colootola Street",
+      "shortName": "Colootola Street",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.576425,
+        88.355739
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Colootola Street, Tiretta Bazaar, Central Avenue 2, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700073, India"
+    },
+    {
+      "id": "pdf-central-avenue",
+      "name": "Central Avenue",
+      "shortName": "Central Avenue",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.574612,
+        88.359139
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Central Avenue 2, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700073, India"
+    },
+    {
+      "id": "pdf-ruby-crossing",
+      "name": "Ruby Crossing",
+      "shortName": "Ruby Crossing",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.513637,
+        88.399279
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ruby Crossing, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-dum-dum-station",
+      "name": "Dum Dum Station",
+      "shortName": "Dum Dum Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.621114,
+        88.392897
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Dum Dum, Dum Dum Station Road, Paikpara, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700030, India"
+    },
+    {
+      "id": "pdf-chiriamore",
+      "name": "Chiriamore",
+      "shortName": "Chiriamore",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.761621,
+        88.366221
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chiriamore, Barrackpore, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700120, India"
+    },
+    {
+      "id": "pdf-khardaha",
+      "name": "Khardaha",
+      "shortName": "Khardaha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.715699,
+        88.381582
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Khardaha, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700112, India"
+    },
+    {
+      "id": "pdf-tank-no-16",
+      "name": "Tank No. 16",
+      "shortName": "Tank No. 16",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.587788,
+        88.373749
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Karbala Tank Ln, Simla, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700006, India"
+    },
+    {
+      "id": "pdf-amri-hospital-salt-lake",
+      "name": "AMRI Hospital (Salt Lake)",
+      "shortName": "AMRI Hospital (Salt Lake)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.568329,
+        88.411662
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "AMRI Hospital, Broadway Road, JC Block, Sector IV, Bidhannagar, Greater Kolkata, Rajarhat, Kolkata, West Bengal, 700098, India"
+    },
+    {
+      "id": "pdf-ia-block",
+      "name": "IA Block",
+      "shortName": "IA Block",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.572882,
+        88.410768
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "IA Block, Sector III, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700097, India"
+    },
+    {
+      "id": "pdf-gd-island",
+      "name": "GD Island",
+      "shortName": "GD Island",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.576419,
+        88.413673
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "GD Island, 1st Cross Road, HB Block, Sector III, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700106, India"
+    },
+    {
+      "id": "pdf-fd-block",
+      "name": "FD Block",
+      "shortName": "FD Block",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.582405,
+        88.412323
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "FD Block, FC Block, Sector III, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-mominpore",
+      "name": "Mominpore",
+      "shortName": "Mominpore",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.527053,
+        88.326099
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mominpore, Judges Court Road, Alipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700027, India"
+    },
+    {
+      "id": "pdf-subodh-mullick-square",
+      "name": "Subodh Mullick Square",
+      "shortName": "Subodh Mullick Square",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.563863,
+        88.359691
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Subodh Mullick Square, Biplap Anukul Chandra Street, Chandni Chowk, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700013, India"
+    },
+    {
+      "id": "pdf-pnb",
+      "name": "PNB",
+      "shortName": "PNB",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.591282,
+        88.399502
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "PNB, 1st Avenue, AA Block, Sector I, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700067, India"
+    },
+    {
+      "id": "pdf-labony",
+      "name": "Labony",
+      "shortName": "Labony",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.582973,
+        88.405617
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Labony, 1st Cross Road, FB Block, Sector III, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700097, India"
+    },
+    {
+      "id": "pdf-seva-hospital",
+      "name": "Seva Hospital",
+      "shortName": "Seva Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.501693,
+        88.321094
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mohanananda Brahmachari Sishu Seva Pratisthan, James Long Sarani, Behala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700034, India"
+    },
+    {
+      "id": "pdf-ariadaha",
+      "name": "Ariadaha",
+      "shortName": "Ariadaha",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.667434,
+        88.367206
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Ariadaha Sporting Club, Dakshineswar, Kamarhati, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, India"
+    },
+    {
+      "id": "pdf-baghajatin-road",
+      "name": "Baghajatin Road",
+      "shortName": "Baghajatin Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.474675,
+        88.376553
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "State Bank of India, Raja Subodh Chandra Mullick Road, Baghajatin, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700086, India"
+    },
+    {
+      "id": "pdf-cossipore",
+      "name": "Cossipore",
+      "shortName": "Cossipore",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.617348,
+        88.373734
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Cossipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700002, India"
+    },
+    {
+      "id": "pdf-bagbazar",
+      "name": "Bagbazar",
+      "shortName": "Bagbazar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.605553,
+        88.365589
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bagbazar, Ananda Niogi Lane, Chitpur North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700004, India"
+    },
+    {
+      "id": "pdf-sovabazar",
+      "name": "Sovabazar",
+      "shortName": "Sovabazar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.597529,
+        88.354934
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sovabazar Ahiritola, Strand Bank Road, Jagganath Ghat, Kolkata, Greater Kolkata, Kolkata, West Bengal, 711101, India"
+    },
+    {
+      "id": "pdf-bb-ganguly-street",
+      "name": "BB Ganguly Street",
+      "shortName": "BB Ganguly Street",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.57128,
+        88.355503
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bepin Behari Ganguly Street, Tiretta Bazaar, Bowbazar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700012, India"
+    },
+    {
+      "id": "pdf-hazra-road",
+      "name": "Hazra Road",
+      "shortName": "Hazra Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.524911,
+        88.358068
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hazra Road, Hazra, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700029, India"
+    },
+    {
+      "id": "pdf-gouribari",
+      "name": "Gouribari",
+      "shortName": "Gouribari",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.594514,
+        88.377385
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chowman Gouribari, 118, Raja Dinendra Street, Simla, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700004, India"
+    },
+    {
+      "id": "pdf-bidhannagar-road-station",
+      "name": "Bidhannagar Road Station",
+      "shortName": "Bidhannagar Road Station",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.59126,
+        88.390964
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bidhannagar Road, CIT Road, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700054, India"
+    },
+    {
+      "id": "pdf-bengal-chemical",
+      "name": "Bengal Chemical",
+      "shortName": "Bengal Chemical",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.580067,
+        88.401296
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bengal Chemical, Eastern Metropolitan Bypass, Maniktala, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700048, India"
+    },
+    {
+      "id": "pdf-hyatt-regency",
+      "name": "Hyatt Regency",
+      "shortName": "Hyatt Regency",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.570393,
+        88.405224
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Hyatt Regency, JA-1, Eastern Metropolitan Bypass, Tapuriaghat, Bidhannagar, Greater Kolkata, Kolkata, West Bengal, 700098, India"
+    },
+    {
+      "id": "pdf-nimtala",
+      "name": "Nimtala",
+      "shortName": "Nimtala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.592771,
+        88.354808
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nimtala Ghat Street, Jorasanko North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 711101, India"
+    },
+    {
+      "id": "pdf-pramod-nagar",
+      "name": "Pramod Nagar",
+      "shortName": "Pramod Nagar",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.651401,
+        88.39832
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "3 No. Pramod Nagar, Belghoria Expressway, Belgharia, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700056, India"
+    },
+    {
+      "id": "pdf-arabinda-pally",
+      "name": "Arabinda Pally",
+      "shortName": "Arabinda Pally",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.752757,
+        88.380721
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Arabinda Park Road, Beltala, Surya Sun Village, Barrackpore, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700120, India"
+    },
+    {
+      "id": "pdf-chittaranjan-hospital",
+      "name": "Chittaranjan Hospital",
+      "shortName": "Chittaranjan Hospital",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.525269,
+        88.346642
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chittaranjan National Cancer Institute Hospital, 37, Shyama Prasad Mukherjee Road, Bhowanipore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700026, India"
+    },
+    {
+      "id": "pdf-s-n-banerjee-road",
+      "name": "S.N. Banerjee Road",
+      "shortName": "S.N. Banerjee Road",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.501981,
+        88.30299
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Mahendra Banerjee Road, Kolkata, Greater Kolkata, Thakurpukur Maheshtala, South 24 Parganas, West Bengal, 700060, India"
+    },
+    {
+      "id": "pdf-panchanangram",
+      "name": "Panchanangram",
+      "shortName": "Panchanangram",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.502192,
+        88.398591
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Panchanangram Canal, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-barrackpore-court",
+      "name": "Barrackpore Court",
+      "shortName": "Barrackpore Court",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.762287,
+        88.363609
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "barrackpore sub divisional court, SN Banerjee Road / Barrack Road, Barrackpore, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700120, India"
+    },
+    {
+      "id": "pdf-barrackpore-college",
+      "name": "Barrackpore College",
+      "shortName": "Barrackpore College",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.763207,
+        88.349981
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Barrackpore Rastraguru Surendranath College, Riverside Road, Muchi Mahal, Serampore, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 743101, India"
+    },
+    {
+      "id": "pdf-chiria-more-dum-dum",
+      "name": "Chiria More (Dum Dum)",
+      "shortName": "Chiria More (Dum Dum)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.618724,
+        88.3793
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Chiria more, Dum Dum Road, Paik Para, Cossipore, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700002, India"
+    },
+    {
+      "id": "pdf-rabindra-sarani",
+      "name": "Rabindra Sarani",
+      "shortName": "Rabindra Sarani",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.588963,
+        88.358868
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Rabindra Sarani, Jorasanko North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700007, India"
+    },
+    {
+      "id": "pdf-lalbaba-college",
+      "name": "Lalbaba College",
+      "shortName": "Lalbaba College",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.636487,
+        88.351769
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Lalbaba College, Grand Trunk Road, Bally, Greater Kolkata, Bally Jagachha, Howrah, West Bengal, 712258, India"
+    },
+    {
+      "id": "pdf-belur-math",
+      "name": "Belur Math",
+      "shortName": "Belur Math",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.63233,
+        88.356451
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Sri Ramakrishna Temple, Grand Trunk Road, Haora, Greater Kolkata, Bally Jagachha, Howrah, West Bengal, 712258, India"
+    },
+    {
+      "id": "pdf-liluah",
+      "name": "Liluah",
+      "shortName": "Liluah",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.620903,
+        88.339404
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Liluah, Belur road, Haora, Greater Kolkata, Howrah, West Bengal, 711107, India"
+    },
+    {
+      "id": "pdf-don-bosco-liluah",
+      "name": "Don Bosco (Liluah)",
+      "shortName": "Don Bosco (Liluah)",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.619062,
+        88.352187
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Don Bosco School Liluah, Abhay Guha Road, Haora, Greater Kolkata, Howrah, West Bengal, 711107, India"
+    },
+    {
+      "id": "pdf-kalitala",
+      "name": "Kalitala",
+      "shortName": "Kalitala",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.50634,
+        88.398544
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Kalitala Road North, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700107, India"
+    },
+    {
+      "id": "pdf-bandhaghat",
+      "name": "Bandhaghat",
+      "shortName": "Bandhaghat",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.600591,
+        88.350798
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Bandhaghat Ferry, Sri Arabind Road, Haora, Greater Kolkata, Howrah, West Bengal, 711106, India"
+    },
+    {
+      "id": "pdf-nandibagan",
+      "name": "Nandibagan",
+      "shortName": "Nandibagan",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.507442,
+        88.384961
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Nandibagan Playground, Kasbah North, Kolkata, Greater Kolkata, Kolkata, West Bengal, India"
+    },
+    {
+      "id": "pdf-malikapur",
+      "name": "Malikapur",
+      "shortName": "Malikapur",
+      "area": "Kolkata metropolitan area (approximate geocode)",
+      "coords": [
+        22.434039,
+        88.411909
+      ],
+      "coordsVerified": false,
+      "coordSource": "OpenStreetMap name geocoding; approximate and not field-verified",
+      "coordinateStatus": "approximate_name_geocode",
+      "geocodeDisplayName": "Malikapur, Rajpur Sonarpur, Greater Kolkata, Sonarpur, South 24 Parganas, West Bengal, 700150, India"
+    }
+  ],
+  "pendingRoutes": [
+    {
+      "routeNumber": "AC-23A",
+      "missingStops": [
+        "Karunamoyee Bus Terminus",
+        "Wipro More",
+        "Narkelbagan (Biswa Bangla Gate)",
+        "TCS Gitanjali Park",
+        "Nawabpur",
+        "Akanksha More",
+        "Airport Gate No. 2",
+        "Airport Gate No. 2.5",
+        "Mathkol",
+        "Dunlop Bridge"
+      ]
+    },
+    {
+      "routeNumber": "AC-24",
+      "missingStops": [
+        "Ajaynagar",
+        "Metro Cash and Carry",
+        "GST Bhawan",
+        "Bhowanipur"
+      ]
+    },
+    {
+      "routeNumber": "AC-24A",
+      "missingStops": [
+        "Dhalai Bridge",
+        "Ajaynagar",
+        "Metro Cash and Carry",
+        "GST Bhawan",
+        "Bhowanipur",
+        "Jodhubabur Bazar",
+        "Rabindra Sadan (Exide)"
+      ]
+    },
+    {
+      "routeNumber": "AC-30",
+      "missingStops": [
+        "Lake Town (Jaya Cinema)",
+        "Lake Town VIP",
+        "Girish Park (CR Avenue Crossing)",
+        "MG Road Crossing"
+      ]
+    },
+    {
+      "routeNumber": "AC-30S",
+      "missingStops": [
+        "Ultadanga (No. 15 Bus Stand)",
+        "Kadapara (Beliaghata Crossing)",
+        "New Town Bus Terminus",
+        "Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "AC-31",
+      "missingStops": [
+        "Behala Chowrasta (Janakalyan)",
+        "James Long Sarani Crossing",
+        "Ramkrishna Ashram",
+        "Kumarpara",
+        "Siriti More",
+        "Tollygunge Metro",
+        "Lord's More",
+        "Jadavpur 8B Terminus (Jadavpur University)"
+      ]
+    },
+    {
+      "routeNumber": "AC-37",
+      "missingStops": [
+        "Garia Bus Stand",
+        "Ajaynagar",
+        "Lake Town (VIP Road)",
+        "Barasat Colony More"
+      ]
+    },
+    {
+      "routeNumber": "AC-37A",
+      "missingStops": [
+        "Garia Bus Stand",
+        "Patuli Crossing",
+        "Ajaynagar",
+        "Abhishikta More",
+        "Mahishbathan Bridge",
+        "Narkelbagan",
+        "Nabadiganta More (Akankha More)",
+        "Airport Gate No. 3 (Terminal)"
+      ]
+    },
+    {
+      "routeNumber": "AC-38",
+      "missingStops": [
+        "Dum Dum (11A Stand)",
+        "Jatragachi",
+        "New Town Central Stand",
+        "Karunamoyee Bus Terminus"
+      ]
+    },
+    {
+      "routeNumber": "AC-39",
+      "missingStops": [
+        "Colootola Crossing",
+        "Airport Gate No. 3 (Terminal)"
+      ]
+    },
+    {
+      "routeNumber": "AC-40",
+      "missingStops": [
+        "Shovabazar"
+      ]
+    },
+    {
+      "routeNumber": "AC-43",
+      "missingStops": [
+        "Ruby More",
+        "Narkelbagan",
+        "Airport Gate 3"
+      ]
+    },
+    {
+      "routeNumber": "AC-47",
+      "missingStops": [
+        "Rashbehari Crossing",
+        "Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "AC-50A",
+      "missingStops": [
+        "Ajaynagar",
+        "Mathkol",
+        "Dunlop Bridge"
+      ]
+    },
+    {
+      "routeNumber": "AC-52",
+      "missingStops": [
+        "Pailan"
+      ]
+    },
+    {
+      "routeNumber": "C2A",
+      "missingStops": [
+        "Rabindra Sarovar",
+        "Kasba PS",
+        "Uttar Panchannagram",
+        "Bantala Bazar",
+        "Bamanghata",
+        "Kantatala",
+        "Bhojerhat",
+        "Paglarhat",
+        "Boralighat",
+        "Ghatakpukur"
+      ]
+    },
+    {
+      "routeNumber": "C7",
+      "missingStops": [
+        "BBD Bag (Dalhousie)",
+        "Khidderpore Crossing",
+        "Khidderpore Tram Depot",
+        "Babubazar",
+        "BNR More",
+        "Hide Road Crossing",
+        "Kachhi Sarak",
+        "Bandha Bartala",
+        "Harimohan Ghosh College"
+      ]
+    },
+    {
+      "routeNumber": "C8",
+      "missingStops": [
+        "Dakbungalow More",
+        "B.T. College",
+        "Narkelbagan",
+        "Kabardanga"
+      ]
+    },
+    {
+      "routeNumber": "D1A",
+      "missingStops": [
+        "Dakbungalow More",
+        "B.T. College"
+      ]
+    },
+    {
+      "routeNumber": "D5/1",
+      "missingStops": [
+        "Mathkol",
+        "Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "D-17",
+      "missingStops": [
+        "Garia Bus Stand",
+        "Hazra Crossing",
+        "Rabindra Sadan (Exide)",
+        "PTS (Race Course)",
+        "Vidyasagar Setu (2nd Hooghly Bridge)",
+        "Nabanna (Toll Plaza)",
+        "Betore",
+        "Kona Expressway (NH-16 / NH-6)",
+        "Salap",
+        "Kolkata West International City (KWIC)"
+      ]
+    },
+    {
+      "routeNumber": "E-1",
+      "missingStops": [
+        "Jadavpur 8B Terminus",
+        "Southern Avenue",
+        "Rabindra Sadan (Exide)",
+        "BBD Bag (Dalhousie)"
+      ]
+    },
+    {
+      "routeNumber": "E-32",
+      "missingStops": [
+        "Nilgunge Depot",
+        "Chapuria",
+        "Debpukur",
+        "Wireless Gate",
+        "Subhas Pally",
+        "Barrackpore Chiriamore",
+        "Bonhooghly",
+        "RG Kar",
+        "Shovabazar",
+        "Mechua Bazar",
+        "Satyanarayan Park"
+      ]
+    },
+    {
+      "routeNumber": "E-36",
+      "missingStops": [
+        "B.T. College",
+        "Rabindra Sadan / PTS",
+        "Toll Plaza / Carry Road"
+      ]
+    },
+    {
+      "routeNumber": "E-36 Spl",
+      "missingStops": [
+        "B.T. College",
+        "PTS"
+      ]
+    },
+    {
+      "routeNumber": "E-37A",
+      "missingStops": [
+        "B.T. College"
+      ]
+    },
+    {
+      "routeNumber": "E-43A",
+      "missingStops": [
+        "Dalhousie (BBD Bag)",
+        "Moulali More",
+        "Topsia More",
+        "Kantatala",
+        "Karidanga",
+        "Bhojerhat",
+        "Paglarhat",
+        "Baralighat",
+        "Ghatakpukur",
+        "Bhushighata",
+        "Bamanpukur",
+        "Minakhan",
+        "Joypur",
+        "Chaital",
+        "Nimchabari",
+        "Bhebia"
+      ]
+    },
+    {
+      "routeNumber": "E-75",
+      "missingStops": [
+        "B.T. College",
+        "Narkelbagan",
+        "Kantatala",
+        "Karaidanga",
+        "Bhojerhat",
+        "Paglarhat",
+        "Baralighat",
+        "Ghatakpukur"
+      ]
+    },
+    {
+      "routeNumber": "E-77",
+      "missingStops": [
+        "Rabindra Sadan / PTS",
+        "Toll Plaza / Carry Road",
+        "Salap More",
+        "Dakshinbari",
+        "Kalitala Bazar",
+        "Ichanagari",
+        "Dilakhash"
+      ]
+    },
+    {
+      "routeNumber": "EB-1",
+      "missingStops": [
+        "Vidyasagar Setu (2nd Hooghly Bridge)",
+        "PTS (Race Course)",
+        "Rabindra Sadan (Exide)",
+        "Wipro More"
+      ]
+    },
+    {
+      "routeNumber": "EB-3",
+      "missingStops": [
+        "Tollygunge Metro",
+        "Rabindra Sarovar Metro",
+        "GST Bhawan",
+        "Uttar Panchannagram",
+        "Dhapa Mathpukur",
+        "Wipro More",
+        "Narkelbagan (Biswa Bangla Gate)",
+        "TCS Gitanjali Park"
+      ]
+    },
+    {
+      "routeNumber": "EB-14",
+      "missingStops": [
+        "Betore More",
+        "Toll Plaza (Nabanna)",
+        "PTS (Race Course)",
+        "Topsia Crossing",
+        "Dhapa Mathpukur",
+        "Narkelbagan",
+        "TCS Gitanjali Park"
+      ]
+    },
+    {
+      "routeNumber": "EB-12 Variant 1",
+      "missingStops": [
+        "Barasat (Champadali / CBT)",
+        "New Barrackpore B.T. College",
+        "Bankra More",
+        "Nawabpur",
+        "TCS Gitanjali Park",
+        "Narkelbagan (Biswa Bangla Gate)",
+        "Karunamoyee Bus Terminus"
+      ]
+    },
+    {
+      "routeNumber": "EB-12 Variant 2",
+      "missingStops": [
+        "Barasat (Champadali / CBT)",
+        "New Barrackpore B.T. College",
+        "Bankra More",
+        "Nawabpur",
+        "TCS Gitanjali Park",
+        "Adibasi Bhavan",
+        "Sirishtala",
+        "Karigori Bhawan",
+        "Natunpukur",
+        "Hajratala",
+        "HIDCO Bridge"
+      ]
+    },
+    {
+      "routeNumber": "M-7B",
+      "missingStops": [
+        "Ketopool",
+        "Muchipara (Shibrampur)",
+        "Behala Chowrasta Bazar",
+        "James Long Sarani Crossing",
+        "Madanmohantala",
+        "Muchipara (Behala)",
+        "Siriti",
+        "Tollygunge Metro",
+        "Rabindra Sarovar Metro",
+        "Bhowanipur",
+        "Rabindra Sadan (Exide)"
+      ]
+    },
+    {
+      "routeNumber": "M-7C",
+      "missingStops": [
+        "Sasthir More",
+        "Duttar Math",
+        "Behala PS",
+        "Casuarina Avenue"
+      ]
+    },
+    {
+      "routeNumber": "M-7D",
+      "missingStops": [
+        "Sonamukhi Bazar",
+        "Subodh Mallick Square",
+        "Moulali",
+        "Canal Bridge (East)",
+        "Beliaghata / CIT Road Crossing"
+      ]
+    },
+    {
+      "routeNumber": "M-7E",
+      "missingStops": [
+        "Kestor More",
+        "Casuarina Avenue"
+      ]
+    },
+    {
+      "routeNumber": "M-7K",
+      "missingStops": [
+        "Khudiram Park (Ghoshpara Bazar)",
+        "Sarsuna Talpukur",
+        "Sarsuna 7A Bus Stand",
+        "James Long Sarani Crossing",
+        "Madanmohantala",
+        "Muchipara Crossing",
+        "Siriti",
+        "Tollygunge Metro",
+        "Rabindra Sarovar Metro",
+        "Bhowanipur",
+        "Rabindra Sadan (Exide)",
+        "Moulali"
+      ]
+    },
+    {
+      "routeNumber": "M-14",
+      "missingStops": [
+        "Behala 14 No. Terminus",
+        "Roy Bahadur Road",
+        "Buroshibtala Main Road",
+        "Rashbehari Crossing",
+        "GST Bhawan",
+        "Uttar Panchannagram",
+        "Dhapa Mathpukur",
+        "Mahishbathan"
+      ]
+    },
+    {
+      "routeNumber": "M-24",
+      "missingStops": [
+        "CIT Road Crossing",
+        "Moulali",
+        "College Street Crossing"
+      ]
+    },
+    {
+      "routeNumber": "MIDI-1",
+      "missingStops": [
+        "Chitpur Crossing",
+        "MG Road Crossing"
+      ]
+    },
+    {
+      "routeNumber": "S-2",
+      "missingStops": [
+        "Rabindra Sadan (Exide)",
+        "BBD Bag (Dalhousie)"
+      ]
+    },
+    {
+      "routeNumber": "S-3A",
+      "missingStops": [
+        "Thakurpukur 3A Bus Stand",
+        "Thakurpukur Bazar",
+        "Shilpara",
+        "Water Gate",
+        "B.B. Ganguly Street (Bowbazar)"
+      ]
+    },
+    {
+      "routeNumber": "S-3B",
+      "missingStops": [
+        "Behala 14 No. Bus Stand",
+        "Water Gate",
+        "B.B. Ganguly Street (Bowbazar)"
+      ]
+    },
+    {
+      "routeNumber": "S-3W",
+      "missingStops": [
+        "Thakurpukur 3A Stand",
+        "Thakurpukur Bazar",
+        "Rashbehari Crossing",
+        "Kasba PS",
+        "Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "S-4",
+      "missingStops": [
+        "Mahabirtala",
+        "Rabindra Sarovar Metro",
+        "Kasba Depot Gate",
+        "Beleghata Building More",
+        "PNB Crossing",
+        "Quality More",
+        "Purta Bhawan",
+        "Mayukh Bhawan"
+      ]
+    },
+    {
+      "routeNumber": "S-4C",
+      "missingStops": [
+        "Tollygunge Metro",
+        "Rabindra Sarovar Metro",
+        "Rashbehari Avenue Crossing",
+        "Bhowanipur",
+        "Rabindra Sadan (Exide)"
+      ]
+    },
+    {
+      "routeNumber": "S-4D",
+      "missingStops": [
+        "Mahabirtala",
+        "Lord's More",
+        "Jadavpur PS",
+        "Sapuipara",
+        "Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "S-5",
+      "missingStops": [
+        "Garia 5 No. Terminus",
+        "Gangulybagan",
+        "Southern Avenue",
+        "Bhowanipur",
+        "Rabindra Sadan (Exide)"
+      ]
+    },
+    {
+      "routeNumber": "S-7",
+      "missingStops": [
+        "Garia Bus Stand (6 No. Terminus)",
+        "Ranikuthi",
+        "Tollygunge Metro",
+        "Rabindra Sarovar Metro",
+        "Bhowanipur",
+        "Rabindra Sadan (Exide)"
+      ]
+    },
+    {
+      "routeNumber": "S-9",
+      "missingStops": [
+        "Jadavpur 8B Terminus",
+        "Ajaynagar",
+        "Metropolitan Housing Estate",
+        "EM Bypass Connector",
+        "KBKC More",
+        "Karunamoyee Bus Terminus"
+      ]
+    },
+    {
+      "routeNumber": "S-9A",
+      "missingStops": [
+        "Bonhooghly",
+        "Sinthi More",
+        "Dum Dum Chiriamore",
+        "Grey Street",
+        "Shovabazar",
+        "Rabindra Sadan (Exide)",
+        "Bhowanipur"
+      ]
+    },
+    {
+      "routeNumber": "S-9C",
+      "missingStops": [
+        "Dhalai Bridge",
+        "Ajaynagar",
+        "Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "S-10",
+      "missingStops": [
+        "Airport Gate No. 3",
+        "Paikpara Crossing",
+        "Grey Street",
+        "B.B. Ganguly Street Crossing",
+        "PTS (Race Course)",
+        "Vidyasagar Setu (Toll Plaza)"
+      ]
+    },
+    {
+      "routeNumber": "S-10A",
+      "missingStops": [
+        "Bhowanipur",
+        "Rabindra Sadan (Exide)"
+      ]
+    },
+    {
+      "routeNumber": "S-11",
+      "missingStops": [
+        "Nilgunge Depot",
+        "Barrackpore Chiriamore",
+        "Titagarh Police Station",
+        "Sinthi More",
+        "Grey Street",
+        "B.B. Ganguly Street"
+      ]
+    },
+    {
+      "routeNumber": "S-12",
+      "missingStops": [
+        "EM Bypass (Building More)",
+        "Beleghata CIT More",
+        "Rani Rashmoni Bazar",
+        "Moulali",
+        "Subodh Mallick Square",
+        "Thakurpukur 3A Bus Stand",
+        "Thakurpukur Bazar",
+        "Shilpara",
+        "Casuarina Avenue / Mayo Road"
+      ]
+    },
+    {
+      "routeNumber": "S-12E",
+      "missingStops": [
+        "Subodh Mallick Square",
+        "Moulali",
+        "Canal Bridge",
+        "Beliaghata Crossing / Paribesh Bhavan",
+        "KBKC More",
+        "Panchayat Bhawan",
+        "Narkelbagan",
+        "Malancha More (Hiland Willow / Picnic Park)"
+      ]
+    },
+    {
+      "routeNumber": "S-14",
+      "missingStops": [
+        "Garia Bus Terminus (5 No. / 6 No. Stand)",
+        "Dinabandhu Andrews College",
+        "Ajaynagar",
+        "Medica Superspecialty Hospital",
+        "Singhabari",
+        "Ruby Hospital (Kasba Depot)",
+        "Uttar Panchannagram",
+        "Science City Crossing",
+        "Metropolitan Crossing",
+        "Dhapa Mathpukur",
+        "Chingrighata More",
+        "Beleghata Building More",
+        "KBKC More",
+        "FE Park (Central Park)",
+        "Karunamoyee Bus Terminus"
+      ]
+    },
+    {
+      "routeNumber": "S-16",
+      "missingStops": [
+        "Thakurpukur 3A Bus Stand",
+        "Thakurpukur Bazar",
+        "Shilpara",
+        "Water Gate",
+        "Moulali",
+        "CA Island",
+        "Bhavan (Bikash Bhawan)"
+      ]
+    },
+    {
+      "routeNumber": "S-17A",
+      "missingStops": [
+        "Alambazar",
+        "Bonhooghly",
+        "Baranagar Bazar",
+        "Bibir Bazar",
+        "MG Road Junction"
+      ]
+    },
+    {
+      "routeNumber": "S-21",
+      "missingStops": [
+        "Rajballavpara",
+        "Fariapukur",
+        "Khanna",
+        "Dhapa Mathpukur",
+        "Uttar Panchannagram",
+        "Ajaynagar",
+        "Patuli PS"
+      ]
+    },
+    {
+      "routeNumber": "S-22",
+      "missingStops": [
+        "Nutan Para",
+        "Behala PS",
+        "Kasba PS",
+        "GST Bhawan",
+        "Uttar Panchannagram",
+        "Dhapa Mathpukur",
+        "Wipro Crossing"
+      ]
+    },
+    {
+      "routeNumber": "S-23A",
+      "missingStops": [
+        "Sahebbagan",
+        "Bally Khal",
+        "Dunlop Bridge",
+        "Mathkol",
+        "Sreenagar / Belghoria Expressway",
+        "Airport Gate No. 3",
+        "Akanksha More (Nabadiganta More)",
+        "Nawabpur",
+        "Jatragachi",
+        "Narkelbagan",
+        "New Town Central Bus Stand",
+        "Wipro Crossing",
+        "Karunamoyee Bus Terminus"
+      ]
+    },
+    {
+      "routeNumber": "S-24",
+      "missingStops": [
+        "Dhalai Bridge",
+        "Ajaynagar",
+        "Metro Cash and Carry",
+        "Uttar Panchannagram",
+        "Topsia Road Crossing",
+        "Padmapukur (Entally)",
+        "CIT Road / Middle Road",
+        "Anandapalit",
+        "Phillips More",
+        "Ramlila Maidan",
+        "Moulali"
+      ]
+    },
+    {
+      "routeNumber": "S-24N",
+      "missingStops": [
+        "Ajaynagar",
+        "Topsia Road Crossing",
+        "Lohapool (4 No. Bridge)",
+        "Middle Road (CIT Road)",
+        "Moulali",
+        "PTS (Race Course)"
+      ]
+    },
+    {
+      "routeNumber": "S-30 IT Special",
+      "missingStops": [
+        "Ultadanga 15 No. Bus Stand",
+        "Kadapara",
+        "HIDCO Bhavan / Narkelbagan"
+      ]
+    },
+    {
+      "routeNumber": "S-31",
+      "missingStops": [
+        "Behala Chowrasta (Janakalyan)",
+        "James Long Sarani Crossing",
+        "Ramkrishna Ashram",
+        "Kumarpara",
+        "Siriti More",
+        "Tollygunge Metro",
+        "D.P. Sasmal Road / Prince Anwar Shah Road",
+        "Lord's More",
+        "Jadavpur 8B Terminus"
+      ]
+    },
+    {
+      "routeNumber": "S-32",
+      "missingStops": [
+        "Barrackpore Chiriamore",
+        "Titagarh Police Station",
+        "Khardaha Bazar",
+        "Sukchar Monument",
+        "Dunlop Bridge",
+        "Sinthi More",
+        "Grey Street"
+      ]
+    },
+    {
+      "routeNumber": "S-32A via Howrah Side",
+      "missingStops": [
+        "Alambazar",
+        "Vivekananda Bridge (Bally Bridge)",
+        "Bally Khal",
+        "Bally Bazar / Bally Municipality",
+        "Shramajibi Hospital",
+        "Belur Bazar",
+        "Ghusuri",
+        "Malipanchghara",
+        "Salkia Chowrasta",
+        "Pilkhana"
+      ]
+    },
+    {
+      "routeNumber": "S-32A",
+      "missingStops": [
+        "Alambazar",
+        "Vivekananda Bridge (Bally Bridge)",
+        "Bally Khal",
+        "Bally Bazar / Bally Municipality",
+        "Shramajibi Hospital",
+        "Belur Bazar",
+        "Ghusuri",
+        "Malipanchghara",
+        "Salkia Chowrasta",
+        "Pilkhana"
+      ]
+    },
+    {
+      "routeNumber": "34B",
+      "missingStops": [
+        "Barrackpore Chiria More",
+        "Wireless Gate",
+        "Debpukur",
+        "Chapuria",
+        "Nilgunge Depot",
+        "Nilgunge Bazar",
+        "Kazibari More",
+        "Narayanpur More",
+        "West Bengal State University (Barasat)"
+      ]
+    }
+  ]
+}

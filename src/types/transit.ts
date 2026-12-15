@@ -92,6 +92,14 @@ export interface WbtcCatalogResponse {
   sourceUrl: string;
   sourceTitle: string;
   registerEntryCount: number;
+  pdfUpdateSummary?: {
+    sourceFile: string;
+    pdfRouteCount: number;
+    matchedRegisterRouteCount: number;
+    newRouteVariantCount: number;
+    unchangedRegisterRouteCount: number;
+  };
+  pdfRouteVariants?: Array<{ routeNumber: string; origin: string; destination: string; stopSequence: string[]; stopCount: number; sourceFile: string; updateStatus: string }>;
   routes: Array<{
     registerEntry: number;
     routeNumber: string;
@@ -106,6 +114,7 @@ export interface WbtcCatalogResponse {
     publishedStoppagesTranscription: string;
     transcriptionNote: string;
     routeActivationStatus: string;
+    pdfRouteUpdate?: { routeNumber: string; origin: string; destination: string; stopSequence: string[]; stopCount: number; sourceFile: string; updateStatus: string };
   }>;
 }
 
@@ -135,15 +144,19 @@ export interface StopReviewResponse {
 }
 
 export interface RouteStopSequencesResponse {
-  reviewSummary: { canonicalSequenceCount: number };
+  routeCount?: number;
+  registerRouteCount?: number;
+  pdfSourceRouteCount?: number;
+  reviewSummary: { canonicalSequenceCount: number; pdfUpdateRouteCount?: number; pdfAddedRouteVariantCount?: number; unchangedRegisterRouteCount?: number };
   routes: Array<{
     routeNumber: string;
     origin: string;
     destination: string;
-    source: { pageNumber: number };
+    source?: { pageNumber?: number; file?: string; pageCount?: number };
     publishedStoppagesTranscription: string;
-    endpointOverlapReview: { handling: string };
-    directionReview: { status: string };
+    endpointOverlapReview?: { handling: string };
+    directionReview?: { status: string };
+    canonicalSequenceReviewStatus?: string;
     reviewFlags: string[];
     canonicalStopSequence: Array<{
       sequence: number;

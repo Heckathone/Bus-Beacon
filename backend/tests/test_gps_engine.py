@@ -25,12 +25,13 @@ class GpsEngineTests(unittest.TestCase):
         self.state = self.engine._vehicles[self.route["id"]]
 
     def test_position_advances_on_loaded_road_geometry_and_never_jumps(self) -> None:
-        previous = self.engine.get_buses_for_station("lake-town")[0]["currentCoords"]
+        station_id = "wbtc-stop-lake-town-xing"
+        previous = self.engine.get_buses_for_station(station_id)[0]["currentCoords"]
         for _ in range(8):
             old_speed = self.state.speed_mps
             self.engine.step()
             self.assertLessEqual(abs(self.state.speed_mps - old_speed), 1.35 * GPS_INTERVAL_SECONDS + 1e-6)
-            current = self.engine.get_buses_for_station("lake-town")[0]["currentCoords"]
+            current = self.engine.get_buses_for_station(station_id)[0]["currentCoords"]
             self.assertLess(haversine_m(tuple(previous), tuple(current)), 40)
             previous = current
 
@@ -55,7 +56,7 @@ class GpsEngineTests(unittest.TestCase):
         self.assertAlmostEqual(offset, cumulative[1] / 2, delta=2)
 
     def test_station_status_transitions_use_route_distance_and_direction(self) -> None:
-        station_id = "lake-town"
+        station_id = "wbtc-stop-lake-town-xing"
         station_index = self.route["stopIds"].index(station_id)
         offset = self.state.stop_offsets_m[station_index]
 
@@ -93,13 +94,14 @@ class GpsEngineTests(unittest.TestCase):
         self.assertIsNone(bus["etaToStationMinutes"])
 
     def test_eta_changes_are_smoothed_between_gps_fixes(self) -> None:
-        index = self.route["stopIds"].index("lake-town")
+        index = self.route["stopIds"].index("wbtc-stop-lake-town-xing")
         self.state.distance_m = self.state.stop_offsets_m[index] - 700
         self.state.direction = 1
         self.state.speed_mps = 8
-        first = self.engine.get_buses_for_station("lake-town")[0]["etaToStationMinutes"]
+        station_id = "wbtc-stop-lake-town-xing"
+        first = self.engine.get_buses_for_station(station_id)[0]["etaToStationMinutes"]
         self.engine.step()
-        second = self.engine.get_buses_for_station("lake-town")[0]["etaToStationMinutes"]
+        second = self.engine.get_buses_for_station(station_id)[0]["etaToStationMinutes"]
         self.assertIsNotNone(first)
         self.assertIsNotNone(second)
         self.assertLessEqual(abs(first - second), 0.25)
@@ -125,7 +127,7 @@ class GpsEngineTests(unittest.TestCase):
         self.assertLessEqual(self.state.dwell_remaining_s, 23)
 
     def test_reverse_direction_respects_ordered_route_sequence(self) -> None:
-        station_id = "lake-town"
+        station_id = "wbtc-stop-lake-town-xing"
         index = self.route["stopIds"].index(station_id)
         offset = self.state.stop_offsets_m[index]
         self.state.direction = -1
@@ -143,20 +145,30 @@ class GpsEngineTests(unittest.TestCase):
         self.assertIsNone(bus["etaToStationMinutes"])
 
     def test_station_behind_initial_position_is_not_called_passed_without_a_visit(self) -> None:
-        index = self.route["stopIds"].index("lake-town")
+        index = self.route["stopIds"].index("wbtc-stop-lake-town-xing")
         self.state.direction = 1
         self.state.distance_m = self.state.stop_offsets_m[index] + 250
         self.state.visited_stop_ids.clear()
-        bus = self.engine.get_buses_for_station("lake-town")[0]
+        bus = self.engine.get_buses_for_station("wbtc-stop-lake-town-xing")[0]
         self.assertEqual(bus["stationStatus"], "NOT_REACHABLE")
+
+    def test_admin_fleet_positions_include_each_loaded_vehicle_once(self) -> None:
+        self.engine.set_route_geometry("wbtc-ac-30", road_shape("wbtc-ac-30"))
+        buses = self.engine.get_all_fleet_positions()
+        self.assertEqual({bus["id"] for bus in buses}, {"wbtc-ac-2", "wbtc-ac-30"})
+        for bus in buses:
+            self.assertEqual(len(bus["currentCoords"]), 2)
+            self.assertIsNotNone(bus["currentStop"])
+            self.assertIsNotNone(bus["nextStop"])
+            self.assertEqual(bus["gpsMode"], "simulated")
 
     def test_station_wide_results_include_distinct_routes_and_persistent_state(self) -> None:
         self.engine.set_route_geometry("wbtc-ac-30", road_shape("wbtc-ac-30"))
-        first_ids = {bus["id"] for bus in self.engine.get_buses_for_station("lake-town")}
-        self.assertEqual(first_ids, {"wbtc-ac-2", "wbtc-ac-30"})
+        first_ids = {bus["id"] for bus in self.engine.get_buses_for_station("kankurgachi")}
+        self.assertTrue({"wbtc-ac-2", "wbtc-ac-30"}.issubset(first_ids))
         self.engine.step()
-        positions = {bus["id"]: bus["currentCoords"] for bus in self.engine.get_buses_for_station("lake-town")}
-        self.assertEqual(len(positions), 2)
+        positions = {bus["id"]: bus["currentCoords"] for bus in self.engine.get_buses_for_station("kankurgachi")}
+        self.assertEqual(set(positions), first_ids)
 
     def test_reset_is_deterministic_and_pause_freezes_state(self) -> None:
         initial_distance = self.state.distance_m

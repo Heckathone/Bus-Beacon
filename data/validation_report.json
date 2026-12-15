@@ -22,5 +22,22 @@
     "routeGeometryGenerated": false,
     "catalogRoutesActivated": false,
     "visualPdfQaCompleted": false
+  },
+  "runtimeActivation": {
+    "sourceReport": "data/complete_catalog_validation_report.json",
+    "originalRegisterRoutes": 107,
+    "pdfSourceRoutes": 74,
+    "pdfUpdatedRegisterRoutes": 71,
+    "unchangedRegisterRoutes": 36,
+    "unchangedSequencesVerifiedIdentical": 36,
+    "addedPdfVariants": 3,
+    "mergedRouteCount": 110,
+    "journeyReadyRoutes": 110,
+    "incompleteCoordinateRoutes": 0,
+    "runtimeStopCount": 769,
+    "remainingWorkbookCoordinateRowsImported": 270,
+    "coordinateConflicts": 0,
+    "roadGeometry": "on-demand OSRM approximation; not precomputed or operator-verified",
+    "gps": "simulated; not live WBTC telemetry"
   }
 }

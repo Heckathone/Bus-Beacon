@@ -54,7 +54,8 @@ export function RouteDataReview() {
   const filteredRoutes = useMemo(() => {
     const term = query.trim().toLowerCase();
     return (wbtc?.routes ?? []).filter((route) =>
-      !term || [route.routeNumber, route.origin, route.destination, route.publishedStoppagesTranscription]
+      !term || [route.routeNumber, route.origin, route.destination, route.publishedStoppagesTranscription,
+        ...(route.pdfRouteUpdate?.stopSequence ?? [])]
         .some((value) => value.toLowerCase().includes(term))
     );
   }, [wbtc, query]);
@@ -101,10 +102,10 @@ export function RouteDataReview() {
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          ['WBTC entries', wbtc?.routes.length ?? '—'],
-          ['Draft stop labels', stopReview?.uniquePublishedStopLabels ?? '—'],
-          ['Canonical candidates', sequences?.reviewSummary.canonicalSequenceCount ?? '—'],
-          ['Private routes', privateCatalog?.routes.length ?? '—'],
+          ['WBTC register entries', wbtc?.routes.length ?? '—'],
+          ['PDF route updates', wbtc?.pdfUpdateSummary?.pdfRouteCount ?? '—'],
+          ['Unchanged routes', wbtc?.pdfUpdateSummary?.unchangedRegisterRouteCount ?? '—'],
+          ['Register stop labels', stopReview?.uniquePublishedStopLabels ?? '—'],
         ].map(([label, value]) => (
           <div key={String(label)} className={`${panelClass} p-4`}>
             <p className="text-xs text-slate-400">{label}</p>
@@ -150,9 +151,13 @@ export function RouteDataReview() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div><span className="font-mono text-sm font-bold text-cyan-300">{route.routeNumber}</span>
                   <span className="ml-3 text-sm font-semibold text-white">{route.origin} <span className="text-slate-500">→</span> {route.destination}</span></div>
-                <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-amber-200">Pending visual PDF QA</span>
+                <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${route.pdfRouteUpdate ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200' : 'border-slate-600 bg-slate-500/10 text-slate-300'}`}>{route.pdfRouteUpdate ? 'Updated from supplied PDF' : 'Unchanged from register'}</span>
               </div>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{route.publishedStoppagesTranscription}</p>
+              {route.pdfRouteUpdate ? <>
+                <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-emerald-300">Latest stop order · supplied PDF</p>
+                <p className="mt-1 text-sm leading-6 text-slate-200">{route.pdfRouteUpdate.stopSequence.join(' → ')}</p>
+                <p className="mt-2 text-[11px] text-slate-500">Original register transcription: {route.publishedStoppagesTranscription}</p>
+              </> : <p className="mt-3 text-sm leading-6 text-slate-300">{route.publishedStoppagesTranscription}</p>}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
                 <span>Register entry {route.registerEntry}</span><span>PDF page {route.source.pageNumber}</span>
                 <span>Operation: unverified</span><span>Activation: not approved</span>
@@ -160,6 +165,16 @@ export function RouteDataReview() {
             </article>
           ))}
           {filteredRoutes.length === 0 && <p className="p-8 text-center text-sm text-slate-400">No WBTC catalog entries match this search.</p>}
+          {(wbtc?.pdfRouteVariants ?? []).filter((route) => !query || [route.routeNumber, route.origin, route.destination, ...route.stopSequence].some((value) => value.toLowerCase().includes(query.toLowerCase()))).map((route) => (
+            <article key={`pdf-variant-${route.routeNumber}`} className="border-t border-emerald-900/40 bg-emerald-500/[0.03] p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div><span className="font-mono text-sm font-bold text-emerald-300">{route.routeNumber}</span>
+                  <span className="ml-3 text-sm font-semibold text-white">{route.origin} <span className="text-slate-500">→</span> {route.destination}</span></div>
+                <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-200">New PDF route variant</span>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-200">{route.stopSequence.join(' → ')}</p>
+            </article>
+          ))}
         </div>}
 
         {tab === 'sequences' && <div className="grid md:grid-cols-[220px_1fr]">
@@ -180,7 +195,7 @@ export function RouteDataReview() {
                 <h3 className="font-semibold text-white">Route {sequence.routeNumber}: canonical sequence</h3>
                 <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase text-amber-200">Not approved for activation</span>
               </div>
-              <p className="mt-2 text-xs text-slate-400">{sequence.origin} → {sequence.destination} · PDF page {sequence.source.pageNumber}</p>
+              <p className="mt-2 text-xs text-slate-400">{sequence.origin} → {sequence.destination} · {sequence.source?.file ?? 'WBTC register source'}{sequence.source?.pageNumber ? ` · page ${sequence.source.pageNumber}` : ''}</p>
               <div className="mt-4 rounded-xl border border-slate-700/70 bg-[#050D1B] p-3">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Published transcription</p>
                 <p className="mt-2 text-sm leading-6 text-slate-300">{sequence.publishedStoppagesTranscription}</p>
@@ -188,11 +203,11 @@ export function RouteDataReview() {
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-700/70 p-3">
                   <p className="text-xs font-semibold text-slate-300">Endpoint overlap</p>
-                  <p className="mt-1 text-xs text-slate-400">{sequence.endpointOverlapReview.handling}</p>
+                  <p className="mt-1 text-xs text-slate-400">{sequence.endpointOverlapReview?.handling ?? 'Endpoint handling retained from the original register sequence.'}</p>
                 </div>
                 <div className="rounded-xl border border-slate-700/70 p-3">
                   <p className="text-xs font-semibold text-slate-300">Direction review</p>
-                  <p className="mt-1 text-xs text-slate-400">{statusLabel(sequence.directionReview.status)}</p>
+                  <p className="mt-1 text-xs text-slate-400">{statusLabel(sequence.directionReview?.status ?? 'not separately reviewed')}</p>
                 </div>
               </div>
               {sequence.reviewFlags.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{sequence.reviewFlags.map((flag) =>
@@ -233,7 +248,7 @@ export function RouteDataReview() {
         </div>}
       </div>
       <p className="mt-4 text-[11px] leading-5 text-slate-500">
-        Review data is read-only in this phase. Coordinates, route geometry, service operation and activation require independent evidence and are not inferred here.
+        PDF stop order is used for the routes it lists; routes absent from the PDF retain their register sequence. New coordinates and road paths are approximate until independently verified, and vehicle movement remains simulated unless a verified live fleet feed is connected.
       </p>
     </section>
   );

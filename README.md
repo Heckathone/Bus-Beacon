@@ -73,7 +73,17 @@ py -3 scripts\validate_route_catalog.py
 - The map-ready catalog contains route records but no verified fleet size or individual vehicle IDs. The simulator therefore provides one synthetic vehicle state per mapped route; it does not invent extra same-route vehicles.
 - The current `data/geometry/` directory does not contain reviewed operator-supplied route shapes. OSRM's public `driving` profile is a road-network approximation, not a verified WBTC bus path, and may select roads buses cannot use.
 - Route-register records and draft stop sequences are deliberately kept separate from the smaller map-ready route dataset until stop identity, sequence and coordinates are reviewed.
-- No database is configured; the current backend serves in-memory simulation and repository datasets.
+- The route catalogue and GPS simulation remain repository-backed/in-memory; the role-based account and trip records use a local SQLite database.
+
+## Complete WBTC route catalogue
+
+The complete merged catalogue is exposed through `GET /api/catalog/complete`, with activation counts at `GET /api/catalog/pdf-routes/status`. Passenger route and stop endpoints now use the complete coordinate-backed dataset. See `COMPLETE_ROUTE_ACTIVATION_REPORT.md`, `data/complete_catalog_validation_report.json`, and `data/route_readiness_report.csv` for the import and route-level audit.
+
+To rebuild the merged data from the supplied workbook in a development environment, install `backend/requirements-dev.txt` and run from the project root:
+
+```powershell
+py -3 scripts\activate_complete_catalog.py --workbook .\Bus-Beacon-Remaining-PDF-Stops-Filled.xlsx
+```
 
 ## Architecture
 
@@ -88,3 +98,23 @@ Select a destination with Smart Station Search, then choose a pickup stop from t
 - `GET /api/journey/options?pickup_id={stopId}&destination_id={stopId}` returns routes and buses that can currently reach the pickup in the correct direction.
 - `GET /api/journey/segment?route_id={routeId}&pickup_id={stopId}&destination_id={stopId}` returns a clipped road polyline and ordered stops. Reverse-direction journeys are returned in pickup-to-destination order.
 - The clipped endpoints are projected onto the existing polyline, including positions between its vertices; the source route geometry is not modified, and no straight-line substitute is drawn.
+
+## Passenger, Driver and Admin demo access
+
+The app now opens with a role-based sign-in screen. For local demonstrations, set
+`BUS_BEACON_DEMO_MODE=true` in the backend environment (this is the local default).
+The backend seeds passenger and administrator demo accounts. The original 12 demo bus accounts are retained for the existing demo fleet; newly added route records do not automatically receive driver accounts. Additional drivers must be explicitly provisioned and assigned to a bus.
+
+- Passenger: `passenger_demo` / `Passenger@123`
+- Admin: `admin_demo` / `Admin@123`
+- Existing driver demo credentials, if provisioned in the supplied database, are shown in the Driver tab's **Show demo access credentials** panel.
+
+The local SQLite auth store is created at `backend/bus_beacon_auth.sqlite3` by default.
+Set `BUS_BEACON_AUTH_DB` to move it to persistent storage. Before deployment, set
+`BUS_BEACON_DEMO_MODE=false` and provide a long random `BUS_BEACON_SECRET`; never expose
+demo credentials on a public deployment. User passwords are PBKDF2-SHA256 hashed, and
+API access tokens are HMAC-signed and checked against active database accounts.
+
+Driver trip controls record start, pause, resume and end transitions against the driver's
+assigned bus. The existing simulated GPS engine remains the source of live map movement;
+trip controls do not claim to provide physical-device GPS telemetry.

@@ -182,3 +182,25 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* Journey planner: make route tracking discoverable without changing the layout. */
+.journey-route-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(190, 157, 62, 0.42);
+  border-radius: 999px;
+  color: #8a7130;
+  background: rgba(244, 216, 126, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.journey-route-select:hover .journey-route-track,
+.journey-route-select:focus-visible .journey-route-track {
+  background: rgba(244, 216, 126, 0.24);
+  border-color: rgba(190, 157, 62, 0.72);
+}

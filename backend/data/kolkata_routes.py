@@ -1256,3 +1256,23 @@ KOLKATA_ROUTES: list[BusRouteData] = [{'id': 'wbtc-ac-1',
                            'Burrabazar'],
   'routeDataNote': 'Official stop sequence transcribed from WBTC register; map uses only coordinate-backed '
                    'stops already present in the project.'}]
+
+
+# Complete route activation is generated from the 107-entry WBTC register,
+# overlaid with the 74-route user-supplied PDF and the merged user coordinate cache.
+# Only routes with coordinates for every physical stop enter journey planning.
+from pathlib import Path as _Path
+import json as _json
+
+_complete_catalog_path = _Path(__file__).resolve().parent / "complete_route_catalog.json"
+if _complete_catalog_path.exists():
+    _complete_catalog = _json.loads(_complete_catalog_path.read_text(encoding="utf-8"))
+    KOLKATA_ROUTES = _complete_catalog.get("routes", [])
+    KOLKATA_STOPS = _complete_catalog.get("stops", KOLKATA_STOPS)
+else:
+    # Safe fallback for a pristine checkout before the catalogue build script runs.
+    from data.pdf_route_loader import load_geocoded_pdf_payload, merge_pdf_routes
+    _pdf_payload = load_geocoded_pdf_payload()
+    KOLKATA_ROUTES, KOLKATA_STOPS = merge_pdf_routes(KOLKATA_ROUTES, KOLKATA_STOPS, _pdf_payload)
+
+STOP_BY_ID = {stop["id"]: stop for stop in KOLKATA_STOPS}

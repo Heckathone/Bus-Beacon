@@ -139,9 +139,20 @@ class SimulatedGpsEngine:
         if state is None:
             return None
         stop_ids = list(state.route.get("stopIds", []))
-        if pickup_id not in stop_ids or destination_id not in stop_ids or pickup_id == destination_id:
+        if pickup_id == destination_id:
             return None
-        pickup_index, destination_index = stop_ids.index(pickup_id), stop_ids.index(destination_id)
+        pairs = [(i, j) for i, stop in enumerate(stop_ids) if stop == pickup_id
+                 for j, dest in enumerate(stop_ids) if dest == destination_id and j > i]
+        reverse = False
+        if pairs:
+            pickup_index, destination_index = min(pairs, key=lambda pair: pair[1] - pair[0])
+        else:
+            reverse_pairs = [(i, j) for i, stop in enumerate(stop_ids) if stop == pickup_id
+                             for j, dest in enumerate(stop_ids) if dest == destination_id and j < i]
+            if not reverse_pairs:
+                return None
+            pickup_index, destination_index = min(reverse_pairs, key=lambda pair: pair[0] - pair[1])
+            reverse = True
         pickup_offset = state.stop_offsets_m[pickup_index]
         destination_offset = state.stop_offsets_m[destination_index]
         start_m, end_m = sorted((pickup_offset, destination_offset))
@@ -159,8 +170,11 @@ class SimulatedGpsEngine:
             if start_m < offset < end_m
         )
         segment_coords.append(point_at(end_m))
-        ordered_ids = stop_ids[pickup_index:destination_index + 1] if pickup_index < destination_index else list(reversed(stop_ids[destination_index:pickup_index + 1]))
-        if pickup_offset > destination_offset:
+        if reverse:
+            ordered_ids = list(reversed(stop_ids[destination_index:pickup_index + 1]))
+        else:
+            ordered_ids = stop_ids[pickup_index:destination_index + 1]
+        if reverse or pickup_offset > destination_offset:
             segment_coords.reverse()
         stops = [STOP_BY_ID[stop_id] for stop_id in ordered_ids]
         distance_m = abs(destination_offset - pickup_offset)
@@ -286,9 +300,12 @@ class SimulatedGpsEngine:
             ordered_ids, offsets = self._oriented_stops(state)
             if source_id not in ordered_ids or destination_id not in ordered_ids:
                 continue
-            source_index, destination_index = ordered_ids.index(source_id), ordered_ids.index(destination_id)
-            if source_index >= destination_index:
+            source_indices = [i for i, stop_id in enumerate(ordered_ids) if stop_id == source_id]
+            destination_indices = [i for i, stop_id in enumerate(ordered_ids) if stop_id == destination_id]
+            pairs = [(src, dst) for src in source_indices for dst in destination_indices if dst > src]
+            if not pairs:
                 continue
+            source_index, destination_index = min(pairs, key=lambda pair: pair[1] - pair[0])
             bus = self._serialize(state, source_id)
             preceding_index = destination_index - 1
             bus.update({
@@ -305,6 +322,27 @@ class SimulatedGpsEngine:
             })
             results.append(bus)
         return sorted(results, key=lambda bus: (bus["etaToSourceMinutes"], bus["busNumber"]))
+
+    def get_all_fleet_positions(self) -> list[dict[str, Any]]:
+        """Return one current position for every route-backed simulated vehicle."""
+        results: list[dict[str, Any]] = []
+        for state in self._vehicles.values():
+            ordered_ids, _ = self._oriented_stops(state)
+            if not ordered_ids:
+                continue
+            progress_index = max(0, min(len(ordered_ids) - 1, bisect.bisect_right(
+                self._oriented_stops(state)[1],
+                state.distance_m if state.direction > 0 else state.total_m - state.distance_m,
+            ) - 1))
+            target_id = ordered_ids[min(progress_index + 1, len(ordered_ids) - 1)]
+            bus = self._serialize(state, target_id)
+            bus.update({
+                "currentStop": STOP_BY_ID[ordered_ids[progress_index]],
+                "nextStop": STOP_BY_ID[target_id],
+                "directionOfTravel": f"{STOP_BY_ID[ordered_ids[0]]['shortName']} → {STOP_BY_ID[ordered_ids[-1]]['shortName']}",
+            })
+            results.append(bus)
+        return sorted(results, key=lambda item: str(item.get("busNumber", item.get("id", ""))))
 
     def get_buses_for_station(self, station_id: str) -> list[dict[str, Any]]:
         if not station_id or station_id not in STOP_BY_ID:

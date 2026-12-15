@@ -16,6 +16,7 @@ import {
 } from './services/transitApi';
 import type { BusRoute, BusStop, JourneyOptionsResponse, JourneySegmentResponse, MatchedBus, TransitNotification } from './types/transit';
 import { LiveMapSection } from './components/LiveMapSection';
+import { AccessPortal } from './components/AccessPortal';
 import { NotificationPanel } from './components/NotificationPanel';
 import { StopDetailsCard } from './components/StopDetailsCard';
 import { busMatchesQuery, matchingStopsOnBus } from './utils/busSearch';
@@ -78,6 +79,8 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
 ];
 
 export function App() {
+  const [portalActive, setPortalActive] = useState(true);
+  const [portalUser, setPortalUser] = useState<{ username: string; role: string } | null>(null);
   const [stops, setStops] = useState<BusStop[]>(KOLKATA_STOPS);
   const sourceId = 'howrah-station';
   const destinationId = 'jadavpur';
@@ -399,6 +402,8 @@ export function App() {
   };
 
 
+  if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
+
   return (
     <div className="beacon-app">
       <a href="#main-content" className="skip-link">Skip to main content</a>
@@ -462,7 +467,7 @@ export function App() {
               </div>}
             </div>
             <button className="icon-action notification-action" type="button" aria-label={`Notifications, ${unreadCount} unread`} onClick={() => setNotificationsOpen(true)}><Bell size={20} />{unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}</button>
-            <button className="profile-button" type="button" aria-label="Profile"><CircleUserRound size={25} /></button>
+            <button className="profile-button" type="button" aria-label={`Profile: ${portalUser?.username ?? 'Passenger'}; sign out`} title={`${portalUser?.username ?? 'Passenger'} · Sign out`} onClick={() => setPortalActive(true)}><CircleUserRound size={25} /></button>
           </header>
 
           <section className="selected-route-card" id="routes-section">
@@ -487,10 +492,10 @@ export function App() {
             {journeyMode && journeyOptions && <>
               {journeyOptions.routes.length === 0 && !journeyLoading && <div className="journey-state">No direct route serves both selected stations in this direction.</div>}
               {journeyOptions.routes.map((route) => <div className={`journey-option ${journeyRouteId === route.id ? 'selected' : ''}`} key={route.id}>
-                <button type="button" className="journey-route-select" onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); }}><span className="station-route-number">{route.busNumber}</span><span><strong>{route.name}</strong><small>{sourceStop.shortName} → {destinationStop.shortName}</small></span></button>
+                <button type="button" className="journey-route-select" aria-label={`Track route ${route.busNumber} on map`} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); handleNavigate('map-section'); }}><span className="station-route-number">{route.busNumber}</span><span><strong>{route.name}</strong><small>{sourceStop.shortName} → {destinationStop.shortName}</small></span><span className="journey-route-track">Track route <Navigation size={13} /></span></button>
                 {journeyRouteId === route.id && journeySegment && <><div className="journey-segment-meta"><span>{(journeySegment.distanceMeters / 1000).toFixed(1)} km</span><span>~{journeySegment.estimatedDurationMinutes} min</span><span>{journeySegment.intermediateStops.length} stops</span></div>{journeySegment.intermediateStops.length > 0 && <div className="journey-stop-names">Via {journeySegment.intermediateStops.map((stop) => stop.shortName).join(' · ')}</div>}</>}
                 {route.buses.map((bus) => <button type="button" className={`journey-bus-option ${selectedBus?.id === bus.id ? 'selected' : ''}`} key={bus.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(bus.id); handleNavigate('map-section'); }}><BusFront size={15} /><span><strong>Bus {bus.busNumber}</strong><small>{stationStatusLabel(bus.stationStatus)} · {bus.directionOfTravel}</small></span><b>{etaLabel(bus.etaToStationMinutes, bus.stationStatus)}</b></button>)}
-                {!route.buses.length && <div className="journey-state">No buses are currently approaching this pickup.</div>}
+                {!route.buses.length && <div className="journey-state">No simulated vehicle is currently assigned to this route. You can still select the route above to view its road path on the map.</div>}
               </div>)}
             </>}
           </section>
