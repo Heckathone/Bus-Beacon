@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useJourneySearch } from './hooks/useJourneySearch';
 import { AnimatePresence, motion } from 'framer-motion';
 import yellowCoachImage from './assets/yellow-coach.png';
 import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
@@ -11,11 +12,10 @@ import {
   fetchStops,
   fetchRoutesForStation,
   fetchBusesForStation,
-  fetchJourneyOptions,
   fetchJourneySegment,
   type BackendConnectionStatus,
 } from './services/transitApi';
-import type { BusRoute, BusStop, JourneyOptionsResponse, JourneySegmentResponse, MatchedBus, TransitNotification } from './types/transit';
+import type { BusRoute, BusStop, JourneySegmentResponse, MatchedBus, TransitNotification } from './types/transit';
 import { LiveMapSection } from './components/LiveMapSection';
 import { AccessPortal } from './components/AccessPortal';
 import { NotificationPanel } from './components/NotificationPanel';
@@ -105,13 +105,14 @@ export function App() {
   const [destinationQuery, setDestinationQuery] = useState('');
   const [destinationOpen, setDestinationOpen] = useState(false);
   const [destinationActiveSuggestion, setDestinationActiveSuggestion] = useState(0);
-  const [journeyOptions, setJourneyOptions] = useState<JourneyOptionsResponse | null>(null);
-  const [journeyLoading, setJourneyLoading] = useState(false);
   const [journeyError, setJourneyError] = useState<string | null>(null);
   const [journeyRouteId, setJourneyRouteId] = useState<string | null>(null);
   const [journeySegment, setJourneySegment] = useState<JourneySegmentResponse | null>(null);
   const [journeySegmentLoading, setJourneySegmentLoading] = useState(false);
   const [gpsFrameNumber, setGpsFrameNumber] = useState(0);
+  const { current: journeyOptions, shown: shownJourney, loading: journeyLoading, error: searchError, reset: resetJourney, retry: retryJourney } = useJourneySearch(pickupId, selectedStationId, gpsFrameNumber);
+  const stationRefreshRef = useRef<string | null>(null);
+  const stationRequestRef = useRef(0);
 
   // Backend WebSocket state
   const [connectionStatus, setConnectionStatus] =
@@ -283,11 +284,14 @@ export function App() {
           setBackendFrameFresh(true);
           evaluateAlertOnBuses(frame.buses, frame.sourceId, frame.destinationId);
           const stationId = selectedStationIdRef.current;
-          if (stationId) {
+          if (stationId && stationRefreshRef.current !== stationId) {
+            stationRefreshRef.current = stationId;
             void fetchBusesForStation(stationId).then((buses) => {
               if (selectedStationIdRef.current === stationId) setStationBuses(buses);
             }).catch(() => {
               // Keep the last good station frame visible if a refresh fails.
+            }).finally(() => {
+              if (stationRefreshRef.current === stationId) stationRefreshRef.current = null;
             });
           }
         },
@@ -317,7 +321,6 @@ export function App() {
   // Display only backend-owned positions. During reconnects the last backend
   // frame remains visible; the browser does not generate competing GPS state.
   const journeyMode = Boolean(selectedStationId && pickupId);
-  const journeyBuses = journeyOptions?.routes.flatMap((route) => route.buses) ?? [];
   const matchedBuses = backendBuses ?? [];
   const activeBuses = journeyMode
     ? (journeyOptions?.routes.find((route) => route.id === journeyRouteId)?.buses ?? [])
@@ -364,29 +367,27 @@ export function App() {
     return stops.filter((stop) => stop.id !== pickupId && (!allowedIds || allowedIds.has(stop.id)) && normalizeStationText(`${stop.name} ${stop.shortName} ${stop.area} ${stop.id}`).includes(query)).slice(0, 7);
   }, [destinationQuery, pickupId, stationRoutes, stops]);
 
+  // Keep the selected route and bus stable across refreshes.
   useEffect(() => {
-    if (!selectedStationId || !pickupId) { setJourneyOptions(null); setJourneyRouteId(null); setJourneySegment(null); return; }
-    let cancelled = false;
-    setJourneyLoading(true);
-    setJourneyError(null);
-    fetchJourneyOptions(pickupId, selectedStationId).then((data) => {
-      if (cancelled) return;
-      setJourneyOptions(data);
-      setJourneyRouteId((current) => current && data.routes.some((route) => route.id === current) ? current : data.routes.find((route) => route.buses.length)?.id ?? data.routes[0]?.id ?? null);
-      const nextBus = data.routes.flatMap((route) => route.buses)[0];
-      if (nextBus) setSelectedBusId((current) => current && data.routes.some((route) => route.buses.some((bus) => bus.id === current)) ? current : nextBus.id);
-    }).catch((error) => { if (!cancelled) { setJourneyOptions(null); setJourneyError(error instanceof Error ? error.message : 'Unable to calculate this journey.'); } }).finally(() => { if (!cancelled) setJourneyLoading(false); });
-    return () => { cancelled = true; };
-  }, [selectedStationId, pickupId, gpsFrameNumber]);
+    if (!journeyOptions) return;
+    const { routes } = journeyOptions;
+    setJourneyRouteId((id) => id && routes.some((r) => r.id === id) ? id : routes.find((r) => r.buses.length)?.id ?? routes[0]?.id ?? null);
+    const buses = routes.flatMap((r) => r.buses);
+    if (buses.length) setSelectedBusId((id) => id && buses.some((bus) => bus.id === id) ? id : buses[0].id);
+  }, [journeyOptions]);
 
+  const activeRouteId = journeyOptions?.routes.some((r) => r.id === journeyRouteId) ? journeyRouteId : null;
   useEffect(() => {
-    if (!journeyMode || !journeyRouteId || !pickupId || !selectedStationId) { setJourneySegment(null); return; }
-    let cancelled = false;
     setJourneySegment(null);
+    setJourneyError(null);
+    if (!activeRouteId || !pickupId || !selectedStationId) { setJourneySegmentLoading(false); return; }
+    const controller = new AbortController();
     setJourneySegmentLoading(true);
-    fetchJourneySegment(journeyRouteId, pickupId, selectedStationId).then((data) => { if (!cancelled) setJourneySegment(data); }).catch((error) => { if (!cancelled) { setJourneySegment(null); setJourneyError(error instanceof Error ? error.message : 'Unable to load the road route.'); } }).finally(() => { if (!cancelled) setJourneySegmentLoading(false); });
-    return () => { cancelled = true; };
-  }, [journeyMode, journeyRouteId, pickupId, selectedStationId]);
+    fetchJourneySegment(activeRouteId, pickupId, selectedStationId, controller.signal)
+      .then((data) => { if (!controller.signal.aborted) { setJourneySegment(data); setJourneySegmentLoading(false); } })
+      .catch((error) => { if (!controller.signal.aborted) { setJourneyError(error instanceof Error ? error.message : 'Unable to load the road route.'); setJourneySegmentLoading(false); } });
+    return () => controller.abort();
+  }, [activeRouteId, pickupId, selectedStationId]);
 
   const selectStation = async (station: BusStop) => {
     setSearchQuery(station.name);
@@ -403,17 +404,20 @@ export function App() {
     setStationError(null);
     setStationLoading(true);
     handleNavigate('map-section');
+    const request = ++stationRequestRef.current;
     try {
       const [routes, buses] = await Promise.all([
         fetchRoutesForStation(station.id),
         fetchBusesForStation(station.id),
       ]);
+      if (request !== stationRequestRef.current) return;
       setStationRoutes(routes);
       setStationBuses(buses);
     } catch (error) {
+      if (request !== stationRequestRef.current) return;
       setStationError(error instanceof Error ? error.message : 'Unable to load station services.');
     } finally {
-      setStationLoading(false);
+      if (request === stationRequestRef.current) setStationLoading(false);
     }
   };
 
@@ -434,7 +438,7 @@ export function App() {
   const clearPickup = () => {
     setPickupId(null);
     setPickupQuery('');
-    setJourneyOptions(null);
+    resetJourney();
     setJourneySegment(null);
     setJourneyRouteId(null);
     setJourneyError(null);
@@ -494,7 +498,7 @@ export function App() {
     setSelectedStationId(null);
     setPickupId(null);
     setPickupQuery('');
-    setJourneyOptions(null);
+    resetJourney();
     setJourneySegment(null);
     setPortalActive(true);
   };
@@ -613,23 +617,24 @@ export function App() {
           </section>
 
           <section className="journey-planner" aria-label="Journey planner">
-            <div className="journey-planner-heading"><div><h3>Journey planner</h3><p>Choose either field first — you can set pickup or destination in any order.</p></div><div className="journey-clear-actions">{pickupId && <button type="button" className="text-action" onClick={clearPickup}>Clear pickup</button>}{selectedStationId && <button type="button" className="text-action" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); setJourneyOptions(null); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>Clear destination</button>}</div></div>
-            <div className="journey-station-row"><span className="journey-station-dot pickup-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="pickup-station">Pickup station</label><input id="pickup-station" role="combobox" aria-autocomplete="list" aria-expanded={pickupOpen && pickupCandidates.length > 0} placeholder="Search pickup station" value={pickupQuery} onFocus={() => setPickupOpen(true)} onBlur={() => window.setTimeout(() => setPickupOpen(false), 120)} onChange={(event) => { setPickupQuery(event.target.value); setPickupId(null); setPickupActiveSuggestion(0); setPickupOpen(true); setJourneyOptions(null); setJourneySegment(null); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.min(value + 1, pickupCandidates.length - 1)); } else if (event.key === 'ArrowUp' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.max(value - 1, 0)); } else if (event.key === 'Enter' && pickupCandidates.length) { event.preventDefault(); selectPickup(pickupCandidates[pickupActiveSuggestion] ?? pickupCandidates[0]); } else if (event.key === 'Escape') setPickupOpen(false); }} />{pickupOpen && pickupQuery.trim() && !pickupId && <div className="station-suggestions pickup-suggestions" role="listbox">{pickupCandidates.length ? pickupCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === pickupActiveSuggestion} key={station.id} className={index === pickupActiveSuggestion ? 'active' : ''} onMouseEnter={() => setPickupActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => selectPickup(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No matching pickup stations found</div>}</div>}</div>{pickupId && <button type="button" className="journey-field-clear" aria-label="Clear pickup station" onClick={clearPickup}>×</button>}</div>
-            <div className="journey-station-row"><span className="journey-station-dot destination-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="destination-station">Destination</label><input id="destination-station" role="combobox" aria-autocomplete="list" aria-expanded={destinationOpen && destinationCandidates.length > 0} placeholder="Search destination station" value={destinationQuery || focusedStation?.name || ''} onFocus={() => setDestinationOpen(true)} onBlur={() => window.setTimeout(() => setDestinationOpen(false), 120)} onChange={(event) => { setDestinationQuery(event.target.value); setSelectedStationId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); setDestinationActiveSuggestion(0); setDestinationOpen(true); setJourneyOptions(null); setJourneySegment(null); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && destinationCandidates.length) { event.preventDefault(); setDestinationActiveSuggestion((value) => Math.min(value + 1, destinationCandidates.length - 1)); } else if (event.key === 'ArrowUp' && destinationCandidates.length) { event.preventDefault(); setDestinationActiveSuggestion((value) => Math.max(value - 1, 0)); } else if (event.key === 'Enter' && destinationCandidates.length) { event.preventDefault(); void selectStation(destinationCandidates[destinationActiveSuggestion] ?? destinationCandidates[0]); } else if (event.key === 'Escape') setDestinationOpen(false); }} />{destinationOpen && destinationQuery.trim() && !selectedStationId && <div className="station-suggestions pickup-suggestions" role="listbox">{destinationCandidates.length ? destinationCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === destinationActiveSuggestion} key={station.id} className={index === destinationActiveSuggestion ? 'active' : ''} onMouseEnter={() => setDestinationActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => void selectStation(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No matching destination stations found</div>}</div>}</div>{pickupId && selectedStationId && <button type="button" className="journey-swap" aria-label="Swap pickup and destination" title="Swap stations" onClick={swapStations}><ArrowLeftRight size={16} /></button>}{selectedStationId && <button type="button" className="journey-field-clear" aria-label="Clear destination station" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); setJourneyOptions(null); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>×</button>}</div>
+            <div className="journey-planner-heading"><div><h3>Journey planner</h3><p>Choose either field first — you can set pickup or destination in any order.</p><p className="journey-searching" role="status">{journeyLoading ? 'Finding routes and buses…' : ''}</p></div><div className="journey-clear-actions">{pickupId && <button type="button" className="text-action" onClick={clearPickup}>Clear pickup</button>}{selectedStationId && <button type="button" className="text-action" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); resetJourney(); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>Clear destination</button>}</div></div>
+            <div className="journey-station-row"><span className="journey-station-dot pickup-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="pickup-station">Pickup station</label><input id="pickup-station" role="combobox" aria-autocomplete="list" aria-expanded={pickupOpen && pickupCandidates.length > 0} placeholder="Search pickup station" value={pickupQuery} onFocus={() => setPickupOpen(true)} onBlur={() => window.setTimeout(() => setPickupOpen(false), 120)} onChange={(event) => { setPickupQuery(event.target.value); setPickupId(null); setPickupActiveSuggestion(0); setPickupOpen(true); setJourneySegment(null); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.min(value + 1, pickupCandidates.length - 1)); } else if (event.key === 'ArrowUp' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.max(value - 1, 0)); } else if (event.key === 'Enter' && pickupCandidates.length) { event.preventDefault(); selectPickup(pickupCandidates[pickupActiveSuggestion] ?? pickupCandidates[0]); } else if (event.key === 'Escape') setPickupOpen(false); }} />{pickupOpen && pickupQuery.trim() && !pickupId && <div className="station-suggestions pickup-suggestions" role="listbox">{pickupCandidates.length ? pickupCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === pickupActiveSuggestion} key={station.id} className={index === pickupActiveSuggestion ? 'active' : ''} onMouseEnter={() => setPickupActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => selectPickup(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No matching pickup stations found</div>}</div>}</div>{pickupId && <button type="button" className="journey-field-clear" aria-label="Clear pickup station" onClick={clearPickup}>×</button>}</div>
+            <div className="journey-station-row"><span className="journey-station-dot destination-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="destination-station">Destination</label><input id="destination-station" role="combobox" aria-autocomplete="list" aria-expanded={destinationOpen && destinationCandidates.length > 0} placeholder="Search destination station" value={destinationQuery || focusedStation?.name || ''} onFocus={() => setDestinationOpen(true)} onBlur={() => window.setTimeout(() => setDestinationOpen(false), 120)} onChange={(event) => { setDestinationQuery(event.target.value); setSelectedStationId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); setDestinationActiveSuggestion(0); setDestinationOpen(true); setJourneySegment(null); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && destinationCandidates.length) { event.preventDefault(); setDestinationActiveSuggestion((value) => Math.min(value + 1, destinationCandidates.length - 1)); } else if (event.key === 'ArrowUp' && destinationCandidates.length) { event.preventDefault(); setDestinationActiveSuggestion((value) => Math.max(value - 1, 0)); } else if (event.key === 'Enter' && destinationCandidates.length) { event.preventDefault(); void selectStation(destinationCandidates[destinationActiveSuggestion] ?? destinationCandidates[0]); } else if (event.key === 'Escape') setDestinationOpen(false); }} />{destinationOpen && destinationQuery.trim() && !selectedStationId && <div className="station-suggestions pickup-suggestions" role="listbox">{destinationCandidates.length ? destinationCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === destinationActiveSuggestion} key={station.id} className={index === destinationActiveSuggestion ? 'active' : ''} onMouseEnter={() => setDestinationActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => void selectStation(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No matching destination stations found</div>}</div>}</div>{pickupId && selectedStationId && <button type="button" className="journey-swap" aria-label="Swap pickup and destination" title="Swap stations" onClick={swapStations}><ArrowLeftRight size={16} /></button>}{selectedStationId && <button type="button" className="journey-field-clear" aria-label="Clear destination station" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); resetJourney(); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>×</button>}</div>
             {!selectedStationId && !pickupId && <div className="journey-state">Search for and select a pickup point or destination to start.</div>}
             {selectedStationId && !pickupId && <div className="journey-state">Now choose a pickup point to find available routes.</div>}
             {pickupId && !selectedStationId && <div className="journey-state">Now choose a destination to find available routes.</div>}
-            {journeyLoading && <div className="journey-state">Finding routes and buses…</div>}
+            {searchError && <div className="journey-state error" role="alert">{searchError} <button type="button" onClick={retryJourney}>Retry</button></div>}
             {journeyError && <div className="journey-state error">{journeyError}</div>}
-            {journeyMode && journeyOptions && <>
-              {journeyOptions.routes.length === 0 && !journeyLoading && <div className="journey-state">No direct route serves both selected stations in this direction.</div>}
-              {journeyOptions.routes.map((route) => <div className={`journey-option ${journeyRouteId === route.id ? 'selected' : ''}`} key={route.id}>
+            {shownJourney && <fieldset className="journey-results" disabled={!journeyOptions}>
+              {!journeyOptions && <div className="journey-state">Showing your previous search.</div>}
+              {journeyOptions?.routes.length === 0 && <div className="journey-state">No direct route serves both selected stations in this direction.</div>}
+              {shownJourney.routes.map((route) => <div className={`journey-option ${journeyRouteId === route.id ? 'selected' : ''}`} key={route.id}>
                 <button type="button" className="journey-route-select" aria-label={`Track route ${route.busNumber} on map`} aria-pressed={journeyRouteId === route.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); handleNavigate('map-section'); }}><span className="station-route-number">{route.busNumber}</span><span className="journey-route-copy"><strong>{route.name}</strong><small>{sourceStop.shortName} → {destinationStop.shortName}</small></span><span className="journey-route-track"><Navigation size={13} /><span>Track route</span></span></button>
                 {journeyRouteId === route.id && journeySegment && <><div className="journey-segment-meta"><span>{(journeySegment.distanceMeters / 1000).toFixed(1)} km</span><span>~{journeySegment.estimatedDurationMinutes} min</span><span>{journeySegment.intermediateStops.length} stops</span></div>{journeySegment.intermediateStops.length > 0 && <div className="journey-stop-names">Via {journeySegment.intermediateStops.map((stop) => stop.shortName).join(' · ')}</div>}</>}
                 {route.buses.map((bus) => <button type="button" className={`journey-bus-option ${selectedBus?.id === bus.id ? 'selected' : ''}`} key={bus.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(bus.id); handleNavigate('map-section'); }}><BusFront size={15} /><span><strong>Bus {bus.busNumber}</strong><small>{stationStatusLabel(bus.stationStatus)} · {bus.directionOfTravel}</small></span><b>{etaLabel(bus.etaToStationMinutes, bus.stationStatus)}</b></button>)}
                 {!route.buses.length && <div className="journey-state">No simulated vehicle is currently assigned to this route. You can still select the route above to view its road path on the map.</div>}
               </div>)}
-            </>}
+            </fieldset>}
           </section>
 
           {selectedStop && (

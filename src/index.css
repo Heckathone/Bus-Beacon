@@ -392,3 +392,8 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
   .journey-planner-heading { flex-wrap: wrap; }
   .journey-clear-actions { width: 100%; justify-content: flex-start; }
 }
+
+.journey-planner-heading .journey-searching { min-height: 15px; line-height: 15px; color: #8a6a00; font-weight: 700; }
+.journey-results { margin: 0; padding: 0; border: 0; min-width: 0; }
+.journey-results:disabled { opacity: .6; }
+.journey-state.error button { border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }

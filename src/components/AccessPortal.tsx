@@ -9,7 +9,7 @@ type User = { id: number; username: string; role: Role; display_name: string; bu
 type DemoAccount = { username: string; password?: string; busNumber?: string };
 type FleetBus = { id: number; bus_id: string; vehicle_id: string; bus_number: string; driver_username: string; driver_name: string; is_active: number };
 type FleetInventoryBus = { bus_id: string; vehicle_id: string; bus_number: string; route_name: string; operator: string; vehicle_reg?: string | null; driver_user_id?: number | null; driver_username?: string | null; driver_name?: string | null; is_active?: number | null };
-type Dashboard = { passengers: number; drivers: number; admins: number; activeTrips: number; pausedTrips: number; buses: number; routes: number; stations: number; fleet: FleetBus[]; driversList: FleetBus[]; activity: Array<{ id: number; action: string; entity_type: string; entity_id: string; created_at: string; username: string | null }> };
+type Dashboard = { passengers: number; drivers: number; admins: number; activeTrips: number; pausedTrips: number; buses: number; routes: number; stations: number; wbtcRegisterRoutes?: number; journeyReadyRoutes?: number; fleet: FleetBus[]; driversList: FleetBus[]; activity: Array<{ id: number; action: string; entity_type: string; entity_id: string; created_at: string; username: string | null }> };
 type Trip = { id: number; status: string; started_at: string; bus_id: string } | null;
 type WbtcRoute = { registerEntry: number; routeNumber: string; origin: string; destination: string; recordStatus: string; operatingStatus: string; routeActivationStatus: string; publishedStoppagesTranscription: string };
 type WbtcCatalog = { registerEntryCount: number; routes: WbtcRoute[] };
@@ -44,7 +44,7 @@ export function AccessPortal({ onPassengerContinue }: { onPassengerContinue: (us
   useEffect(() => {
     if (!token || !user) return;
     if (user.role === 'admin') { void api<Dashboard>('/api/admin/dashboard', token).then(setDashboard).catch((e: Error) => setError(e.message)); void api<{ buses: FleetInventoryBus[] }>('/api/admin/buses', token).then((data) => setAllBuses(data.buses)).catch((e: Error) => setError(e.message)); void api<WbtcCatalog>('/api/catalog/wbtc').then(setWbtcCatalog).catch((e: Error) => setError(e.message)); }
-    if (user.role === 'driver') void api<typeof driverInfo>('/api/driver/me', token).then((data) => { setDriverInfo(data); setTrip(data.trip); }).catch((e: Error) => setError(e.message));
+    if (user.role === 'driver') void api<typeof driverInfo>('/api/driver/me', token).then((data) => { setDriverInfo(data); setTrip(data?.trip ?? null); }).catch((e: Error) => setError(e.message));
   }, [token, user]);
 
   const activeDemo = useMemo(() => role === 'passenger' ? demo?.passenger : role === 'admin' ? demo?.admin : (demo?.drivers.find((account) => account.username === username) ?? demo?.drivers[0]), [demo, role, username]);

@@ -24,7 +24,7 @@ export function RouteDataReview() {
   const [matchFilter, setMatchFilter] = useState('all');
   const [selectedRoute, setSelectedRoute] = useState('');
   const [wbtc, setWbtc] = useState<WbtcCatalogResponse | null>(null);
-  const [privateCatalog, setPrivateCatalog] = useState<PrivateCatalogResponse | null>(null);
+  const [, setPrivateCatalog] = useState<PrivateCatalogResponse | null>(null);
   const [stopReview, setStopReview] = useState<StopReviewResponse | null>(null);
   const [sequences, setSequences] = useState<RouteStopSequencesResponse | null>(null);
   const [loading, setLoading] = useState(true);

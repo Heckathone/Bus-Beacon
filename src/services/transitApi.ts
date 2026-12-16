@@ -183,16 +183,16 @@ export async function fetchBusesForStation(stationId: string): Promise<MatchedBu
   return data.buses;
 }
 
-export async function fetchJourneyOptions(pickupId: string, destinationId: string): Promise<JourneyOptionsResponse> {
+export async function fetchJourneyOptions(pickupId: string, destinationId: string, signal?: AbortSignal): Promise<JourneyOptionsResponse> {
   const params = new URLSearchParams({ pickup_id: pickupId, destination_id: destinationId });
-  const res = await fetch(`${API_BASE}/api/journey/options?${params}`);
+  const res = await fetch(`${API_BASE}/api/journey/options?${params}`, { signal });
   if (!res.ok) { const body = await res.json().catch(() => ({})); throw new Error((body as { detail?: string }).detail ?? `Journey search failed (${res.status})`); }
   return await res.json() as JourneyOptionsResponse;
 }
 
-export async function fetchJourneySegment(routeId: string, pickupId: string, destinationId: string): Promise<JourneySegmentResponse> {
+export async function fetchJourneySegment(routeId: string, pickupId: string, destinationId: string, signal?: AbortSignal): Promise<JourneySegmentResponse> {
   const params = new URLSearchParams({ route_id: routeId, pickup_id: pickupId, destination_id: destinationId });
-  const res = await fetch(`${API_BASE}/api/journey/segment?${params}`);
+  const res = await fetch(`${API_BASE}/api/journey/segment?${params}`, { signal });
   if (!res.ok) { const body = await res.json().catch(() => ({})); throw new Error((body as { detail?: string }).detail ?? `Route segment failed (${res.status})`); }
   return await res.json() as JourneySegmentResponse;
 }
