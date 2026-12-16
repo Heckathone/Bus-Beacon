@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BellRing, X, BusFront, BookOpen, Star, GitBranch, Bell, Search, Settings, MapPin, Clock3, Navigation, MoreHorizontal, Activity, ChevronRight, CircleUserRound, ArrowLeftRight } from 'lucide-react';
+import yellowCoachImage from './assets/yellow-coach.png';
+import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
 import {
   KOLKATA_STOPS,
   STOP_BY_ID,
@@ -62,7 +63,7 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
     id: 'notif-2',
     title: 'Simulated GPS Telemetry',
     message:
-      'Live bus positions on the map are simulated along OSM-verified Kolkata stop coordinates.',
+      'Vehicle positions are simulated along approximate road geometry. They are not verified WBTC live GPS.',
     timestamp: '1 min ago',
     type: 'route',
     read: false,
@@ -80,7 +81,9 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
 
 export function App() {
   const [portalActive, setPortalActive] = useState(true);
-  const [portalUser, setPortalUser] = useState<{ username: string; role: string } | null>(null);
+  const [portalUser, setPortalUser] = useState<{ id: number; username: string; role: string; display_name: string } | null>(null);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const [stops, setStops] = useState<BusStop[]>(KOLKATA_STOPS);
   const sourceId = 'howrah-station';
   const destinationId = 'jadavpur';
@@ -99,6 +102,9 @@ export function App() {
   const [pickupQuery, setPickupQuery] = useState('');
   const [pickupOpen, setPickupOpen] = useState(false);
   const [pickupActiveSuggestion, setPickupActiveSuggestion] = useState(0);
+  const [destinationQuery, setDestinationQuery] = useState('');
+  const [destinationOpen, setDestinationOpen] = useState(false);
+  const [destinationActiveSuggestion, setDestinationActiveSuggestion] = useState(0);
   const [journeyOptions, setJourneyOptions] = useState<JourneyOptionsResponse | null>(null);
   const [journeyLoading, setJourneyLoading] = useState(false);
   const [journeyError, setJourneyError] = useState<string | null>(null);
@@ -124,6 +130,10 @@ export function App() {
     null
   );
   const [alertBannerVisible, setAlertBannerVisible] = useState<boolean>(false);
+  const [arrivalSoundEnabled, setArrivalSoundEnabled] = useState<boolean>(() => {
+    try { return localStorage.getItem('busbeacon_arrival_sound') !== 'off'; } catch { return true; }
+  });
+  const audioContextRef = useRef<AudioContext | null>(null);
 
   // Refs for fresh values inside WebSocket / timer callbacks
   const alertArmedRef = useRef(alertArmed);
@@ -142,9 +152,66 @@ export function App() {
 
   // Notification Panel state
   const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
-  const [notifications, setNotifications] = useState<TransitNotification[]>(
-    INITIAL_NOTIFICATIONS
-  );
+  const [notifications, setNotifications] = useState<TransitNotification[]>(() => {
+    try {
+      const saved = localStorage.getItem('busbeacon_notifications');
+      return saved ? JSON.parse(saved) as TransitNotification[] : INITIAL_NOTIFICATIONS;
+    } catch { return INITIAL_NOTIFICATIONS; }
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem('busbeacon_notifications', JSON.stringify(notifications)); } catch { /* Storage may be unavailable; in-memory notifications still work. */ }
+  }, [notifications]);
+
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) setProfileMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setProfileMenuOpen(false); };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => { document.removeEventListener('mousedown', onPointerDown); document.removeEventListener('keydown', onKeyDown); };
+  }, [profileMenuOpen]);
+
+  const playArrivalTone = useCallback(() => {
+    if (!arrivalSoundEnabled || typeof window === 'undefined') return;
+    try {
+      const AudioContextClass = window.AudioContext;
+      if (!AudioContextClass) return;
+      const context = audioContextRef.current ?? new AudioContextClass();
+      audioContextRef.current = context;
+      if (context.state === 'suspended') void context.resume();
+      const startAt = context.currentTime + 0.03;
+      [880, 1174.66].forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.0001, startAt + index * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.12, startAt + index * 0.16 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + index * 0.16 + 0.22);
+        oscillator.connect(gain); gain.connect(context.destination);
+        oscillator.start(startAt + index * 0.16);
+        oscillator.stop(startAt + index * 0.16 + 0.24);
+      });
+    } catch { /* Audio is optional; visual and in-app alerts remain available. */ }
+  }, [arrivalSoundEnabled]);
+
+  const toggleArrivalSound = useCallback(() => {
+    setArrivalSoundEnabled((enabled) => {
+      const next = !enabled;
+      try { localStorage.setItem('busbeacon_arrival_sound', next ? 'on' : 'off'); } catch { /* Keep in-memory preference. */ }
+      if (next && typeof window !== 'undefined' && window.AudioContext) {
+        try {
+          const context = audioContextRef.current ?? new window.AudioContext();
+          audioContextRef.current = context;
+          if (context.state === 'suspended') void context.resume();
+        } catch { /* Browser may not support audio. */ }
+      }
+      return next;
+    });
+  }, []);
 
   const pushNotification = useCallback(
     (
@@ -179,6 +246,7 @@ export function App() {
         triggeredKeyRef.current = journeyKey;
         setTriggeredJourneyKey(journeyKey);
         setAlertBannerVisible(true);
+        playArrivalTone();
         const prevName =
           activeBus.precedingStop?.shortName ?? 'previous stop';
         const destName = STOP_BY_ID[dst]?.shortName ?? dst;
@@ -189,7 +257,7 @@ export function App() {
         );
       }
     },
-    [pushNotification]
+    [pushNotification, playArrivalTone]
   );
 
   // Load stops from FastAPI REST API on mount (graceful fallback to local stops)
@@ -251,7 +319,9 @@ export function App() {
   const journeyMode = Boolean(selectedStationId && pickupId);
   const journeyBuses = journeyOptions?.routes.flatMap((route) => route.buses) ?? [];
   const matchedBuses = backendBuses ?? [];
-  const activeBuses = journeyMode ? journeyBuses : selectedStationId ? stationBuses : matchedBuses;
+  const activeBuses = journeyMode
+    ? (journeyOptions?.routes.find((route) => route.id === journeyRouteId)?.buses ?? [])
+    : selectedStationId ? stationBuses : matchedBuses;
   const showingStaleBackendFrame = backendBuses !== null && !backendFrameFresh;
   const hasCurrentBackendFrame = backendBuses !== null && backendFrameFresh && connectionStatus === 'connected';
 
@@ -281,12 +351,18 @@ export function App() {
   }, [searchQuery, stops, selectedStationId]);
 
   const pickupCandidates = useMemo(() => {
-    if (!selectedStationId) return [];
-    const allowedIds = new Set(stationRoutes.flatMap((route) => route.stopIds));
+    const allowedIds = selectedStationId ? new Set(stationRoutes.flatMap((route) => route.stopIds)) : null;
     const query = normalizeStationText(pickupQuery);
     if (!query) return [];
-    return stops.filter((stop) => stop.id !== selectedStationId && allowedIds.has(stop.id) && normalizeStationText(`${stop.name} ${stop.shortName} ${stop.area} ${stop.id}`).includes(query)).slice(0, 7);
+    return stops.filter((stop) => stop.id !== selectedStationId && (!allowedIds || allowedIds.has(stop.id)) && normalizeStationText(`${stop.name} ${stop.shortName} ${stop.area} ${stop.id}`).includes(query)).slice(0, 7);
   }, [pickupQuery, selectedStationId, stationRoutes, stops]);
+
+  const destinationCandidates = useMemo(() => {
+    const allowedIds = pickupId ? new Set(stationRoutes.flatMap((route) => route.stopIds)) : null;
+    const query = normalizeStationText(destinationQuery);
+    if (!query) return [];
+    return stops.filter((stop) => stop.id !== pickupId && (!allowedIds || allowedIds.has(stop.id)) && normalizeStationText(`${stop.name} ${stop.shortName} ${stop.area} ${stop.id}`).includes(query)).slice(0, 7);
+  }, [destinationQuery, pickupId, stationRoutes, stops]);
 
   useEffect(() => {
     if (!selectedStationId || !pickupId) { setJourneyOptions(null); setJourneyRouteId(null); setJourneySegment(null); return; }
@@ -317,6 +393,8 @@ export function App() {
     setSuggestionsOpen(false);
     setActiveSuggestion(0);
     setSelectedStationId(station.id);
+    setDestinationQuery(station.name);
+    setDestinationOpen(false);
     setJourneySegment(null);
     setSelectedStopId(station.id);
     setSelectedBusId(null);
@@ -341,6 +419,10 @@ export function App() {
 
   const selectPickup = (station: BusStop) => {
     setPickupId(station.id);
+    if (!selectedStationId) {
+      setStationRoutes([]);
+      fetchRoutesForStation(station.id).then(setStationRoutes).catch(() => setStationRoutes([]));
+    }
     setJourneySegment(null);
     setPickupQuery(station.name);
     setPickupOpen(false);
@@ -379,6 +461,7 @@ export function App() {
     const bus = matchedBuses.find((b) => busMatchesQuery(b, query));
     if (!bus) return;
     setSelectedStationId(null);
+    setDestinationQuery('');
     setSelectedBusId(bus.id);
     setSelectedStopId(matchingStopsOnBus(bus, query)[0]?.id ?? null);
     handleNavigate('map-section');
@@ -402,6 +485,20 @@ export function App() {
   };
 
 
+  const handleSignOut = () => {
+    if (!window.confirm('Sign out of Bus Beacon? Your account and saved data will not be deleted.')) return;
+    sessionStorage.removeItem('busbeacon_token');
+    setPortalUser(null);
+    setProfileMenuOpen(false);
+    setSelectedBusId(null);
+    setSelectedStationId(null);
+    setPickupId(null);
+    setPickupQuery('');
+    setJourneyOptions(null);
+    setJourneySegment(null);
+    setPortalActive(true);
+  };
+
   if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
 
   return (
@@ -416,7 +513,6 @@ export function App() {
                 { id: 'map-section', label: 'Bus map', Icon: BusFront },
                 { id: 'routes-section', label: 'Routes', Icon: BookOpen },
                 { id: 'favourites-section', label: 'Favourites', Icon: Star },
-                { id: 'activity-section', label: 'Activity', Icon: GitBranch },
                 { id: 'notifications-section', label: 'Notifications', Icon: Bell },
               ].map(({ id, label, Icon }) => (
                 <button key={id} type="button" className={`map-nav-button ${activeSection === id ? 'active' : ''}`} title={label} aria-label={label} onClick={() => id === 'notifications-section' ? setNotificationsOpen(true) : handleNavigate(id)}>
@@ -446,7 +542,7 @@ export function App() {
             </span>
           </div>
           <div className="map-canvas-wrap">
-            <LiveMapSection selectedBus={selectedBus} sourceStop={sourceStop} destinationStop={destinationStop} buses={activeBuses} onSelectBus={(busId) => { setSelectedBusId(busId); if (journeyMode) setJourneyRouteId(busId); }} searchQuery={searchQuery} selectedStopId={selectedStopId} onSelectStop={setSelectedStopId} focusStop={focusedStation} journeyMode={journeyMode} journeySegment={journeySegment} journeySegmentLoading={journeySegmentLoading} />
+            <LiveMapSection selectedBus={selectedBus} sourceStop={sourceStop} destinationStop={destinationStop} buses={activeBuses} onSelectBus={(busId) => { setSelectedBusId(busId); if (journeyMode) { const owningRoute = journeyOptions?.routes.find((route) => route.buses.some((bus) => bus.id === busId)); if (owningRoute) setJourneyRouteId(owningRoute.id); } }} searchQuery={searchQuery} selectedStopId={selectedStopId} onSelectStop={setSelectedStopId} focusStop={focusedStation} journeyMode={journeyMode} journeySegment={journeySegment} journeySegmentLoading={journeySegmentLoading} />
           </div>
           {selectedBus && (
             <div className="map-bus-callout">
@@ -467,32 +563,68 @@ export function App() {
               </div>}
             </div>
             <button className="icon-action notification-action" type="button" aria-label={`Notifications, ${unreadCount} unread`} onClick={() => setNotificationsOpen(true)}><Bell size={20} />{unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}</button>
-            <button className="profile-button" type="button" aria-label={`Profile: ${portalUser?.username ?? 'Passenger'}; sign out`} title={`${portalUser?.username ?? 'Passenger'} · Sign out`} onClick={() => setPortalActive(true)}><CircleUserRound size={25} /></button>
+            <div className="profile-menu-wrap" ref={profileMenuRef}>
+              <button className="profile-button" type="button" aria-haspopup="menu" aria-expanded={profileMenuOpen} aria-label="Open account menu" title="Account menu" onClick={() => setProfileMenuOpen((open) => !open)}><CircleUserRound size={23} /><ChevronDown size={13} /></button>
+              {profileMenuOpen && <div className="profile-dropdown" role="menu" aria-label="Account menu">
+                <div className="profile-dropdown-user"><span className="profile-avatar"><CircleUserRound size={21}/></span><span className="profile-user-copy"><strong>{portalUser?.display_name ?? portalUser?.username ?? 'Passenger'}</strong><small><CircleUserRound size={12}/>{portalUser?.username ?? 'Signed-in account'}</small><em><ShieldCheck size={12}/>{portalUser?.role ?? 'passenger'}</em></span></div>
+                <div className="profile-dropdown-divider"/>
+                <button type="button" role="menuitem" className="profile-signout" onClick={handleSignOut}><LogOut size={16}/>Sign out</button>
+              </div>}
+            </div>
           </header>
 
           <section className="selected-route-card" id="routes-section">
             <div className="route-title-row"><div><h2>{selectedBus?.name ?? 'City network'}</h2><span className="route-badge">BUS {selectedBus?.busNumber ?? 'NETWORK'}</span></div><button className="icon-action more-action" aria-label="More bus options" type="button" onClick={() => setSelectedBusId(null)}><MoreHorizontal size={21} /></button></div>
-            <div className="bus-visual" aria-label="Selected bus"><div className="bus-visual-glow" /><BusFront size={142} strokeWidth={1.1} /><span className="bus-visual-label">{selectedBus?.busNumber ?? 'BUS'}</span></div>
+            <div className="bus-visual" aria-label="Selected bus"><div className="bus-visual-glow" /><img className="bus-visual-coach" src={yellowCoachImage} alt="Yellow coach bus" /></div>
           </section>
 
           <section className="arrival-card" aria-label="Next arrival">
-            <div className="arrival-heading"><span>Next arrival</span><strong>{selectedBus ? `${selectedBus.etaToSourceMinutes} min` : '—'}</strong></div>
-            <div className="arrival-track"><span className="track-start" /><span className="track-bus"><BusFront size={18} /></span><span className="track-end" /></div>
-            <div className="arrival-labels"><span>{sourceStop.shortName}</span><span>{selectedBus?.nextStop.shortName ?? destinationStop.shortName}</span></div>
+            <div className="arrival-heading"><span>Next arrival</span><div className="arrival-heading-actions"><button type="button" className={`arrival-sound-toggle ${arrivalSoundEnabled ? 'is-enabled' : ''}`} onClick={toggleArrivalSound} aria-label={arrivalSoundEnabled ? 'Mute arrival sound' : 'Enable arrival sound'} aria-pressed={arrivalSoundEnabled} title={arrivalSoundEnabled ? 'Arrival sound on' : 'Arrival sound off'}>{arrivalSoundEnabled ? <Volume2 size={15}/> : <VolumeX size={15}/>}</button><strong>{selectedBus ? `${selectedBus.etaToSourceMinutes} min` : '—'}</strong></div></div>
+            <div
+              className={`arrival-track${selectedBus && Number.isFinite(selectedBus.journeyProgressPercent) ? ' has-progress' : ''}`}
+              role="progressbar"
+              aria-label="Selected bus journey progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={selectedBus && Number.isFinite(selectedBus.journeyProgressPercent)
+                ? Math.max(0, Math.min(100, selectedBus.journeyProgressPercent))
+                : undefined}
+            >
+              <div className="arrival-progress-rail" aria-hidden="true">
+                {selectedBus && Number.isFinite(selectedBus.journeyProgressPercent) && (
+                  <span
+                    className="arrival-progress-completed"
+                    style={{ width: `${Math.max(0, Math.min(100, selectedBus.journeyProgressPercent))}%` }}
+                  />
+                )}
+                <span className="track-start" />
+                {selectedBus && Number.isFinite(selectedBus.journeyProgressPercent) && (
+                  <span
+                    className="track-bus"
+                    style={{ left: `${Math.max(0, Math.min(100, selectedBus.journeyProgressPercent))}%` }}
+                  >
+                    <BusFront size={22} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                )}
+                <span className="track-end" />
+              </div>
+            </div>
+            <div className="arrival-labels"><span>{sourceStop.shortName}</span><span>{destinationStop.shortName}</span></div>
           </section>
 
           <section className="journey-planner" aria-label="Journey planner">
-            <div className="journey-planner-heading"><div><h3>Journey planner</h3><p>{selectedStationId ? 'Choose where you will board' : 'Select a destination above to begin'}</p></div>{pickupId && <button type="button" className="text-action" onClick={clearPickup}>Clear pickup</button>}</div>
-            <div className="journey-station-row"><span className="journey-station-dot pickup-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="pickup-station">Pickup station</label><input id="pickup-station" role="combobox" aria-autocomplete="list" aria-expanded={pickupOpen && pickupCandidates.length > 0} placeholder={selectedStationId ? 'Search a boarding station' : 'Choose destination first'} value={pickupQuery} disabled={!selectedStationId} onFocus={() => setPickupOpen(true)} onBlur={() => window.setTimeout(() => setPickupOpen(false), 120)} onChange={(event) => { setPickupQuery(event.target.value); setPickupId(null); setPickupActiveSuggestion(0); setPickupOpen(true); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.min(value + 1, pickupCandidates.length - 1)); } else if (event.key === 'ArrowUp' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.max(0, value - 1)); } else if (event.key === 'Enter' && pickupCandidates.length) { event.preventDefault(); selectPickup(pickupCandidates[pickupActiveSuggestion] ?? pickupCandidates[0]); } else if (event.key === 'Escape') setPickupOpen(false); }} />{pickupOpen && pickupQuery.trim() && !pickupId && <div className="station-suggestions pickup-suggestions" role="listbox">{pickupCandidates.length ? pickupCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === pickupActiveSuggestion} key={station.id} className={index === pickupActiveSuggestion ? 'active' : ''} onMouseEnter={() => setPickupActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => selectPickup(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No boarding stations on routes serving this destination</div>}</div>}</div></div>
-            <div className="journey-station-row"><span className="journey-station-dot destination-dot" /><div><span className="journey-field-label">Destination</span><strong className="journey-destination-name">{focusedStation?.name ?? 'Not selected'}</strong></div>{pickupId && selectedStationId && <button type="button" className="journey-swap" aria-label="Swap pickup and destination" title="Swap stations" onClick={swapStations}><ArrowLeftRight size={16} /></button>}</div>
-            {!selectedStationId && <div className="journey-state">Search for and select your destination above.</div>}
-            {selectedStationId && !pickupId && <div className="journey-state">Pick a boarding station to see only buses and roads for that journey.</div>}
+            <div className="journey-planner-heading"><div><h3>Journey planner</h3><p>Choose either field first — you can set pickup or destination in any order.</p></div><div className="journey-clear-actions">{pickupId && <button type="button" className="text-action" onClick={clearPickup}>Clear pickup</button>}{selectedStationId && <button type="button" className="text-action" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); setJourneyOptions(null); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>Clear destination</button>}</div></div>
+            <div className="journey-station-row"><span className="journey-station-dot pickup-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="pickup-station">Pickup station</label><input id="pickup-station" role="combobox" aria-autocomplete="list" aria-expanded={pickupOpen && pickupCandidates.length > 0} placeholder="Search pickup station" value={pickupQuery} onFocus={() => setPickupOpen(true)} onBlur={() => window.setTimeout(() => setPickupOpen(false), 120)} onChange={(event) => { setPickupQuery(event.target.value); setPickupId(null); setPickupActiveSuggestion(0); setPickupOpen(true); setJourneyOptions(null); setJourneySegment(null); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.min(value + 1, pickupCandidates.length - 1)); } else if (event.key === 'ArrowUp' && pickupCandidates.length) { event.preventDefault(); setPickupActiveSuggestion((value) => Math.max(value - 1, 0)); } else if (event.key === 'Enter' && pickupCandidates.length) { event.preventDefault(); selectPickup(pickupCandidates[pickupActiveSuggestion] ?? pickupCandidates[0]); } else if (event.key === 'Escape') setPickupOpen(false); }} />{pickupOpen && pickupQuery.trim() && !pickupId && <div className="station-suggestions pickup-suggestions" role="listbox">{pickupCandidates.length ? pickupCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === pickupActiveSuggestion} key={station.id} className={index === pickupActiveSuggestion ? 'active' : ''} onMouseEnter={() => setPickupActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => selectPickup(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No matching pickup stations found</div>}</div>}</div>{pickupId && <button type="button" className="journey-field-clear" aria-label="Clear pickup station" onClick={clearPickup}>×</button>}</div>
+            <div className="journey-station-row"><span className="journey-station-dot destination-dot" /><div className="journey-pickup-wrap"><label className="journey-field-label" htmlFor="destination-station">Destination</label><input id="destination-station" role="combobox" aria-autocomplete="list" aria-expanded={destinationOpen && destinationCandidates.length > 0} placeholder="Search destination station" value={destinationQuery || focusedStation?.name || ''} onFocus={() => setDestinationOpen(true)} onBlur={() => window.setTimeout(() => setDestinationOpen(false), 120)} onChange={(event) => { setDestinationQuery(event.target.value); setSelectedStationId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); setDestinationActiveSuggestion(0); setDestinationOpen(true); setJourneyOptions(null); setJourneySegment(null); }} onKeyDown={(event) => { if (event.key === 'ArrowDown' && destinationCandidates.length) { event.preventDefault(); setDestinationActiveSuggestion((value) => Math.min(value + 1, destinationCandidates.length - 1)); } else if (event.key === 'ArrowUp' && destinationCandidates.length) { event.preventDefault(); setDestinationActiveSuggestion((value) => Math.max(value - 1, 0)); } else if (event.key === 'Enter' && destinationCandidates.length) { event.preventDefault(); void selectStation(destinationCandidates[destinationActiveSuggestion] ?? destinationCandidates[0]); } else if (event.key === 'Escape') setDestinationOpen(false); }} />{destinationOpen && destinationQuery.trim() && !selectedStationId && <div className="station-suggestions pickup-suggestions" role="listbox">{destinationCandidates.length ? destinationCandidates.map((station, index) => <button type="button" role="option" aria-selected={index === destinationActiveSuggestion} key={station.id} className={index === destinationActiveSuggestion ? 'active' : ''} onMouseEnter={() => setDestinationActiveSuggestion(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => void selectStation(station)}><MapPin size={15} /><span><strong>{station.name}</strong><small>{station.area}</small></span></button>) : <div className="station-suggestion-empty">No matching destination stations found</div>}</div>}</div>{pickupId && selectedStationId && <button type="button" className="journey-swap" aria-label="Swap pickup and destination" title="Swap stations" onClick={swapStations}><ArrowLeftRight size={16} /></button>}{selectedStationId && <button type="button" className="journey-field-clear" aria-label="Clear destination station" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); setJourneyOptions(null); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>×</button>}</div>
+            {!selectedStationId && !pickupId && <div className="journey-state">Search for and select a pickup point or destination to start.</div>}
+            {selectedStationId && !pickupId && <div className="journey-state">Now choose a pickup point to find available routes.</div>}
+            {pickupId && !selectedStationId && <div className="journey-state">Now choose a destination to find available routes.</div>}
             {journeyLoading && <div className="journey-state">Finding routes and buses…</div>}
             {journeyError && <div className="journey-state error">{journeyError}</div>}
             {journeyMode && journeyOptions && <>
               {journeyOptions.routes.length === 0 && !journeyLoading && <div className="journey-state">No direct route serves both selected stations in this direction.</div>}
               {journeyOptions.routes.map((route) => <div className={`journey-option ${journeyRouteId === route.id ? 'selected' : ''}`} key={route.id}>
-                <button type="button" className="journey-route-select" aria-label={`Track route ${route.busNumber} on map`} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); handleNavigate('map-section'); }}><span className="station-route-number">{route.busNumber}</span><span><strong>{route.name}</strong><small>{sourceStop.shortName} → {destinationStop.shortName}</small></span><span className="journey-route-track">Track route <Navigation size={13} /></span></button>
+                <button type="button" className="journey-route-select" aria-label={`Track route ${route.busNumber} on map`} aria-pressed={journeyRouteId === route.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); handleNavigate('map-section'); }}><span className="station-route-number">{route.busNumber}</span><span className="journey-route-copy"><strong>{route.name}</strong><small>{sourceStop.shortName} → {destinationStop.shortName}</small></span><span className="journey-route-track"><Navigation size={13} /><span>Track route</span></span></button>
                 {journeyRouteId === route.id && journeySegment && <><div className="journey-segment-meta"><span>{(journeySegment.distanceMeters / 1000).toFixed(1)} km</span><span>~{journeySegment.estimatedDurationMinutes} min</span><span>{journeySegment.intermediateStops.length} stops</span></div>{journeySegment.intermediateStops.length > 0 && <div className="journey-stop-names">Via {journeySegment.intermediateStops.map((stop) => stop.shortName).join(' · ')}</div>}</>}
                 {route.buses.map((bus) => <button type="button" className={`journey-bus-option ${selectedBus?.id === bus.id ? 'selected' : ''}`} key={bus.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(bus.id); handleNavigate('map-section'); }}><BusFront size={15} /><span><strong>Bus {bus.busNumber}</strong><small>{stationStatusLabel(bus.stationStatus)} · {bus.directionOfTravel}</small></span><b>{etaLabel(bus.etaToStationMinutes, bus.stationStatus)}</b></button>)}
                 {!route.buses.length && <div className="journey-state">No simulated vehicle is currently assigned to this route. You can still select the route above to view its road path on the map.</div>}
@@ -537,14 +669,6 @@ export function App() {
             </div>
           </section>
 
-          <section className="service-row"><div className="service-icon"><Activity size={17} /></div><div><strong>Service status</strong><span>Simulated service data</span></div><span className="service-dot" /></section>
-
-          <section className="recent-section" id="activity-section">
-            <div className="section-heading"><h3>Recent activity</h3><button type="button" className="text-action" onClick={() => setNotificationsOpen(true)}>View all</button></div>
-            <div className="activity-timeline">
-              {notifications.slice(0, 2).map((item) => <div className="activity-item" key={item.id}><span className="activity-marker"><Clock3 size={13} /></span><div><strong>{item.title}</strong><p>{item.message}</p><small>{item.timestamp}</small></div></div>)}
-            </div>
-          </section>
           <footer className="panel-footer"><span>Bus Beacon</span><span>Transit data may be simulated</span><button type="button" aria-label="Settings" onClick={() => handleNavigate('settings-section')}><Settings size={16} /></button></footer>
         </aside>
       </main>
@@ -556,7 +680,7 @@ export function App() {
           </motion.div>
         )}
       </AnimatePresence>
-      <NotificationPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} notifications={notifications} onMarkAllRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))} onClearAll={() => setNotifications([])} />
+      <NotificationPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} notifications={notifications} onMarkRead={(id) => setNotifications((prev) => prev.map((item) => item.id === id ? { ...item, read: true } : item))} onMarkAllRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))} onClearAll={() => { if (window.confirm('Clear all notifications? This cannot be undone.')) setNotifications([]); }} />
     </div>
   );
 }

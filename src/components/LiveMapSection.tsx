@@ -124,7 +124,6 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
     state: 'loading',
   });
   const [locating, setLocating] = useState(false);
-  const [popupOpen, setPopupOpen] = useState(false);
   const [locationMessage, setLocationMessage] = useState<string | null>(null);
 
   const busList = useMemo<MatchedBus[]>(
@@ -240,9 +239,6 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
       map.setView(event.latlng, Math.max(map.getZoom(), 15), { animate: true });
       setLocating(false);
     });
-    // The floating bus card would cover a popup's title, so it steps aside while one is open.
-    map.on('popupopen', () => setPopupOpen(true));
-    map.on('popupclose', () => setPopupOpen(false));
     map.on('locationerror', (event: L.ErrorEvent) => {
       setLocating(false);
       showLocationMessage(
@@ -547,16 +543,6 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
         aria-label="Interactive Kolkata bus tracking map"
         className="beacon-leaflet-map"
       />
-      {selectedBus && (
-        <div className={`map-floating-route${popupOpen ? ' is-faded' : ''}`}>
-          <span className="map-route-dot" />
-          <div>
-            <strong>{selectedBus.busNumber} · {selectedBus.name}</strong>
-            <small>Next stop: {selectedBus.nextStop.shortName}</small>
-          </div>
-          <b>{selectedBus.etaToSourceMinutes} min</b>
-        </div>
-      )}
       <div className="map-floating-controls">
         <button
           type="button"

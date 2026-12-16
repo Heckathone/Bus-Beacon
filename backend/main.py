@@ -394,7 +394,7 @@ from fastapi import Header
 from auth_store import (
     DEMO_MODE, authenticate, issue_token, user_from_token, public_user,
     init_auth_store, admin_overview, driver_trip, change_trip, set_driver_active,
-    list_buses, create_driver, log_action,
+    list_buses, list_all_buses, create_driver, log_action,
 )
 from pydantic import BaseModel, Field
 
@@ -504,7 +504,8 @@ def admin_dashboard(authorization: str | None = Header(default=None)) -> dict[st
 @app.get("/api/admin/buses")
 def admin_buses(authorization: str | None = Header(default=None)) -> dict[str, Any]:
     require_role(authorization, "admin")
-    return {"buses": list_buses(), "count": len(KOLKATA_ROUTES)}
+    buses = list_all_buses()
+    return {"buses": buses, "count": len(buses)}
 
 
 async def prepare_admin_fleet_geometries() -> None:

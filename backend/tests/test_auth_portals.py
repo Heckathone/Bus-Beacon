@@ -31,6 +31,7 @@ def test_demo_roles_and_server_side_permissions(tmp_path, monkeypatch):
         assert client.get('/api/admin/dashboard', headers={'Authorization': f'Bearer {admin}'}).status_code == 200
         driver_info = client.get('/api/driver/me', headers={'Authorization': f'Bearer {driver}'}).json()
         assert driver_info['user']['bus_id'] == 'wbtc-ac-1'
+        assert driver_info['user']['vehicle_id'].startswith('BB-VEH-')
 
 
 def test_admin_fleet_positions_endpoint_is_admin_only(tmp_path, monkeypatch):
@@ -93,3 +94,32 @@ def test_admin_dashboard_distinguishes_full_wbtc_register_from_journey_ready_rou
     assert response.status_code == 200
     assert response.json()["registerEntryCount"] == 107
     assert len(response.json()["routes"]) == 107
+
+
+def test_every_catalogued_bus_has_a_persistent_unique_vehicle_id(tmp_path, monkeypatch):
+    monkeypatch.setattr(auth_store, 'DB_PATH', tmp_path / 'fleet-ids.sqlite3')
+    monkeypatch.setattr(auth_store, 'DEMO_MODE', False)
+    auth_store.init_auth_store()
+    first = auth_store.list_all_buses()
+    assert len(first) == len(main.KOLKATA_ROUTES)
+    assert len({bus['bus_id'] for bus in first}) == len(first)
+    ids = [bus['vehicle_id'] for bus in first]
+    assert len(set(ids)) == len(ids)
+    assert all(vehicle_id.startswith('BB-VEH-') for vehicle_id in ids)
+    auth_store.init_auth_store()
+    second = auth_store.list_all_buses()
+    assert {bus['bus_id']: bus['vehicle_id'] for bus in first} == {bus['bus_id']: bus['vehicle_id'] for bus in second}
+
+
+def test_admin_bus_inventory_exposes_every_bus_vehicle_id(tmp_path, monkeypatch):
+    monkeypatch.setattr(auth_store, 'DB_PATH', tmp_path / 'admin-inventory.sqlite3')
+    monkeypatch.setattr(auth_store, 'DEMO_MODE', True)
+    auth_store.init_auth_store()
+    with TestClient(main.app) as client:
+        admin = _token(client, 'admin_demo', 'Admin@123')
+        response = client.get('/api/admin/buses', headers={'Authorization': f'Bearer {admin}'})
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload['count'] == len(main.KOLKATA_ROUTES)
+        assert len(payload['buses']) == payload['count']
+        assert len({bus['vehicle_id'] for bus in payload['buses']}) == payload['count']

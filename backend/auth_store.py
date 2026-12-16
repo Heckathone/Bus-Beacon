@@ -66,6 +66,11 @@ def init_auth_store() -> None:
           display_name TEXT NOT NULL, is_active INTEGER NOT NULL DEFAULT 1,
           created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
+        CREATE TABLE IF NOT EXISTS fleet_buses (
+          bus_id TEXT PRIMARY KEY, vehicle_id TEXT UNIQUE NOT NULL,
+          bus_number TEXT NOT NULL, route_name TEXT NOT NULL DEFAULT '',
+          operator TEXT NOT NULL DEFAULT '', vehicle_reg TEXT
+        );
         CREATE TABLE IF NOT EXISTS drivers (
           user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
           bus_id TEXT UNIQUE NOT NULL, bus_number TEXT NOT NULL
@@ -81,6 +86,25 @@ def init_auth_store() -> None:
         );
         CREATE INDEX IF NOT EXISTS idx_trips_status ON trips(status);
         """)
+        # Every catalogue vehicle receives a persistent, unique fleet ID. Existing IDs
+        # are never rewritten when the catalogue changes or the application restarts.
+        existing = {row["bus_id"] for row in db.execute("SELECT bus_id FROM fleet_buses")}
+        max_suffix = 0
+        for row in db.execute("SELECT vehicle_id FROM fleet_buses"):
+            match = re.fullmatch(r"BB-VEH-(\d+)", str(row["vehicle_id"]))
+            if match:
+                max_suffix = max(max_suffix, int(match.group(1)))
+        for route in KOLKATA_ROUTES:
+            bus_id = str(route["id"])
+            number = str(route.get("busNumber") or bus_id)
+            if bus_id in existing:
+                db.execute("UPDATE fleet_buses SET bus_number=?,route_name=?,operator=?,vehicle_reg=? WHERE bus_id=?",
+                           (number, str(route.get("name") or ""), str(route.get("operator") or ""), route.get("vehicleReg"), bus_id))
+                continue
+            max_suffix += 1
+            db.execute("INSERT INTO fleet_buses(bus_id,vehicle_id,bus_number,route_name,operator,vehicle_reg) VALUES(?,?,?,?,?,?)",
+                       (bus_id, f"BB-VEH-{max_suffix:06d}", number, str(route.get("name") or ""), str(route.get("operator") or ""), route.get("vehicleReg")))
+
         if DEMO_MODE:
             _seed_user(db, "passenger_demo", "Passenger@123", "passenger", "Demo Passenger")
             _seed_user(db, "admin_demo", "Admin@123", "admin", "Demo Administrator")
@@ -108,7 +132,7 @@ def authenticate(username: str, password: str) -> dict[str, Any] | None:
             return None
         user = dict(row)
         if user["role"] == "driver":
-            driver = db.execute("SELECT bus_id,bus_number FROM drivers WHERE user_id=?", (user["id"],)).fetchone()
+            driver = db.execute("SELECT d.bus_id,d.bus_number,f.vehicle_id FROM drivers d LEFT JOIN fleet_buses f ON f.bus_id=d.bus_id WHERE d.user_id=?", (user["id"],)).fetchone()
             user.update(dict(driver) if driver else {})
         return user
 
@@ -132,7 +156,7 @@ def user_from_token(token: str) -> dict[str, Any] | None:
             if not row or row["role"] != payload["role"]: return None
             user = dict(row)
             if user["role"] == "driver":
-                driver = db.execute("SELECT bus_id,bus_number FROM drivers WHERE user_id=?", (user["id"],)).fetchone()
+                driver = db.execute("SELECT d.bus_id,d.bus_number,f.vehicle_id FROM drivers d LEFT JOIN fleet_buses f ON f.bus_id=d.bus_id WHERE d.user_id=?", (user["id"],)).fetchone()
                 user.update(dict(driver) if driver else {})
             return user
     except Exception:
@@ -140,7 +164,7 @@ def user_from_token(token: str) -> dict[str, Any] | None:
 
 
 def public_user(user: dict[str, Any]) -> dict[str, Any]:
-    return {key: user[key] for key in ("id", "username", "role", "display_name", "bus_id", "bus_number") if key in user}
+    return {key: user[key] for key in ("id", "username", "role", "display_name", "bus_id", "bus_number", "vehicle_id") if key in user}
 
 
 def log_action(user_id: int, action: str, entity_type: str = "", entity_id: str = "") -> None:
@@ -152,7 +176,7 @@ def admin_overview() -> dict[str, Any]:
     with _db() as db:
         counts = {row["role"]: row["n"] for row in db.execute("SELECT role,COUNT(*) n FROM users WHERE is_active=1 GROUP BY role")}
         trips = {row["status"]: row["n"] for row in db.execute("SELECT status,COUNT(*) n FROM trips GROUP BY status")}
-        drivers = [dict(row) for row in db.execute("SELECT u.id,u.username,u.display_name,u.is_active,d.bus_id,d.bus_number FROM users u JOIN drivers d ON d.user_id=u.id ORDER BY d.bus_number")]
+        drivers = [dict(row) for row in db.execute("SELECT u.id,u.username,u.display_name,u.is_active,d.bus_id,d.bus_number,f.vehicle_id FROM users u JOIN drivers d ON d.user_id=u.id LEFT JOIN fleet_buses f ON f.bus_id=d.bus_id ORDER BY d.bus_number")]
         logs = [dict(row) for row in db.execute("SELECT l.id,l.action,l.entity_type,l.entity_id,l.created_at,u.username FROM activity_logs l LEFT JOIN users u ON u.id=l.user_id ORDER BY l.id DESC LIMIT 30")]
     return {"passengers": counts.get("passenger", 0), "drivers": counts.get("driver", 0), "admins": counts.get("admin", 0), "activeTrips": trips.get("in_progress", 0), "pausedTrips": trips.get("paused", 0), "driversList": drivers, "activity": logs}
 
@@ -190,7 +214,18 @@ def set_driver_active(driver_id: int, active: bool) -> bool:
 
 def list_buses() -> list[dict[str, Any]]:
     with _db() as db:
-        return [dict(row) for row in db.execute("SELECT u.id,d.bus_id,d.bus_number,u.username driver_username,u.display_name driver_name,u.is_active FROM drivers d JOIN users u ON u.id=d.user_id ORDER BY d.bus_number")]
+        return [dict(row) for row in db.execute("SELECT u.id,d.bus_id,d.bus_number,f.vehicle_id,u.username driver_username,u.display_name driver_name,u.is_active FROM drivers d JOIN users u ON u.id=d.user_id LEFT JOIN fleet_buses f ON f.bus_id=d.bus_id ORDER BY d.bus_number")]
+
+
+def list_all_buses() -> list[dict[str, Any]]:
+    """Return every catalogued bus, whether or not a driver account is assigned."""
+    with _db() as db:
+        return [dict(row) for row in db.execute(
+            "SELECT f.bus_id,f.vehicle_id,f.bus_number,f.route_name,f.operator,f.vehicle_reg, "
+            "u.id driver_user_id,u.username driver_username,u.display_name driver_name,u.is_active "
+            "FROM fleet_buses f LEFT JOIN drivers d ON d.bus_id=f.bus_id "
+            "LEFT JOIN users u ON u.id=d.user_id ORDER BY f.bus_number,f.bus_id"
+        )]
 
 
 def create_driver(username: str, password: str, display_name: str, bus_id: str, bus_number: str) -> dict[str, Any]:
