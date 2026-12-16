@@ -19,6 +19,9 @@ from data.route_catalog import (
 )
 from gps_engine import SimulatedGpsEngine
 from route_geometry import get_route_geometry
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 gps_engine = SimulatedGpsEngine()
 _admin_fleet_prepare_task: asyncio.Task | None = None
@@ -614,3 +617,32 @@ def admin_reset_password(user_id: int, body: PasswordResetBody, authorization: s
         raise HTTPException(status_code=404, detail="Passenger or driver account not found.")
     log_action(admin["id"], "password_reset", "user", str(user_id))
     return {"success": True}
+    
+DIST_DIR: Path | None = None
+for _candidate in (
+    Path(__file__).resolve().parent.parent / "dist",
+    Path.cwd() / "dist",
+):
+    if _candidate.exists():
+        DIST_DIR = _candidate
+        break
+
+if DIST_DIR is not None:
+    _assets_dir = DIST_DIR / "assets"
+    if _assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=_assets_dir), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_react_app(full_path: str):
+        # Never swallow /api or /ws paths if a route wasn't matched
+        if full_path.startswith(("api/", "ws/")):
+            raise HTTPException(status_code=404, detail="Not Found")
+        if full_path:
+            target = (DIST_DIR / full_path).resolve()
+            # Prevent path traversal outside DIST_DIR
+            if DIST_DIR.resolve() in target.parents and target.is_file():
+                return FileResponse(target)
+        index_file = DIST_DIR / "index.html"
+        if index_file.is_file():
+            return FileResponse(index_file)
+        raise HTTPException(status_code=404, detail="Frontend build not found.")
