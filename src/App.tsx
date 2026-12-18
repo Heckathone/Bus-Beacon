@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { useJourneySearch } from './hooks/useJourneySearch';
 import { AnimatePresence, motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
 import yellowCoachImage from './assets/yellow-coach.png';
 import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
 import {
@@ -499,9 +500,8 @@ export function App() {
     const x = bounds.left + bounds.width / 2;
     const y = bounds.top + bounds.height / 2;
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 24;
+    // Keep the current theme underneath; reveal the incoming theme from the toggle.
     setThemeWipe({ x, y, radius, theme: nextTheme });
-    setTheme(nextTheme);
-    try { localStorage.setItem('busbeacon_theme', nextTheme); } catch { /* Theme still works for this session. */ }
   };
 
   const handleSignOut = () => {
@@ -582,7 +582,7 @@ export function App() {
               </div>}
             </div>
             <button className="icon-action notification-action" type="button" aria-label={`Notifications, ${unreadCount} unread`} onClick={() => setNotificationsOpen(true)}><Bell size={20} />{unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}</button>
-            <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
+            <button className="theme-toggle" type="button" disabled={!!themeWipe} onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
             <div className="profile-menu-wrap" ref={profileMenuRef}>
               <button className="profile-button" type="button" aria-haspopup="menu" aria-expanded={profileMenuOpen} aria-label="Open account menu" title="Account menu" onClick={() => setProfileMenuOpen((open) => !open)}><CircleUserRound size={23} /><ChevronDown size={13} /></button>
               {profileMenuOpen && <div className="profile-dropdown" role="menu" aria-label="Account menu">
@@ -702,7 +702,22 @@ export function App() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {themeWipe && <motion.div className={`theme-ink-wipe ${themeWipe.theme}`} aria-hidden="true" initial={{ clipPath: `circle(0px at ${themeWipe.x}px ${themeWipe.y}px)` }} animate={{ clipPath: `circle(${themeWipe.radius}px at ${themeWipe.x}px ${themeWipe.y}px)` }} exit={{ opacity: 0 }} transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }} onAnimationComplete={() => setThemeWipe(null)} />}
+        {themeWipe && createPortal(
+          <motion.div
+            className={`theme-ink-wipe ${themeWipe.theme}`}
+            aria-hidden="true"
+            initial={{ clipPath: `circle(0px at ${themeWipe.x}px ${themeWipe.y}px)` }}
+            animate={{ clipPath: `circle(${themeWipe.radius}px at ${themeWipe.x}px ${themeWipe.y}px)` }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            onAnimationComplete={() => {
+              const completedTheme = themeWipe.theme;
+              setTheme(completedTheme);
+              try { localStorage.setItem('busbeacon_theme', completedTheme); } catch { /* Theme still works for this session. */ }
+              setThemeWipe(null);
+            }}
+          />,
+          document.body
+        )}
       </AnimatePresence>
       <NotificationPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} notifications={notifications} onMarkRead={(id) => setNotifications((prev) => prev.map((item) => item.id === id ? { ...item, read: true } : item))} onMarkAllRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))} onClearAll={() => { if (window.confirm('Clear all notifications? This cannot be undone.')) setNotifications([]); }} />
     </div>
