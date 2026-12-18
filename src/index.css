@@ -402,9 +402,10 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
 .theme-toggle { width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(32,36,38,.1); border-radius: 50%; color: #333638; background: #f7f6f2; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
 .theme-toggle:hover { color: #6f5717; background: #f5e7b6; border-color: rgba(205,169,67,.45); transform: rotate(-10deg); }
 .theme-toggle:focus-visible { outline: 2px solid #d4ad3d; outline-offset: 3px; }
-.theme-ink-wipe { position: fixed; z-index: 2147483000; inset: 0; width: 100vw; height: 100vh; pointer-events: none; will-change: clip-path; transform: translateZ(0); }
+.theme-ink-wipe { position: fixed; z-index: 2147483000; inset: 0; width: 100vw; height: 100vh; pointer-events: none; will-change: clip-path; clip-path: circle(0px at var(--wipe-x) var(--wipe-y)); animation: beacon-ink-reveal .95s cubic-bezier(.16,1,.3,1) forwards; }
 .theme-ink-wipe.dark { background: #191d1d; }
 .theme-ink-wipe.light { background: #e8e8e6; }
+@keyframes beacon-ink-reveal { from { clip-path: circle(0px at var(--wipe-x) var(--wipe-y)); } to { clip-path: circle(var(--wipe-radius) at var(--wipe-x) var(--wipe-y)); } }
 
 .beacon-app[data-theme="dark"] { background: radial-gradient(ellipse at 50% 20%, #292e2d 0%, #111515 78%); }
 .beacon-app[data-theme="dark"] .beacon-shell { background: #1b2020; box-shadow: 0 28px 70px rgba(0,0,0,.48), 0 3px 12px rgba(0,0,0,.3); }
@@ -474,7 +475,7 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
 
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle { transition: none; }
-  .theme-ink-wipe { animation: none !important; }
+  .theme-ink-wipe { animation-duration: 1ms !important; }
 }
 .beacon-app[data-theme="dark"] .station-routes-panel,
 .beacon-app[data-theme="dark"] .journey-planner { color: #e9ebe5; background: #292f2e; border-color: #414846; }

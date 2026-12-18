@@ -701,24 +701,25 @@ export function App() {
           </motion.div>
         )}
       </AnimatePresence>
-      <AnimatePresence>
-        {themeWipe && createPortal(
-          <motion.div
-            className={`theme-ink-wipe ${themeWipe.theme}`}
-            aria-hidden="true"
-            initial={{ clipPath: `circle(0px at ${themeWipe.x}px ${themeWipe.y}px)` }}
-            animate={{ clipPath: `circle(${themeWipe.radius}px at ${themeWipe.x}px ${themeWipe.y}px)` }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            onAnimationComplete={() => {
-              const completedTheme = themeWipe.theme;
-              setTheme(completedTheme);
-              try { localStorage.setItem('busbeacon_theme', completedTheme); } catch { /* Theme still works for this session. */ }
-              setThemeWipe(null);
-            }}
-          />,
-          document.body
-        )}
-      </AnimatePresence>
+      {themeWipe && createPortal(
+        <div
+          key={`${themeWipe.theme}-${themeWipe.x}-${themeWipe.y}`}
+          className={`theme-ink-wipe ${themeWipe.theme}`}
+          aria-hidden="true"
+          style={{
+            ['--wipe-x' as string]: `${themeWipe.x}px`,
+            ['--wipe-y' as string]: `${themeWipe.y}px`,
+            ['--wipe-radius' as string]: `${themeWipe.radius}px`,
+          }}
+          onAnimationEnd={() => {
+            const completedTheme = themeWipe.theme;
+            setTheme(completedTheme);
+            try { localStorage.setItem('busbeacon_theme', completedTheme); } catch { /* Theme still works for this session. */ }
+            setThemeWipe(null);
+          }}
+        />,
+        document.body
+      )}
       <NotificationPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} notifications={notifications} onMarkRead={(id) => setNotifications((prev) => prev.map((item) => item.id === id ? { ...item, read: true } : item))} onMarkAllRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))} onClearAll={() => { if (window.confirm('Clear all notifications? This cannot be undone.')) setNotifications([]); }} />
     </div>
   );
