@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Activity, ArrowRight, BusFront, CircleUserRound, ClipboardList, LockKeyhole, LogOut, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { Activity, ArrowRight, BusFront, CircleUserRound, ClipboardList, Eye, EyeOff, LockKeyhole, LogOut, MapPin, ShieldCheck, Users } from 'lucide-react';
 import './access-portal.css';
 import { AdminFleetMap } from './AdminFleetMap';
 
@@ -25,6 +25,7 @@ export function AccessPortal({ onPassengerContinue }: { onPassengerContinue: (us
   const [role, setRole] = useState<Role>('passenger');
   const [username, setUsername] = useState('passenger_demo');
   const [password, setPassword] = useState('Passenger@123');
+  const [showPassword, setShowPassword] = useState(false);
   const [token, setToken] = useState('');
   const [user, setUser] = useState<User | null>(null);
   const [demo, setDemo] = useState<{ passenger: DemoAccount; admin: DemoAccount; drivers: DemoAccount[] } | null>(null);
@@ -138,9 +139,29 @@ export function AccessPortal({ onPassengerContinue }: { onPassengerContinue: (us
               <button type="button" className="bb-link" disabled={busy || !activeDemo?.password} onClick={() => activeDemo && useAccount(role, activeDemo)}>Fill demo credentials</button>
             </div>
             <div className="bb-password">
-              <input id="bb-pass" type="password" autoComplete="current-password" value={password} disabled={busy} required aria-invalid={badCredentials} aria-describedby="bb-error" onChange={(e) => { setPassword(e.target.value); clearRejection(); }} />
-              <LockKeyhole size={18} aria-hidden="true" />
-            </div>
+  <input
+    id="bb-pass"
+    type={showPassword ? 'text' : 'password'}
+    autoComplete="current-password"
+    value={password}
+    disabled={busy}
+    required
+    aria-invalid={badCredentials}
+    aria-describedby="bb-error"
+    onChange={(e) => {
+      setPassword(e.target.value);
+      clearRejection();
+    }}
+  />
+  <button
+    type="button"
+    className="bb-password-toggle"
+    onClick={() => setShowPassword((prev) => !prev)}
+    aria-label={showPassword ? 'Hide password' : 'Show password'}
+  >
+    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+  </button>
+</div>
             <p id="bb-error" className="bb-error" role="alert">{error}</p>
             <button className="bb-submit" disabled={busy}>
               {phase === 'boarding' ? 'Boarding network...' : phase === 'verified' || phase === 'leaving' ? 'Access verified' : <>Sign in as {role} <ArrowRight size={17} /></>}
