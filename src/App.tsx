@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { useJourneySearch } from './hooks/useJourneySearch';
 import { AnimatePresence, motion } from 'framer-motion';
 import yellowCoachImage from './assets/yellow-coach.png';
-import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
+import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
 import {
   KOLKATA_STOPS,
   STOP_BY_ID,
@@ -83,6 +83,10 @@ export function App() {
   const [portalActive, setPortalActive] = useState(true);
   const [portalUser, setPortalUser] = useState<{ id: number; username: string; role: string; display_name: string } | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('busbeacon_theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+  });
+  const [themeWipe, setThemeWipe] = useState<{ x: number; y: number; radius: number; theme: 'light' | 'dark' } | null>(null);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const [stops, setStops] = useState<BusStop[]>(KOLKATA_STOPS);
   const sourceId = 'howrah-station';
@@ -489,6 +493,17 @@ export function App() {
   };
 
 
+  const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 24;
+    setThemeWipe({ x, y, radius, theme: nextTheme });
+    setTheme(nextTheme);
+    try { localStorage.setItem('busbeacon_theme', nextTheme); } catch { /* Theme still works for this session. */ }
+  };
+
   const handleSignOut = () => {
     if (!window.confirm('Sign out of Bus Beacon? Your account and saved data will not be deleted.')) return;
     sessionStorage.removeItem('busbeacon_token');
@@ -506,7 +521,7 @@ export function App() {
   if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
 
   return (
-    <div className="beacon-app">
+    <div className="beacon-app" data-theme={theme}>
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <main id="main-content" className="beacon-shell">
         <section className="map-pane" aria-label="Bus Beacon map">
@@ -567,6 +582,7 @@ export function App() {
               </div>}
             </div>
             <button className="icon-action notification-action" type="button" aria-label={`Notifications, ${unreadCount} unread`} onClick={() => setNotificationsOpen(true)}><Bell size={20} />{unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}</button>
+            <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
             <div className="profile-menu-wrap" ref={profileMenuRef}>
               <button className="profile-button" type="button" aria-haspopup="menu" aria-expanded={profileMenuOpen} aria-label="Open account menu" title="Account menu" onClick={() => setProfileMenuOpen((open) => !open)}><CircleUserRound size={23} /><ChevronDown size={13} /></button>
               {profileMenuOpen && <div className="profile-dropdown" role="menu" aria-label="Account menu">
@@ -684,6 +700,9 @@ export function App() {
             <div className="alert-symbol"><BellRing size={20} /></div><div className="alert-copy"><strong>Your destination is approaching</strong><span>{selectedBus ? `Bus ${selectedBus.busNumber} · Next: ${destinationStop.name}` : `Approaching ${destinationStop.name}`}</span></div><button type="button" onClick={() => setAlertBannerVisible(false)} aria-label="Dismiss alert"><X size={17} /></button>
           </motion.div>
         )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {themeWipe && <motion.div className={`theme-ink-wipe ${themeWipe.theme}`} aria-hidden="true" initial={{ clipPath: `circle(0px at ${themeWipe.x}px ${themeWipe.y}px)` }} animate={{ clipPath: `circle(${themeWipe.radius}px at ${themeWipe.x}px ${themeWipe.y}px)` }} exit={{ opacity: 0 }} transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }} onAnimationComplete={() => setThemeWipe(null)} />}
       </AnimatePresence>
       <NotificationPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} notifications={notifications} onMarkRead={(id) => setNotifications((prev) => prev.map((item) => item.id === id ? { ...item, read: true } : item))} onMarkAllRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))} onClearAll={() => { if (window.confirm('Clear all notifications? This cannot be undone.')) setNotifications([]); }} />
     </div>

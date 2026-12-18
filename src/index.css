@@ -397,3 +397,96 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
 .journey-results { margin: 0; padding: 0; border: 0; min-width: 0; }
 .journey-results:disabled { opacity: .6; }
 .journey-state.error button { border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+/* Theme control and radial ink transition. The existing gold accent is intentionally shared by both themes. */
+.theme-toggle { width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(32,36,38,.1); border-radius: 50%; color: #333638; background: #f7f6f2; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.theme-toggle:hover { color: #6f5717; background: #f5e7b6; border-color: rgba(205,169,67,.45); transform: rotate(-10deg); }
+.theme-toggle:focus-visible { outline: 2px solid #d4ad3d; outline-offset: 3px; }
+.theme-ink-wipe { position: fixed; z-index: 9999; inset: 0; pointer-events: none; will-change: clip-path; }
+.theme-ink-wipe.dark { background: #191d1d; }
+.theme-ink-wipe.light { background: #e8e8e6; }
+
+.beacon-app[data-theme="dark"] { background: radial-gradient(ellipse at 50% 20%, #292e2d 0%, #111515 78%); }
+.beacon-app[data-theme="dark"] .beacon-shell { background: #1b2020; box-shadow: 0 28px 70px rgba(0,0,0,.48), 0 3px 12px rgba(0,0,0,.3); }
+.beacon-app[data-theme="dark"] .info-pane { color: #ecece6; background: #1b2020; }
+.beacon-app[data-theme="dark"] .info-pane h2,
+.beacon-app[data-theme="dark"] .info-pane h3,
+.beacon-app[data-theme="dark"] .info-pane strong,
+.beacon-app[data-theme="dark"] .info-pane .empty-buses strong { color: #f0f0e9; }
+.beacon-app[data-theme="dark"] .info-pane p,
+.beacon-app[data-theme="dark"] .info-pane small,
+.beacon-app[data-theme="dark"] .info-pane .result-count,
+.beacon-app[data-theme="dark"] .info-pane .arrival-heading span,
+.beacon-app[data-theme="dark"] .info-pane .nearby-copy small,
+.beacon-app[data-theme="dark"] .info-pane .nearby-eta small { color: #a4aaa5; }
+.beacon-app[data-theme="dark"] .search-box { color: #e9eae4; background: #292f2e; box-shadow: inset 0 0 0 1px rgba(255,255,255,.055); }
+.beacon-app[data-theme="dark"] .search-box input { color: #f0f0e9; }
+.beacon-app[data-theme="dark"] .search-box input::placeholder { color: #929b95; }
+.beacon-app[data-theme="dark"] .icon-action { color: #e5e8e1; }
+.beacon-app[data-theme="dark"] .icon-action:hover { background: rgba(255,255,255,.08); }
+.beacon-app[data-theme="dark"] .notification-count { color: #202322; background: #e9c65b; }
+.beacon-app[data-theme="dark"] .theme-toggle { color: #f1d47d; background: #303735; border-color: rgba(255,255,255,.09); }
+.beacon-app[data-theme="dark"] .theme-toggle:hover { color: #292d2b; background: #f0cf68; }
+.beacon-app[data-theme="dark"] .profile-button { color: #f1d47d; background: #303735; border-color: rgba(255,255,255,.08); }
+.beacon-app[data-theme="dark"] .profile-button:hover,
+.beacon-app[data-theme="dark"] .profile-button[aria-expanded="true"] { color: #282b29; background: #f0cf68; }
+.beacon-app[data-theme="dark"] .arrival-card,
+.beacon-app[data-theme="dark"] .nearby-item,
+.beacon-app[data-theme="dark"] .empty-buses { color: #e9ebe5; background: #292f2e; }
+.beacon-app[data-theme="dark"] .nearby-item:hover,
+.beacon-app[data-theme="dark"] .nearby-item.selected { border-color: rgba(222,190,76,.6); background: #343a37; }
+.beacon-app[data-theme="dark"] .arrival-sound-toggle { color: #e4cf86; background: #343a36; border-color: #50564c; }
+.beacon-app[data-theme="dark"] .arrival-sound-toggle:hover,
+.beacon-app[data-theme="dark"] .arrival-sound-toggle.is-enabled { color: #f2d779; background: #48432f; border-color: #8a7540; }
+.beacon-app[data-theme="dark"] .track-start,
+.beacon-app[data-theme="dark"] .track-end { background: #292f2e; }
+.beacon-app[data-theme="dark"] .track-start { background: #dfbd45; }
+.beacon-app[data-theme="dark"] .bus-visual-glow { background: radial-gradient(ellipse, rgba(255,255,255,.2), rgba(255,255,255,.08) 48%, transparent 74%); }
+.beacon-app[data-theme="dark"] .station-suggestions { color: #e9ebe5; background: #292f2e; border-color: #414846; }
+.beacon-app[data-theme="dark"] .station-suggestions button { color: #e9ebe5; }
+.beacon-app[data-theme="dark"] .station-suggestions button:hover,
+.beacon-app[data-theme="dark"] .station-suggestions button.active { background: #3a403c; }
+.beacon-app[data-theme="dark"] .profile-dropdown { color: #e9ebe5; background: #292f2e; border-color: #414846; box-shadow: 0 18px 48px rgba(0,0,0,.45); }
+.beacon-app[data-theme="dark"] .profile-user-copy strong { color: #f0f0e9; }
+.beacon-app[data-theme="dark"] .profile-user-copy small { color: #a4aaa5; }
+.beacon-app[data-theme="dark"] .profile-dropdown-divider { background: #414846; }
+.beacon-app[data-theme="dark"] .profile-signout { color: #f0a49b; }
+.beacon-app[data-theme="dark"] .profile-signout:hover { background: rgba(190,78,65,.15); }
+.beacon-app[data-theme="dark"] .more-action { background: rgba(255,255,255,.08); }
+.beacon-app[data-theme="dark"] .panel-footer { color: #9da59e; border-color: #3b4240; }
+
+/* Notification drawer follows the selected theme too. */
+.beacon-app[data-theme="dark"] .notification-panel { color: #e9ebe5; background: #1c2221; border-color: #3a4240; }
+.beacon-app[data-theme="dark"] .notification-header,
+.beacon-app[data-theme="dark"] .notification-actions,
+.beacon-app[data-theme="dark"] .notification-footnote { background: #242b29; border-color: #3a4240; }
+.beacon-app[data-theme="dark"] .notification-heading-copy h2,
+.beacon-app[data-theme="dark"] .notification-card-title strong,
+.beacon-app[data-theme="dark"] .notification-empty strong { color: #f0f0e9; }
+.beacon-app[data-theme="dark"] .notification-heading-copy p,
+.beacon-app[data-theme="dark"] .notification-card-copy p,
+.beacon-app[data-theme="dark"] .notification-card-meta,
+.beacon-app[data-theme="dark"] .notification-footnote { color: #a4aaa5; }
+.beacon-app[data-theme="dark"] .notification-close,
+.beacon-app[data-theme="dark"] .notification-card { color: #e9ebe5; background: #2a3230; border-color: #414b47; }
+.beacon-app[data-theme="dark"] .notification-card.is-unread { background: #34382e; border-color: rgba(222,190,76,.42); }
+.beacon-app[data-theme="dark"] .notification-empty > span { background: #3d3b2d; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+  .theme-ink-wipe { animation: none !important; }
+}
+.beacon-app[data-theme="dark"] .station-routes-panel,
+.beacon-app[data-theme="dark"] .journey-planner { color: #e9ebe5; background: #292f2e; border-color: #414846; }
+.beacon-app[data-theme="dark"] .journey-planner-heading h3,
+.beacon-app[data-theme="dark"] .station-route-copy strong,
+.beacon-app[data-theme="dark"] .journey-route-copy strong { color: #f0f0e9; }
+.beacon-app[data-theme="dark"] .journey-station-row + .journey-station-row { border-color: #414846; }
+.beacon-app[data-theme="dark"] .journey-field-label,
+.beacon-app[data-theme="dark"] .station-route-meta,
+.beacon-app[data-theme="dark"] .journey-segment-meta { color: #a4aaa5; }
+.beacon-app[data-theme="dark"] .journey-pickup-wrap input,
+.beacon-app[data-theme="dark"] .journey-pickup-wrap select { color: #f0f0e9; background: #202625; border-color: #46504b; }
+.beacon-app[data-theme="dark"] .journey-field-clear { color: #e8cf7b; background: #343a36; border-color: #50564c; }
+.beacon-app[data-theme="dark"] .journey-state,
+.beacon-app[data-theme="dark"] .station-state { color: #b8beb7; }
