@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { useJourneySearch } from './hooks/useJourneySearch';
 import { AnimatePresence, motion } from 'framer-motion';
-import { createPortal } from 'react-dom';
+import { flushSync } from 'react-dom';
 import yellowCoachImage from './assets/yellow-coach.png';
 import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
 import {
@@ -87,7 +87,6 @@ export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try { return localStorage.getItem('busbeacon_theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
   });
-  const [themeWipe, setThemeWipe] = useState<{ x: number; y: number; radius: number; theme: 'light' | 'dark' } | null>(null);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const [stops, setStops] = useState<BusStop[]>(KOLKATA_STOPS);
   const [selectedBusId, setSelectedBusId] = useState<string | null>(null);
@@ -487,15 +486,67 @@ const destinationStop = journeyMode && selectedStationId
   };
 
 
-  const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = bounds.left + bounds.width / 2;
-    const y = bounds.top + bounds.height / 2;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 24;
-    // Keep the current theme underneath; reveal the incoming theme from the toggle.
-    setThemeWipe({ x, y, radius, theme: nextTheme });
-  };
+
+const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
+  const nextTheme = theme === 'light' ? 'dark' : 'light';
+
+  try {
+    localStorage.setItem('busbeacon_theme', nextTheme);
+  } catch {
+    // Theme still works for this session.
+  }
+
+  const startViewTransition = (
+    document as Document & {
+      startViewTransition?: (callback: () => void) => { ready: Promise<void> };
+    }
+  ).startViewTransition;
+
+  const applyTheme = () => setTheme(nextTheme);
+
+  if (
+    !startViewTransition ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    applyTheme();
+    return;
+  }
+
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = bounds.left + bounds.width / 2;
+  const y = bounds.top + bounds.height / 2;
+
+  const endRadius =
+    Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    ) + 24;
+
+  const transition = startViewTransition.call(document, () => {
+    flushSync(applyTheme);
+  });
+
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+         duration: 1000,
+  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    })
+    .catch(() => {
+      // The theme change still applies if the animation cannot run.
+    });
+};
+
 
   const handleSignOut = () => {
     if (!window.confirm('Sign out of Bus Beacon? Your account and saved data will not be deleted.')) return;
@@ -575,7 +626,7 @@ const destinationStop = journeyMode && selectedStationId
               </div>}
             </div>
             <button className="icon-action notification-action" type="button" aria-label={`Notifications, ${unreadCount} unread`} onClick={() => setNotificationsOpen(true)}><Bell size={20} />{unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}</button>
-            <button className="theme-toggle" type="button" disabled={!!themeWipe} onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
+            <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
             <div className="profile-menu-wrap" ref={profileMenuRef}>
               <button className="profile-button" type="button" aria-haspopup="menu" aria-expanded={profileMenuOpen} aria-label="Open account menu" title="Account menu" onClick={() => setProfileMenuOpen((open) => !open)}><CircleUserRound size={23} /><ChevronDown size={13} /></button>
               {profileMenuOpen && <div className="profile-dropdown" role="menu" aria-label="Account menu">
@@ -702,25 +753,6 @@ const destinationStop = journeyMode && selectedStationId
           </motion.div>
         )}
       </AnimatePresence>
-      {themeWipe && createPortal(
-        <div
-          key={`${themeWipe.theme}-${themeWipe.x}-${themeWipe.y}`}
-          className={`theme-ink-wipe ${themeWipe.theme}`}
-          aria-hidden="true"
-          style={{
-            ['--wipe-x' as string]: `${themeWipe.x}px`,
-            ['--wipe-y' as string]: `${themeWipe.y}px`,
-            ['--wipe-radius' as string]: `${themeWipe.radius}px`,
-          }}
-          onAnimationEnd={() => {
-            const completedTheme = themeWipe.theme;
-            setTheme(completedTheme);
-            try { localStorage.setItem('busbeacon_theme', completedTheme); } catch { /* Theme still works for this session. */ }
-            setThemeWipe(null);
-          }}
-        />,
-        document.body
-      )}
       <NotificationPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} notifications={notifications} onMarkRead={(id) => setNotifications((prev) => prev.map((item) => item.id === id ? { ...item, read: true } : item))} onMarkAllRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))} onClearAll={() => { if (window.confirm('Clear all notifications? This cannot be undone.')) setNotifications([]); }} />
     </div>
   );
