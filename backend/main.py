@@ -357,8 +357,8 @@ async def reset_simulation() -> dict[str, Any]:
 @app.websocket("/ws/tracking")
 async def websocket_tracking(
     websocket: WebSocket,
-    source: str = Query("howrah"),
-    destination: str = Query("jadavpur"),
+    source: str = Query(""),
+    destination: str = Query(""),
 ) -> None:
     if source not in STOP_BY_ID or destination not in STOP_BY_ID or source == destination:
         await websocket.close(code=1008, reason="Invalid source or destination stop ID")

@@ -90,8 +90,6 @@ export function App() {
   const [themeWipe, setThemeWipe] = useState<{ x: number; y: number; radius: number; theme: 'light' | 'dark' } | null>(null);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const [stops, setStops] = useState<BusStop[]>(KOLKATA_STOPS);
-  const sourceId = 'howrah-station';
-  const destinationId = 'jadavpur';
   const [selectedBusId, setSelectedBusId] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>('map-section');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -116,19 +114,17 @@ export function App() {
   const [journeySegmentLoading, setJourneySegmentLoading] = useState(false);
   const [gpsFrameNumber, setGpsFrameNumber] = useState(0);
   const { current: journeyOptions, shown: shownJourney, loading: journeyLoading, error: searchError, reset: resetJourney, retry: retryJourney } = useJourneySearch(pickupId, selectedStationId, gpsFrameNumber);
-  const stationRefreshRef = useRef<string | null>(null);
   const stationRequestRef = useRef(0);
 
   // Backend WebSocket state
   const [connectionStatus, setConnectionStatus] =
-    useState<BackendConnectionStatus>('connecting');
+    useState<BackendConnectionStatus>('offline');
   const [backendBuses, setBackendBuses] = useState<MatchedBus[] | null>(null);
   const [backendFrameFresh, setBackendFrameFresh] = useState(false);
   const socketRef = useRef<ReturnType<typeof createTrackingSocket> | null>(
     null
   );
-  const selectedStationIdRef = useRef<string | null>(null);
-  useEffect(() => { selectedStationIdRef.current = selectedStationId; }, [selectedStationId]);
+
 
   // Smart Destination Alert state (single-fire per journey)
   const alertArmed = true;
@@ -145,16 +141,12 @@ export function App() {
   const alertArmedRef = useRef(alertArmed);
   const triggeredKeyRef = useRef(triggeredJourneyKey);
   const selectedBusIdRef = useRef(selectedBusId);
-  const sourceIdRef = useRef(sourceId);
-  const destinationIdRef = useRef(destinationId);
 
   useEffect(() => {
     alertArmedRef.current = alertArmed;
     triggeredKeyRef.current = triggeredJourneyKey;
     selectedBusIdRef.current = selectedBusId;
-    sourceIdRef.current = sourceId;
-    destinationIdRef.current = destinationId;
-  }, [alertArmed, triggeredJourneyKey, selectedBusId, sourceId, destinationId]);
+ }, [alertArmed, triggeredJourneyKey, selectedBusId]);
 
   // Notification Panel state
   const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
@@ -278,31 +270,27 @@ export function App() {
   }, []);
 
   // Connect to FastAPI WebSocket for real-time simulated GPS updates
+  
+  // Connect to FastAPI WebSocket only when a complete journey is selected
   useEffect(() => {
+    if (!pickupId || !selectedStationId) {
+      setConnectionStatus('offline');
+      setBackendFrameFresh(false);
+      setBackendBuses(null);
+      return;
+    }
+
     const socket = createTrackingSocket(
-      sourceIdRef.current,
-      destinationIdRef.current,
+      pickupId,
+      selectedStationId,
       {
         onFrame: (frame) => {
           setBackendBuses(frame.buses);
           setGpsFrameNumber(frame.tick);
           setBackendFrameFresh(true);
           evaluateAlertOnBuses(frame.buses, frame.sourceId, frame.destinationId);
-          const stationId = selectedStationIdRef.current;
-          if (stationId && stationRefreshRef.current !== stationId) {
-            stationRefreshRef.current = stationId;
-            void fetchBusesForStation(stationId).then((buses) => {
-              if (selectedStationIdRef.current === stationId) setStationBuses(buses);
-            }).catch(() => {
-              // Keep the last good station frame visible if a refresh fails.
-            }).finally(() => {
-              if (stationRefreshRef.current === stationId) stationRefreshRef.current = null;
-            });
-          }
         },
         onStatusChange: (status) => {
-          // Keep the last backend frame when the socket drops. Mark it stale until
-          // the newly connected socket actually delivers another GPS frame.
           setConnectionStatus(status);
           setBackendFrameFresh(false);
         },
@@ -311,17 +299,15 @@ export function App() {
         },
       }
     );
+
     socketRef.current = socket;
+
     return () => {
       socket.close();
       socketRef.current = null;
     };
-  }, [evaluateAlertOnBuses]);
+  }, [pickupId, selectedStationId, evaluateAlertOnBuses]);
 
-  // Update WebSocket subscription whenever source or destination changes
-  useEffect(() => {
-    socketRef.current?.updateSubscription(sourceId, destinationId);
-  }, [sourceId, destinationId]);
 
   // Display only backend-owned positions. During reconnects the last backend
   // frame remains visible; the browser does not generate competing GPS state.
@@ -476,10 +462,17 @@ export function App() {
     handleNavigate('map-section');
   };
 
-  const focusedStation = selectedStationId ? (stopById[selectedStationId] ?? STOP_BY_ID[selectedStationId] ?? null) : null;
-  const sourceStop = (journeyMode && pickupId ? (stopById[pickupId] ?? STOP_BY_ID[pickupId]) : null) ?? focusedStation ?? stopById[sourceId] ?? STOP_BY_ID[sourceId] ?? stops[0] ?? KOLKATA_STOPS[0];
-  const destinationStop = (selectedStationId ? focusedStation : null) ?? selectedBus?.destinationStop ?? stopById[destinationId] ?? STOP_BY_ID[destinationId] ?? stops[1] ?? KOLKATA_STOPS[1];
+const focusedStation = selectedStationId
+  ? (stopById[selectedStationId] ?? STOP_BY_ID[selectedStationId] ?? null)
+  : null;
 
+const sourceStop = journeyMode && pickupId
+  ? (stopById[pickupId] ?? STOP_BY_ID[pickupId] ?? null)
+  : null;
+
+const destinationStop = journeyMode && selectedStationId
+  ? focusedStation
+  : selectedBus?.destinationStop ?? null;
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
     [notifications]
@@ -629,8 +622,14 @@ export function App() {
                 <span className="track-end" />
               </div>
             </div>
-            <div className="arrival-labels"><span>{sourceStop.shortName}</span><span>{destinationStop.shortName}</span></div>
+            
           </section>
+{sourceStop && destinationStop && (
+  <div className="arrival-labels">
+    <span>{sourceStop.shortName}</span>
+    <span>{destinationStop.shortName}</span>
+  </div>
+)}
 
           <section className="journey-planner" aria-label="Journey planner">
             <div className="journey-planner-heading"><div><h3>Journey planner</h3><p>Choose either field first — you can set pickup or destination in any order.</p><p className="journey-searching" role="status">{journeyLoading ? 'Finding routes and buses…' : ''}</p></div><div className="journey-clear-actions">{pickupId && <button type="button" className="text-action" onClick={clearPickup}>Clear pickup</button>}{selectedStationId && <button type="button" className="text-action" onClick={() => { setSelectedStationId(null); setDestinationQuery(''); resetJourney(); setJourneySegment(null); setJourneyRouteId(null); if (pickupId) fetchRoutesForStation(pickupId).then(setStationRoutes).catch(() => setStationRoutes([])); }}>Clear destination</button>}</div></div>
@@ -645,7 +644,7 @@ export function App() {
               {!journeyOptions && <div className="journey-state">Showing your previous search.</div>}
               {journeyOptions?.routes.length === 0 && <div className="journey-state">No direct route serves both selected stations in this direction.</div>}
               {shownJourney.routes.map((route) => <div className={`journey-option ${journeyRouteId === route.id ? 'selected' : ''}`} key={route.id}>
-                <button type="button" className="journey-route-select" aria-label={`Track route ${route.busNumber} on map`} aria-pressed={journeyRouteId === route.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); handleNavigate('map-section'); }}><span className="station-route-number">{route.busNumber}</span><span className="journey-route-copy"><strong>{route.name}</strong><small>{sourceStop.shortName} → {destinationStop.shortName}</small></span><span className="journey-route-track"><Navigation size={13} /><span>Track route</span></span></button>
+                <button type="button" className="journey-route-select" aria-label={`Track route ${route.busNumber} on map`} aria-pressed={journeyRouteId === route.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(route.buses[0]?.id ?? null); handleNavigate('map-section'); }}><span className="station-route-number">{route.busNumber}</span><span className="journey-route-copy"><strong>{route.name}</strong><small>{sourceStop?.shortName ?? 'Pickup'} → {destinationStop?.shortName ?? 'Destination'}</small></span><span className="journey-route-track"><Navigation size={13} /><span>Track route</span></span></button>
                 {journeyRouteId === route.id && journeySegment && <><div className="journey-segment-meta"><span>{(journeySegment.distanceMeters / 1000).toFixed(1)} km</span><span>~{journeySegment.estimatedDurationMinutes} min</span><span>{journeySegment.intermediateStops.length} stops</span></div>{journeySegment.intermediateStops.length > 0 && <div className="journey-stop-names">Via {journeySegment.intermediateStops.map((stop) => stop.shortName).join(' · ')}</div>}</>}
                 {route.buses.map((bus) => <button type="button" className={`journey-bus-option ${selectedBus?.id === bus.id ? 'selected' : ''}`} key={bus.id} onClick={() => { setJourneyRouteId(route.id); setSelectedBusId(bus.id); handleNavigate('map-section'); }}><BusFront size={15} /><span><strong>Bus {bus.busNumber}</strong><small>{stationStatusLabel(bus.stationStatus)} · {bus.directionOfTravel}</small></span><b>{etaLabel(bus.etaToStationMinutes, bus.stationStatus)}</b></button>)}
                 {!route.buses.length && <div className="journey-state">No simulated vehicle is currently assigned to this route. You can still select the route above to view its road path on the map.</div>}
@@ -653,7 +652,7 @@ export function App() {
             </fieldset>}
           </section>
 
-          {selectedStop && (
+         {selectedStop && sourceStop && destinationStop && (
             <StopDetailsCard
               stop={selectedStop}
               buses={activeBuses}
@@ -697,7 +696,9 @@ export function App() {
       <AnimatePresence>
         {alertBannerVisible && (
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 18 }} role="alert" className="destination-alert">
-            <div className="alert-symbol"><BellRing size={20} /></div><div className="alert-copy"><strong>Your destination is approaching</strong><span>{selectedBus ? `Bus ${selectedBus.busNumber} · Next: ${destinationStop.name}` : `Approaching ${destinationStop.name}`}</span></div><button type="button" onClick={() => setAlertBannerVisible(false)} aria-label="Dismiss alert"><X size={17} /></button>
+            <div className="alert-symbol"><BellRing size={20} /></div><div className="alert-copy"><strong>Your destination is approaching</strong><span>{selectedBus
+  ? `Bus ${selectedBus.busNumber} · Next: ${destinationStop?.name ?? 'your destination'}`
+  : `Approaching ${destinationStop?.name ?? 'your destination'}`}</span></div><button type="button" onClick={() => setAlertBannerVisible(false)} aria-label="Dismiss alert"><X size={17} /></button>
           </motion.div>
         )}
       </AnimatePresence>

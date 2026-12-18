@@ -28,8 +28,8 @@ import './map/map.css';
 
 interface LiveMapSectionProps {
   selectedBus: MatchedBus | null;
-  sourceStop: BusStop;
-  destinationStop: BusStop;
+  sourceStop: BusStop |null;
+  destinationStop: BusStop | null;
   /** All buses to show on the map. Falls back to just the selected bus. */
   buses?: MatchedBus[];
   /** Called when the user picks a bus by clicking its marker or route line. */
@@ -166,7 +166,7 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
   const selectedRouteKey = selectedBus
     ? `${selectedBus.id}|${selectedBus.stopIds.join(',')}`
     : 'none';
-  const journeyKey = `${journeyMode ? 'journey' : 'discovery'}:${sourceStop.id}:${sourceStop.coords.join(',')}|${destinationStop.id}:${destinationStop.coords.join(',')}|${focusStop?.id ?? 'none'}|${journeySegment?.routeId ?? ''}|${journeySegment?.coordinates.length ?? 0}`;
+  const journeyKey = `${journeyMode ? 'journey' : 'discovery'}:${sourceStop?.id ?? 'none'}:${sourceStop?.coords.join(',') ?? ''}|${destinationStop?.id ?? 'none'}:${destinationStop?.coords.join(',') ?? ''}|${focusStop?.id ?? 'none'}|${journeySegment?.routeId ?? ''}|${journeySegment?.coordinates.length ?? 0}`;
   const mutedRoutesKey = busList
     .filter((b) => b.id !== selectedBusId)
     .map((b) => `${b.id}|${b.stopIds.join(',')}|${busMatchesQuery(b, searchQuery) ? 1 : 0}`)
@@ -347,55 +347,115 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
 
     let bounds: L.LatLngBounds;
 
-    if (planning && segment) {
-      segment.stops.forEach((stop) => addStopMarker(stop, stop.id === src.id ? 'source' : stop.id === dst.id ? 'destination' : 'corridor'));
-      const line = L.polyline(segment.coordinates, { pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 3.5, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(group);
-      L.polyline(segment.coordinates, { pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 8, opacity: 0.16, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(group);
+    if (planning && src && dst && segment) {
+      segment.stops.forEach((stop) =>
+        addStopMarker(
+          stop,
+          stop.id === src.id
+            ? 'source'
+            : stop.id === dst.id
+              ? 'destination'
+              : 'corridor'
+        )
+      );
+
+      const line = L.polyline(segment.coordinates, {
+        pane: PANE_SELECTED_ROUTE,
+        color: GOLD,
+        weight: 3.5,
+        opacity: 0.95,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+      }).addTo(group);
+
+      L.polyline(segment.coordinates, {
+        pane: PANE_SELECTED_ROUTE,
+        color: GOLD,
+        weight: 8,
+        opacity: 0.16,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+      }).addTo(group);
+
       bounds = line.getBounds().pad(0.2);
-    } else if (planning) {
+
+    } else if (planning && src && dst) {
       addStopMarker(src, 'source');
       addStopMarker(dst, 'destination');
       bounds = L.latLngBounds([src.coords, dst.coords]).pad(0.35);
-    } else if (!bus) {
+
+    } else if (!planning && !bus) {
       if (focus) {
         addStopMarker(focus, 'source');
         bounds = L.latLngBounds([focus.coords]).pad(0.35);
         map.setView(focus.coords, 15, { animate: true });
       } else {
-        addStopMarker(src, 'source');
-        addStopMarker(dst, 'destination');
-        bounds = L.latLngBounds([src.coords, dst.coords]).pad(0.35);
+        map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: true });
+        lastFitKeyRef.current = `${selectedRouteKey}#${journeyKey}`;
+        syncStopSelection();
+        return () => controller.abort();
       }
-    } else {
+
+    } else if (bus) {
       bus.stopIds.forEach((stopId) => {
         const stop = STOP_BY_ID[stopId];
         if (!stop) return;
+
         const role: StopRole =
-          stop.id === src.id ? 'source' : stop.id === dst.id ? 'destination' : 'corridor';
+          stop.id === src?.id
+            ? 'source'
+            : stop.id === dst?.id
+              ? 'destination'
+              : 'corridor';
+
         addStopMarker(stop, role);
       });
+
       bounds = L.latLngBounds(routeCoords(bus.stopIds)).pad(0.2);
+
       void fetchRoadRouteLatLngs(bus.id, controller.signal)
         .then((coords) => {
           if (controller.signal.aborted || mapRef.current !== map) return;
-          // Keep the existing route colors and line styling; only the geometry follows roads.
+
           L.polyline(coords, {
-            pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 8, opacity: 0.16,
-            lineCap: 'round', lineJoin: 'round', interactive: false,
+            pane: PANE_SELECTED_ROUTE,
+            color: GOLD,
+            weight: 8,
+            opacity: 0.16,
+            lineCap: 'round',
+            lineJoin: 'round',
+            interactive: false,
           }).addTo(group);
+
           const line = L.polyline(coords, {
-            pane: PANE_SELECTED_ROUTE, color: GOLD, weight: 3.5, opacity: 0.95,
-            lineCap: 'round', lineJoin: 'round', interactive: false,
+            pane: PANE_SELECTED_ROUTE,
+            color: GOLD,
+            weight: 3.5,
+            opacity: 0.95,
+            lineCap: 'round',
+            lineJoin: 'round',
+            interactive: false,
           }).addTo(group);
+
           bounds = line.getBounds().pad(0.2);
+
           const fitKey = `${selectedRouteKey}#${journeyKey}`;
-          if (lastFitKeyRef.current === fitKey) map.fitBounds(bounds, { animate: true });
+          if (lastFitKeyRef.current === fitKey) {
+            map.fitBounds(bounds, { animate: true });
+          }
         })
         .catch(() => {
           // No straight-line substitute: leave the basemap and stop markers visible.
         });
-    }
 
+    } else {
+      map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: true });
+      lastFitKeyRef.current = `${selectedRouteKey}#${journeyKey}`;
+      syncStopSelection();
+      return () => controller.abort();
+    }
     // Only re-fit when the route or journey actually changed, never on position updates.
     const fitKey = `${selectedRouteKey}#${journeyKey}`;
     if (lastFitKeyRef.current !== fitKey) {
