@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+::selection {
+  background: #F6C945;
+  color: #151518;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background: #F6C945;
+  color: #151518;
+  text-shadow: none;
+}
+
+input::selection,
+textarea::selection {
+  background: #F6C945;
+  color: #151518;
+}
+
 @layer base {
   :root {
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
