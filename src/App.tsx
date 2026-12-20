@@ -3,7 +3,7 @@ import { useJourneySearch } from './hooks/useJourneySearch';
 import { AnimatePresence, motion } from 'framer-motion';
 import { flushSync } from 'react-dom';
 import yellowCoachImage from './assets/yellow-coach.png';
-import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon, WifiOff, RefreshCw } from 'lucide-react';
+import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon, WifiOff, Signal, RefreshCw } from 'lucide-react';
 import {
   KOLKATA_STOPS,
   STOP_BY_ID,
@@ -80,42 +80,7 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
   },
 ];
 
-function NetworkErrorPage({ onRetry }: { onRetry: () => void }) {
-  return (
-    <main className="network-error-page" role="main">
-      <div className="network-error-card">
-        <div className="network-error-brand"><span className="network-error-brand-icon"><BusFront size={19} /></span> BUS BEACON</div>
-        <div className="network-error-illustration" aria-hidden="true">
-          <span className="network-error-orbit orbit-one" />
-          <span className="network-error-orbit orbit-two" />
-          <span className="network-error-icon"><WifiOff size={42} strokeWidth={1.6} /></span>
-          <span className="network-error-code">404</span>
-        </div>
-        <p className="network-error-eyebrow">CONNECTION INTERRUPTED</p>
-        <h1>You’re off the grid.</h1>
-        <p className="network-error-description">Bus Beacon can’t reach the internet right now. Check your connection and try again. Your journey details will be here when you’re back online.</p>
-        <button type="button" className="network-error-retry" onClick={onRetry}><RefreshCw size={16} /> Try again</button>
-        <p className="network-error-footnote"><span /> Waiting for your connection</p>
-      </div>
-      <div className="network-error-footer">BUS BEACON <span>·</span> YOUR CITY, IN MOTION</div>
-    </main>
-  );
-}
-
 export function App() {
-  const [isOnline, setIsOnline] = useState(() => typeof navigator === 'undefined' ? true : navigator.onLine);
-
-  useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
-
   const [portalActive, setPortalActive] = useState(true);
   const [portalUser, setPortalUser] = useState<{ id: number; username: string; role: string; display_name: string } | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
@@ -149,6 +114,22 @@ export function App() {
   const [gpsFrameNumber, setGpsFrameNumber] = useState(0);
   const { current: journeyOptions, shown: shownJourney, loading: journeyLoading, error: searchError, reset: resetJourney, retry: retryJourney } = useJourneySearch(pickupId, selectedStationId, gpsFrameNumber);
   const stationRequestRef = useRef(0);
+
+  // Show the dedicated offline screen only when the browser reports no network.
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator === 'undefined' ? true : navigator.onLine
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   // Backend WebSocket state
   const [connectionStatus, setConnectionStatus] =
@@ -597,16 +578,63 @@ const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
     setPortalActive(true);
   };
 
-  if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
-
   if (!isOnline) {
-    return <NetworkErrorPage onRetry={() => {
-      if (navigator.onLine) {
-        setIsOnline(true);
-        window.location.reload();
-      }
-    }} />;
+    return (
+      <main className="network-error-page">
+        <header className="network-error-header">
+          <a className="network-error-brand" href="/" aria-label="Bus Beacon home">
+            <span className="network-error-brand-icon"><BusFront size={34} strokeWidth={2.6} /></span>
+            <span>Bus <strong>Beacon</strong></span>
+          </a>
+          <div className="network-error-status"><span /> Connection interrupted</div>
+        </header>
+
+        <section className="network-error-main" aria-labelledby="network-error-title">
+          <div className="network-error-visual" aria-hidden="true">
+            <div className="network-error-skyline skyline-one" />
+            <div className="network-error-skyline skyline-two" />
+            <div className="network-error-wifi"><WifiOff size={142} strokeWidth={1.7} /></div>
+            <span className="network-error-cross">×</span>
+            <div className="network-error-road-glow" />
+            <div className="network-error-bus"><BusFront size={210} strokeWidth={1.35} /></div>
+            <span className="network-error-bus-label">BUS BEACON</span>
+          </div>
+
+          <div className="network-error-copy">
+            <p className="network-error-eyebrow">CONNECTION LOST</p>
+            <h1 id="network-error-title">404</h1>
+            <h2>No Internet <span>Connection</span></h2>
+            <p className="network-error-description">
+              It looks like you’re offline. Please check your internet connection and try again.
+            </p>
+            <button
+              type="button"
+              className="network-error-retry"
+              onClick={() => {
+                if (navigator.onLine) window.location.reload();
+              }}
+            >
+              <RefreshCw size={21} strokeWidth={2.7} />
+              Try Again
+            </button>
+            <p className="network-error-waiting">Waiting for your connection</p>
+          </div>
+        </section>
+
+        <section className="network-error-steps" aria-label="Connection troubleshooting">
+          <div><WifiOff size={31} /><span>Check your<br />network connection</span></div>
+          <div><Signal size={31} /><span>Make sure you have<br />internet access</span></div>
+          <div><BusFront size={31} /><span>Then click “Try Again”</span></div>
+        </section>
+
+        <footer className="network-error-footer">
+          <span>Bus Beacon</span><i /> <span>Delhi NCR’s Smart Bus Companion</span>
+        </footer>
+      </main>
+    );
   }
+
+  if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
 
   return (
     <div className="beacon-app" data-theme={theme}>
