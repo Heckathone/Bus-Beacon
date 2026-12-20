@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { GoogleLogin } from '@react-oauth/google';
 import { Activity, ArrowRight, BusFront, CircleUserRound, ClipboardList, Eye, EyeOff, LockKeyhole, LogOut, MapPin, ShieldCheck, Users } from 'lucide-react';
 import './access-portal.css';
 import { AdminFleetMap } from './AdminFleetMap';
@@ -75,6 +76,79 @@ export function AccessPortal({ onPassengerContinue }: { onPassengerContinue: (us
       setError(offline ? "Can't reach the Bus Beacon API. Check that it's running." : e instanceof Error ? e.message : 'Unable to sign in.');
     } finally { setBusy(false); }
   };
+
+const googleLogin = async (credential: string) => {
+
+  if (busy || role !== 'passenger') return;
+
+  setBusy(true);
+  setError('');
+  setBadCredentials(false);
+  setPhase('boarding');
+
+  const wait = (ms: number) =>
+    new Promise((resolve) => window.setTimeout(resolve, ms));
+
+  try {
+
+    const [result] = await Promise.all([
+      api<{ access_token: string; user: User }>(
+        '/api/auth/google',
+        undefined,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            credential
+          })
+        }
+      ),
+      wait(600)
+    ]);
+
+    if (result.user.role !== 'passenger') {
+      throw new Error(
+        'This account cannot access the passenger portal.'
+      );
+    }
+
+    sessionStorage.setItem(
+      'busbeacon_token',
+      result.access_token
+    );
+
+    setPhase('verified');
+    await wait(500);
+
+    setPhase('leaving');
+    await wait(360);
+
+    setToken(result.access_token);
+    setUser(result.user);
+
+    onPassengerContinue(
+      result.user,
+      result.access_token
+    );
+
+  } catch (e) {
+
+    setBadCredentials(e instanceof TypeError);
+    setPhase('rejected');
+
+    setError(
+      e instanceof TypeError
+        ? "Can't reach the Bus Beacon API. Check that it's running."
+        : e instanceof Error
+          ? e.message
+          : 'Google login failed.'
+    );
+
+  } finally {
+
+    setBusy(false);
+
+  }
+};
   const logout = () => { if (!window.confirm('Sign out of Bus Beacon? Your account and saved data will not be deleted.')) return; setToken(''); setUser(null); clearRejection(); setDashboard(null); setDriverInfo(null); setTrip(null); sessionStorage.removeItem('busbeacon_token'); setPassword(''); };
   const toggleDriver = async (driver: FleetBus) => {
     try { await api(`/api/admin/drivers/${driver.id}/active?active=${driver.is_active ? 'false' : 'true'}`, token, { method: 'POST' }); const updated = await api<Dashboard>('/api/admin/dashboard', token); setDashboard(updated); }
@@ -167,6 +241,40 @@ export function AccessPortal({ onPassengerContinue }: { onPassengerContinue: (us
               {phase === 'boarding' ? 'Boarding network...' : phase === 'verified' || phase === 'leaving' ? 'Access verified' : <>Sign in as {role} <ArrowRight size={17} /></>}
             </button>
           </form>
+                    {role === 'passenger' && (
+            <div className="bb-google-login">
+
+              <div className="bb-divider">
+                <span>OR</span>
+              </div>
+
+              <GoogleLogin
+                onSuccess={(response) => {
+                  if (response.credential) {
+                    void googleLogin(response.credential);
+                  } else {
+                    setError(
+                      'Google did not return an ID token.'
+                    );
+                  }
+                }}
+
+                onError={() => {
+                  setPhase('rejected');
+                  setError(
+                    'Google Sign-In was unsuccessful.'
+                  );
+                }}
+
+                theme="outline"
+                size="large"
+                shape="rectangular"
+                text="continue_with"
+                width="320"
+              />
+
+            </div>
+          )}
           <footer>
             <button type="button" className="bb-link" aria-expanded={showDemo} aria-controls="bb-drawer" onClick={() => setShowDemo((v) => !v)}>{showDemo ? 'Hide' : 'Show'} demo access credentials</button>
             <span>Bus Beacon API</span>

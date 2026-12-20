@@ -1,5 +1,7 @@
 from __future__ import annotations
-
+from dotenv import load_dotenv
+from google.oauth2 import id_token
+from google.auth.transport import requests as google_requests
 import asyncio
 import os
 import time
@@ -20,6 +22,9 @@ from data.route_catalog import (
 from gps_engine import SimulatedGpsEngine
 from route_geometry import get_route_geometry
 from pathlib import Path
+load_dotenv(Path(__file__).with_name(".env"))
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
@@ -398,9 +403,20 @@ async def websocket_tracking(
 # ---------------------------------------------------------------------------
 from fastapi import Header
 from auth_store import (
-    DEMO_MODE, authenticate, issue_token, user_from_token, public_user,
-    init_auth_store, admin_overview, driver_trip, change_trip, set_driver_active,
-    list_buses, list_all_buses, create_driver, log_action,
+    DEMO_MODE,
+    authenticate,
+    issue_token,
+    user_from_token,
+    public_user,
+    init_auth_store,
+    admin_overview,
+    driver_trip,
+    change_trip,
+    set_driver_active,
+    list_buses,
+    list_all_buses,
+    create_driver,
+    log_action,get_or_create_google_passenger
 )
 from pydantic import BaseModel, Field
 
@@ -410,6 +426,9 @@ init_auth_store()
 class LoginBody(BaseModel):
     username: str = Field(min_length=2, max_length=80)
     password: str = Field(min_length=1, max_length=200)
+
+class GoogleLoginBody(BaseModel):
+    credential: str = Field(min_length=1)    
 
 
 class DriverCreateBody(BaseModel):
@@ -442,6 +461,70 @@ def auth_login(body: LoginBody) -> dict[str, Any]:
         raise HTTPException(status_code=401, detail="Incorrect username or password, or account disabled.")
     return {"access_token": issue_token(user), "token_type": "bearer", "user": public_user(user)}
 
+
+@app.post("/api/auth/google")
+def google_login(body: GoogleLoginBody) -> dict[str, Any]:
+
+    if not GOOGLE_CLIENT_ID:
+        raise HTTPException(
+            status_code=503,
+            detail="Google login is not configured."
+        )
+
+    # Verify the token issued by Google.
+    try:
+        google_user = id_token.verify_oauth2_token(
+            body.credential,
+            google_requests.Request(),
+            GOOGLE_CLIENT_ID
+        )
+    except ValueError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or expired Google credential."
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to verify Google login right now."
+        )
+
+    # Only accept verified Google email addresses.
+    if google_user.get("email_verified") is not True:
+        raise HTTPException(
+            status_code=401,
+            detail="Your Google email must be verified."
+        )
+
+    google_sub = google_user.get("sub")
+    email = google_user.get("email")
+    display_name = google_user.get("name") or email.split("@")[0]
+
+    if not google_sub or not email:
+        raise HTTPException(
+            status_code=401,
+            detail="Google account information is incomplete."
+        )
+
+    # Create or retrieve a passenger account.
+    try:
+        user = get_or_create_google_passenger(
+            google_sub=google_sub,
+            email=email,
+            display_name=display_name
+        )
+    except ValueError as error:
+        raise HTTPException(
+            status_code=403,
+            detail=str(error)
+        )
+
+    # Issue Bus Beacon's existing session token.
+    return {
+        "access_token": issue_token(user),
+        "token_type": "bearer",
+        "user": public_user(user)
+    }
 
 @app.get("/api/auth/me")
 def auth_me(authorization: str | None = Header(default=None)) -> dict[str, Any]:
