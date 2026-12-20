@@ -521,42 +521,95 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
 }
 
 
-/* Full-page network interruption screen — shown only when the browser is offline. */
+/* Dedicated offline / network error screen */
 .network-error-page {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 20px 22px;
-  position: relative;
   overflow: hidden;
-  isolation: isolate;
-  color: #f8fafc;
-  background: radial-gradient(ellipse at 50% 42%, rgba(246, 201, 69, .105), transparent 34%), #070d18;
+  padding: 0 clamp(22px, 4.4vw, 72px) 25px;
+  color: #f7f8fc;
+  background: radial-gradient(ellipse at 24% 58%, rgba(19, 42, 84, .34), transparent 38%), #070b15;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-.network-error-page::before, .network-error-page::after {
-  content: ''; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(246,201,69,.07); border-radius: 50%; z-index: -1;
+.network-error-header {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(151, 170, 207, .2);
 }
-.network-error-page::before { top: -290px; right: -180px; }
-.network-error-page::after { bottom: -330px; left: -190px; width: 520px; height: 520px; }
-.network-error-card { width: min(100%, 510px); text-align: center; padding: 30px 26px 26px; border: 1px solid rgba(148,163,184,.16); border-radius: 26px; background: linear-gradient(145deg, rgba(18,30,49,.92), rgba(9,17,31,.94)); box-shadow: 0 28px 90px rgba(0,0,0,.35); }
-.network-error-brand { display: flex; align-items: center; justify-content: center; gap: 10px; color: #f8fafc; font-size: 12px; font-weight: 850; letter-spacing: .19em; }
-.network-error-brand-icon { width: 34px; height: 34px; display: grid; place-items: center; color: #111827; background: #f6c945; border-radius: 11px; }
-.network-error-illustration { height: 190px; margin: 22px auto 4px; display: flex; align-items: center; justify-content: center; position: relative; }
-.network-error-orbit { position: absolute; border: 1px solid rgba(246,201,69,.16); border-radius: 50%; }
-.orbit-one { width: 158px; height: 158px; } .orbit-two { width: 194px; height: 194px; border-style: dashed; opacity: .65; }
-.network-error-icon { width: 104px; height: 104px; display: grid; place-items: center; border-radius: 30px; color: #f6c945; background: rgba(246,201,69,.10); border: 1px solid rgba(246,201,69,.24); transform: rotate(-7deg); }
-.network-error-code { position: absolute; right: calc(50% - 112px); bottom: 20px; padding: 5px 10px; color: #111827; background: #f6c945; border-radius: 8px; font: 800 12px/1.2 var(--font-mono); letter-spacing: .08em; transform: rotate(5deg); box-shadow: 0 6px 20px rgba(246,201,69,.18); }
-.network-error-eyebrow { margin: 12px 0 9px; color: #f6c945; font: 700 10px/1.4 var(--font-mono); letter-spacing: .2em; }
-.network-error-card h1 { margin: 0; color: #f8fafc; font-size: clamp(29px, 6vw, 39px); line-height: 1.12; letter-spacing: -.045em; font-weight: 800; }
-.network-error-description { max-width: 380px; margin: 14px auto 22px; color: #9aa9bd; font-size: 14px; line-height: 1.75; }
-.network-error-retry { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 22px; border: 0; border-radius: 12px; color: #111827; background: #f6c945; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .18s ease, background .18s ease; }
-.network-error-retry:hover { background: #ffda65; transform: translateY(-2px); }
-.network-error-retry:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.network-error-footnote { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 19px 0 0; color: #718198; font: 11px/1.4 var(--font-mono); }
-.network-error-footnote span { width: 7px; height: 7px; border-radius: 50%; background: #efb84c; box-shadow: 0 0 0 4px rgba(239,184,76,.1); }
-.network-error-footer { margin-top: 24px; color: #64748b; font: 9px/1.4 var(--font-mono); letter-spacing: .2em; }
-.network-error-footer span { color: #f6c945; padding: 0 5px; }
-@media (max-width: 480px) { .network-error-card { padding: 24px 18px 22px; border-radius: 22px; } .network-error-illustration { height: 170px; } .orbit-two { width: 176px; height: 176px; } .network-error-description { font-size: 13px; } }
+.network-error-brand { display: inline-flex; align-items: center; gap: 18px; color: #f7f8fc; text-decoration: none; font-size: clamp(24px, 3vw, 39px); font-weight: 800; letter-spacing: -.9px; }
+.network-error-brand strong { color: #ffc400; }
+.network-error-brand-icon { display: grid; width: 58px; height: 58px; place-items: center; color: #ffc400; }
+.network-error-status { display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; border: 1px solid rgba(134, 154, 195, .3); border-radius: 999px; color: #d7dced; background: rgba(15, 23, 42, .62); font-size: 13px; font-weight: 650; }
+.network-error-status span { width: 10px; height: 10px; border-radius: 50%; background: #ffbf00; box-shadow: 0 0 13px rgba(255, 191, 0, .45); }
+.network-error-main { width: min(1320px, 100%); flex: 1; min-height: 480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(30px, 5vw, 85px); margin: 20px auto 0; }
+.network-error-visual { position: relative; min-height: 410px; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.network-error-skyline { position: absolute; z-index: -1; bottom: 42px; width: 100%; height: 190px; opacity: .48; background: linear-gradient(180deg, #172440, #0b1428); clip-path: polygon(0 100%,0 60%,5% 60%,5% 43%,10% 43%,10% 67%,15% 67%,15% 28%,20% 28%,20% 55%,25% 55%,25% 14%,30% 14%,30% 61%,36% 61%,36% 38%,41% 38%,41% 68%,47% 68%,47% 23%,53% 23%,53% 57%,59% 57%,59% 35%,65% 35%,65% 66%,71% 66%,71% 19%,76% 19%,76% 58%,82% 58%,82% 37%,88% 37%,88% 63%,94% 63%,94% 48%,100% 48%,100% 100%); }
+.network-error-skyline.skyline-two { bottom: 30px; height: 130px; opacity: .24; transform: scaleX(.9); }
+.network-error-wifi { position: absolute; top: 8px; left: 28%; color: #8296bc; transform: rotate(-8deg); filter: drop-shadow(0 10px 24px rgba(87, 116, 171, .18)); }
+.network-error-cross { position: absolute; top: 130px; left: 57%; display: grid; width: 62px; height: 62px; place-items: center; border: 5px solid #07101f; border-radius: 50%; color: white; background: #f22e35; font-size: 48px; font-weight: 500; line-height: 1; box-shadow: 0 0 30px rgba(242, 46, 53, .2); }
+.network-error-road-glow { position: absolute; right: 2%; bottom: 24px; left: 2%; height: 70px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 190, 0, .18), rgba(33, 54, 91, .2) 45%, transparent 72%); }
+.network-error-bus { position: absolute; bottom: 46px; left: 16%; display: grid; width: min(75%, 430px); height: 185px; place-items: center; border-bottom: 5px solid #f7bd00; border-radius: 46% 46% 12% 12% / 25% 25% 12% 12%; color: #ffc400; background: linear-gradient(155deg, rgba(255, 196, 0, .12), rgba(255, 196, 0, .025)); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .42)); }
+.network-error-bus svg { width: 100%; height: 100%; stroke-width: 1.2; }
+.network-error-bus-label { position: absolute; bottom: 154px; left: 39%; color: #ffc400; font-size: 11px; font-weight: 850; letter-spacing: .08em; }
+.network-error-copy { padding: 15px 0 20px; text-align: center; }
+.network-error-eyebrow { margin: 0 0 3px; color: #ffca16; font-size: 12px; font-weight: 800; letter-spacing: .22em; }
+.network-error-copy h1 { margin: 0; color: #f8f9fd; font-size: clamp(112px, 16vw, 220px); font-weight: 850; letter-spacing: -.085em; line-height: .98; }
+.network-error-copy h2 { margin: 10px 0 20px; color: #f7f8fc; font-size: clamp(27px, 3.8vw, 47px); font-weight: 800; letter-spacing: -.04em; }
+.network-error-copy h2 span { color: #ffc400; }
+.network-error-description { max-width: 590px; margin: 0 auto; color: #aebbd2; font-size: clamp(15px, 1.6vw, 20px); line-height: 1.65; }
+.network-error-retry { min-width: 245px; min-height: 66px; display: inline-flex; align-items: center; justify-content: center; gap: 15px; margin-top: 37px; padding: 0 30px; border: 0; border-radius: 999px; color: #11151d; background: linear-gradient(180deg, #ffd21a, #ffbd00); box-shadow: 0 10px 28px rgba(255, 190, 0, .16); cursor: pointer; font: inherit; font-size: 20px; font-weight: 850; transition: transform .18s ease, box-shadow .18s ease; }
+.network-error-retry:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 190, 0, .25); }
+.network-error-retry:focus-visible { outline: 3px solid #f7f8fc; outline-offset: 4px; }
+.network-error-waiting { margin: 13px 0 0; color: #7788a7; font-size: 13px; }
+.network-error-steps { width: min(1320px, 100%); min-height: 96px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; margin: 5px auto 0; border: 1px solid rgba(100, 122, 166, .16); border-radius: 25px; background: rgba(17, 26, 45, .72); box-shadow: 0 15px 45px rgba(0, 0, 0, .12); }
+.network-error-steps > div { min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 10px 16px; color: #e7ebf4; font-size: 15px; font-weight: 650; line-height: 1.35; }
+.network-error-steps > div + div { border-left: 1px solid rgba(139, 158, 194, .42); }
+.network-error-steps svg { flex: 0 0 auto; color: #ffc400; stroke-width: 2.5; }
+.network-error-footer { min-height: 64px; display: flex; align-items: end; justify-content: center; gap: 13px; color: #8292b0; font-size: 13px; font-weight: 600; }
+.network-error-footer i { width: 5px; height: 5px; margin-bottom: 5px; border-radius: 50%; background: #687895; }
+@media (min-width: 1500px) { .network-error-main { min-height: 570px; } .network-error-visual { min-height: 500px; } }
+@media (max-width: 850px) {
+  .network-error-page { padding: 0 22px 18px; }
+  .network-error-header { min-height: 86px; }
+  .network-error-main { grid-template-columns: 1fr; gap: 0; padding: 18px 0 25px; }
+  .network-error-visual { min-height: 300px; max-width: 570px; width: 100%; margin: 0 auto; }
+  .network-error-wifi { top: 0; left: 25%; }
+  .network-error-wifi svg { width: 112px; height: 112px; }
+  .network-error-cross { top: 95px; left: 58%; width: 48px; height: 48px; font-size: 36px; }
+  .network-error-bus { bottom: 27px; height: 145px; }
+  .network-error-bus-label { bottom: 142px; }
+  .network-error-copy { padding-top: 0; }
+  .network-error-copy h1 { font-size: clamp(100px, 23vw, 170px); }
+  .network-error-steps { margin-top: 0; }
+  .network-error-steps > div { gap: 10px; font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .network-error-page { padding: 0 17px 15px; }
+  .network-error-header { min-height: 76px; }
+  .network-error-brand { gap: 9px; font-size: 23px; }
+  .network-error-brand-icon { width: 39px; height: 39px; }
+  .network-error-brand-icon svg { width: 28px; height: 28px; }
+  .network-error-status { gap: 7px; padding: 9px 11px; font-size: 10px; }
+  .network-error-status span { width: 8px; height: 8px; }
+  .network-error-main { padding-top: 10px; }
+  .network-error-visual { min-height: 245px; }
+  .network-error-wifi svg { width: 88px; height: 88px; }
+  .network-error-cross { top: 77px; width: 39px; height: 39px; border-width: 3px; font-size: 29px; }
+  .network-error-bus { bottom: 20px; height: 112px; }
+  .network-error-bus svg { width: 170px; }
+  .network-error-bus-label { bottom: 108px; font-size: 9px; }
+  .network-error-copy h1 { font-size: 112px; }
+  .network-error-copy h2 { margin: 8px 0 13px; font-size: clamp(25px, 7vw, 34px); }
+  .network-error-description { font-size: 14px; }
+  .network-error-retry { min-width: 205px; min-height: 56px; margin-top: 25px; font-size: 17px; }
+  .network-error-steps { grid-template-columns: 1fr; padding: 7px 12px; border-radius: 17px; }
+  .network-error-steps > div { min-height: 53px; justify-content: flex-start; padding-left: 12px; font-size: 13px; }
+  .network-error-steps > div + div { border-top: 1px solid rgba(139, 158, 194, .25); border-left: 0; }
+  .network-error-steps br { display: none; }
+  .network-error-footer { min-height: 52px; align-items: center; font-size: 10px; }
+}
