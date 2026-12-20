@@ -252,3 +252,39 @@
 @media(max-width:900px){.bb-shell{grid-template-columns:minmax(0,1fr)}.bb-card{order:-1}}
 @media(max-width:520px){.bb-roles{grid-template-columns:1fr}.bb-shell{padding:14px}}
 @media(prefers-reduced-motion:reduce){.bb-access *{animation:none!important;transition:none!important}.bb-beacon{left:50%}}
+
+
+/* Login-page theme switch: shares the passenger portal's persisted theme. */
+.bb-card-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.bb-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid #dedee4;border-radius:999px;background:#fff;color:#34343b;font:700 11px 'DM Sans',system-ui,sans-serif;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.bb-theme-toggle:hover{background:#fff5d5;border-color:#e4c04d;transform:translateY(-1px)}
+.bb-theme-toggle:focus-visible{outline:2px solid #c99d12;outline-offset:3px}
+.bb-access[data-theme="light"]{background:#f0f1f3;color:#202126}
+.bb-access[data-theme="light"] .bb-shell{border-color:#dfe1e5;background-color:#f8f9fa;background-image:linear-gradient(rgba(20,25,35,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,25,35,.045) 1px,transparent 1px);box-shadow:0 24px 70px #18202b18}
+.bb-access[data-theme="light"] .bb-overview h1{color:#202126}
+.bb-access[data-theme="light"] .bb-lede{color:#626873}
+.bb-access[data-theme="light"] .bb-badge{border-color:#dfe1e5;background:#fff;color:#292b30}
+.bb-access[data-theme="light"] .bb-badge span{color:#777d86}
+.bb-access[data-theme="light"] .bb-corridor{border-color:#e0e2e6;background:#fff}
+.bb-access[data-theme="light"] .bb-corridor-head{color:#69707a}
+.bb-access[data-theme="light"] .bb-rail{background:#d9dce1}
+.bb-access[data-theme="light"] .bb-beacon{box-shadow:0 0 0 3px #fff,0 0 18px 4px #F6C94570}
+.bb-access[data-theme="light"] .bb-stops{color:#454a53}
+.bb-access[data-theme="light"] .bb-roles li{border-color:#e0e2e6;background:#fff;color:#69707a}
+.bb-access[data-theme="light"] .bb-roles b{color:#282b31}
+.bb-access[data-theme="dark"]{background:#0B0B0D;color:#F7F7F8}
+.bb-access[data-theme="dark"] .bb-shell{border-color:#ffffff12;background-color:#0B0B0D;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);box-shadow:none}
+.bb-access[data-theme="dark"] .bb-overview h1{color:#fff}
+.bb-access[data-theme="dark"] .bb-lede{color:#a5a5ac}
+.bb-access[data-theme="dark"] .bb-badge{border-color:#ffffff17;background:#141417;color:#F7F7F8}
+.bb-access[data-theme="dark"] .bb-badge span{color:#8d8d94}
+.bb-access[data-theme="dark"] .bb-corridor{border-color:#ffffff14;background:#131316}
+.bb-access[data-theme="dark"] .bb-corridor-head{color:#a5a5ac}
+.bb-access[data-theme="dark"] .bb-rail{background:#2e2e33}
+.bb-access[data-theme="dark"] .bb-beacon{box-shadow:0 0 0 3px #0B0B0D,0 0 18px 4px #F6C94570}
+.bb-access[data-theme="dark"] .bb-stops{color:#d9d9de}
+.bb-access[data-theme="dark"] .bb-roles li{border-color:#ffffff12;background:#111114;color:#808087}
+.bb-access[data-theme="dark"] .bb-roles b{color:#fff}
+.bb-access[data-theme="dark"] .bb-theme-toggle{border-color:#ffffff24;background:#19191d;color:#f2d77a}
+.bb-access[data-theme="dark"] .bb-theme-toggle:hover{background:#302a18;border-color:#b99736}
+@media(max-width:520px){.bb-card-head-actions{justify-content:space-between}.bb-theme-toggle span{display:none}.bb-theme-toggle{width:36px;padding:0}}
