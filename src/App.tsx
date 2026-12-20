@@ -3,7 +3,7 @@ import { useJourneySearch } from './hooks/useJourneySearch';
 import { AnimatePresence, motion } from 'framer-motion';
 import { flushSync } from 'react-dom';
 import yellowCoachImage from './assets/yellow-coach.png';
-import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
+import { BellRing, X, BusFront, BookOpen, Star, Bell, Search, Settings, MapPin, Navigation, MoreHorizontal, ChevronRight, CircleUserRound, ArrowLeftRight, LogOut, ChevronDown, ShieldCheck, Volume2, VolumeX, Sun, Moon, WifiOff, RefreshCw } from 'lucide-react';
 import {
   KOLKATA_STOPS,
   STOP_BY_ID,
@@ -80,7 +80,42 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
   },
 ];
 
+function NetworkErrorPage({ onRetry }: { onRetry: () => void }) {
+  return (
+    <main className="network-error-page" role="main">
+      <div className="network-error-card">
+        <div className="network-error-brand"><span className="network-error-brand-icon"><BusFront size={19} /></span> BUS BEACON</div>
+        <div className="network-error-illustration" aria-hidden="true">
+          <span className="network-error-orbit orbit-one" />
+          <span className="network-error-orbit orbit-two" />
+          <span className="network-error-icon"><WifiOff size={42} strokeWidth={1.6} /></span>
+          <span className="network-error-code">404</span>
+        </div>
+        <p className="network-error-eyebrow">CONNECTION INTERRUPTED</p>
+        <h1>You’re off the grid.</h1>
+        <p className="network-error-description">Bus Beacon can’t reach the internet right now. Check your connection and try again. Your journey details will be here when you’re back online.</p>
+        <button type="button" className="network-error-retry" onClick={onRetry}><RefreshCw size={16} /> Try again</button>
+        <p className="network-error-footnote"><span /> Waiting for your connection</p>
+      </div>
+      <div className="network-error-footer">BUS BEACON <span>·</span> YOUR CITY, IN MOTION</div>
+    </main>
+  );
+}
+
 export function App() {
+  const [isOnline, setIsOnline] = useState(() => typeof navigator === 'undefined' ? true : navigator.onLine);
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
   const [portalActive, setPortalActive] = useState(true);
   const [portalUser, setPortalUser] = useState<{ id: number; username: string; role: string; display_name: string } | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
@@ -563,6 +598,15 @@ const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
   };
 
   if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
+
+  if (!isOnline) {
+    return <NetworkErrorPage onRetry={() => {
+      if (navigator.onLine) {
+        setIsOnline(true);
+        window.location.reload();
+      }
+    }} />;
+  }
 
   return (
     <div className="beacon-app" data-theme={theme}>
