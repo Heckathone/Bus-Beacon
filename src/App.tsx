@@ -636,7 +636,7 @@ const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
     );
   }
 
-  if (portalActive) return <AccessPortal onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
+  if (portalActive) return <AccessPortal theme={theme} onToggleTheme={toggleTheme} onPassengerContinue={(user) => { setPortalUser(user); setPortalActive(false); }} />;
 
   return (
     <div className="beacon-app" data-theme={theme}>
