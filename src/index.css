@@ -320,6 +320,20 @@ button { cursor: pointer; }
 .journey-swap { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #ece9df; border-radius: 50%; color: #826810; background: #faf7ec; cursor: pointer; }
 .journey-state { padding: 9px 3px; color: #858585; font-size: 10px; line-height: 1.5; }
 .journey-state.error { color: #a33c32; }
+.bb-skeleton { display: block; position: relative; overflow: hidden; border-radius: 999px; background: linear-gradient(90deg, rgba(125,132,139,.14) 0%, rgba(125,132,139,.27) 48%, rgba(125,132,139,.14) 100%); background-size: 220% 100%; animation: bb-skeleton-shimmer 1.35s ease-in-out infinite; }
+@keyframes bb-skeleton-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -120% 0; } }
+.bb-skeleton-stack { display: grid; gap: 9px; margin-top: 10px; }
+.bb-skeleton-caption { display: flex; align-items: center; gap: 8px; color: #858585; font-size: 10px; line-height: 1.3; }
+.bb-skeleton-caption-line { width: 28px; height: 7px; }
+.bb-skeleton-route, .bb-skeleton-station { display: grid; grid-template-columns: 35px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 62px; padding: 10px; border: 1px solid rgba(135,135,135,.13); border-radius: 14px; background: rgba(145,145,145,.045); }
+.bb-skeleton-route-number, .bb-skeleton-station-badge { width: 34px; height: 34px; border-radius: 10px; }
+.bb-skeleton-route-copy { display: grid; min-width: 0; gap: 8px; }
+.bb-skeleton-line-wide { width: min(78%, 190px); height: 8px; }
+.bb-skeleton-line-short { width: min(48%, 118px); height: 6px; }
+.bb-skeleton-route-action { width: 54px; height: 20px; }
+.bb-skeleton-bus-row { grid-column: 2 / -1; width: 100%; height: 24px; margin-top: 1px; }
+.bb-skeleton-station-action { width: 48px; height: 8px; }
+@media (prefers-reduced-motion: reduce) { .bb-skeleton { animation: none; } }
 .journey-option { margin-top: 8px; padding: 8px; border: 1px solid #eeede8; border-radius: 14px; background: #fafaf8; }
 .journey-option.selected { border-color: #d2aa38; background: #fffaf0; }
 .journey-route-select { display: flex; width: 100%; align-items: center; gap: 9px; padding: 2px; border: 0; color: #303234; background: transparent; text-align: left; cursor: pointer; }
@@ -504,6 +518,8 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
 .beacon-app[data-theme="dark"] .journey-field-clear { color: #e8cf7b; background: #343a36; border-color: #50564c; }
 .beacon-app[data-theme="dark"] .journey-state,
 .beacon-app[data-theme="dark"] .station-state { color: #b8beb7; }
+.beacon-app[data-theme="dark"] .bb-skeleton-caption { color: #b8beb7; }
+.beacon-app[data-theme="dark"] .bb-skeleton-route, .beacon-app[data-theme="dark"] .bb-skeleton-station { border-color: rgba(222,222,222,.09); background: rgba(255,255,255,.035); }
 /* Circular theme reveal */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -553,8 +569,8 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
 .network-error-wifi { position: absolute; top: 8px; left: 28%; color: #8296bc; transform: rotate(-8deg); filter: drop-shadow(0 10px 24px rgba(87, 116, 171, .18)); }
 .network-error-cross { position: absolute; top: 130px; left: 57%; display: grid; width: 62px; height: 62px; place-items: center; border: 5px solid #07101f; border-radius: 50%; color: white; background: #f22e35; font-size: 48px; font-weight: 500; line-height: 1; box-shadow: 0 0 30px rgba(242, 46, 53, .2); }
 .network-error-road-glow { position: absolute; right: 2%; bottom: 24px; left: 2%; height: 70px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 190, 0, .18), rgba(33, 54, 91, .2) 45%, transparent 72%); }
-.network-error-bus { position: absolute; bottom: 46px; left: 16%; display: grid; width: min(75%, 430px); height: 185px; place-items: center; border-bottom: 5px solid #f7bd00; border-radius: 46% 46% 12% 12% / 25% 25% 12% 12%; color: #ffc400; background: linear-gradient(155deg, rgba(255, 196, 0, .12), rgba(255, 196, 0, .025)); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .42)); }
-.network-error-bus svg { width: 100%; height: 100%; stroke-width: 1.2; }
+.network-error-bus { position: absolute; bottom: 34px; left: 9%; display: flex; width: min(88%, 470px); height: 205px; align-items: center; justify-content: center; border: 0; border-radius: 0; background: transparent; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .42)); }
+.network-error-bus img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .network-error-bus-label { position: absolute; bottom: 154px; left: 39%; color: #ffc400; font-size: 11px; font-weight: 850; letter-spacing: .08em; }
 .network-error-copy { padding: 15px 0 20px; text-align: center; }
 .network-error-eyebrow { margin: 0 0 3px; color: #ffca16; font-size: 12px; font-weight: 800; letter-spacing: .22em; }
@@ -581,7 +597,7 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
   .network-error-wifi { top: 0; left: 25%; }
   .network-error-wifi svg { width: 112px; height: 112px; }
   .network-error-cross { top: 95px; left: 58%; width: 48px; height: 48px; font-size: 36px; }
-  .network-error-bus { bottom: 27px; height: 145px; }
+  .network-error-bus { bottom: 20px; left: 5%; width: 90%; height: 155px; }
   .network-error-bus-label { bottom: 142px; }
   .network-error-copy { padding-top: 0; }
   .network-error-copy h1 { font-size: clamp(100px, 23vw, 170px); }
@@ -600,8 +616,8 @@ button.journey-route-select > span.journey-route-track { display: inline-flex; f
   .network-error-visual { min-height: 245px; }
   .network-error-wifi svg { width: 88px; height: 88px; }
   .network-error-cross { top: 77px; width: 39px; height: 39px; border-width: 3px; font-size: 29px; }
-  .network-error-bus { bottom: 20px; height: 112px; }
-  .network-error-bus svg { width: 170px; }
+  .network-error-bus { bottom: 15px; left: 2%; width: 96%; height: 122px; }
+  
   .network-error-bus-label { bottom: 108px; font-size: 9px; }
   .network-error-copy h1 { font-size: 112px; }
   .network-error-copy h2 { margin: 8px 0 13px; font-size: clamp(25px, 7vw, 34px); }
