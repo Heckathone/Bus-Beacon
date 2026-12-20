@@ -202,6 +202,36 @@
   height:19px;
 }
 
+
+.bb-google-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.bb-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  color: #888;
+  font-size: 12px;
+}
+
+.bb-divider::before,
+.bb-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.bb-divider span {
+  letter-spacing: 1px;
+}
+
 .is-bad .bb-password-toggle{
   color:var(--red);
 }

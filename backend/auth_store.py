@@ -86,6 +86,28 @@ def init_auth_store() -> None:
         );
         CREATE INDEX IF NOT EXISTS idx_trips_status ON trips(status);
         """)
+                # Add Google authentication fields to existing users.
+        columns = {
+            row["name"]
+            for row in db.execute("PRAGMA table_info(users)")
+        }
+
+        if "google_sub" not in columns:
+            db.execute(
+                "ALTER TABLE users ADD COLUMN google_sub TEXT"
+            )
+
+        if "email" not in columns:
+            db.execute(
+                "ALTER TABLE users ADD COLUMN email TEXT"
+            )
+
+        db.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS
+            idx_users_google_sub
+            ON users(google_sub)
+            WHERE google_sub IS NOT NULL
+        """)
         # Every catalogue vehicle receives a persistent, unique fleet ID. Existing IDs
         # are never rewritten when the catalogue changes or the application restarts.
         existing = {row["bus_id"] for row in db.execute("SELECT bus_id FROM fleet_buses")}
@@ -245,3 +267,75 @@ def reset_user_password(user_id: int, password: str) -> bool:
     with _db() as db:
         cursor = db.execute("UPDATE users SET password_hash=? WHERE id=? AND role IN ('driver','passenger')", (_hash_password(password), user_id))
         return cursor.rowcount > 0
+
+
+
+def get_or_create_google_passenger(
+    google_sub: str,
+    email: str,
+    display_name: str
+) -> dict[str, Any]:
+
+    with _db() as db:
+
+        # Check whether this Google account already exists.
+        user = db.execute(
+            "SELECT * FROM users WHERE google_sub = ?",
+            (google_sub,)
+        ).fetchone()
+
+        if user:
+
+            if not user["is_active"]:
+                raise ValueError("This Bus Beacon account is disabled.")
+
+            if user["role"] != "passenger":
+                raise ValueError(
+                    "This Google account is not registered as a passenger."
+                )
+
+            db.execute("""
+                UPDATE users
+                SET email = ?, display_name = ?
+                WHERE id = ?
+            """, (email, display_name, user["id"]))
+
+            updated_user = db.execute(
+                "SELECT * FROM users WHERE id = ?",
+                (user["id"],)
+            ).fetchone()
+
+            return dict(updated_user)
+
+        # Generate a unique Bus Beacon username.
+        username = f"google_{google_sub}"
+
+        # Generate an unusable random password.
+        random_password = secrets.token_urlsafe(48)
+
+        password_hash = _hash_password(random_password)
+
+        db.execute("""
+            INSERT INTO users (
+                username,
+                password_hash,
+                role,
+                display_name,
+                google_sub,
+                email
+            )
+            VALUES (?, ?, 'passenger', ?, ?, ?)
+        """, (
+            username,
+            password_hash,
+            display_name,
+            google_sub,
+            email
+        ))
+
+        new_user = db.execute(
+            "SELECT * FROM users WHERE google_sub = ?",
+            (google_sub,)
+        ).fetchone()
+
+        return dict(new_user)
