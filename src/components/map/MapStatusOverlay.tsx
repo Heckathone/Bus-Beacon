@@ -20,9 +20,10 @@ export const MapStatusOverlay: React.FC<MapStatusOverlayProps> = ({
 
   if (status.state === 'loading') {
     return (
-      <div className="bb-map-status bb-map-loading" role="status" aria-live="polite">
-        <span className="bb-spinner" aria-hidden="true" />
-        Loading map…
+      <div className="bb-map-loading-card" role="status" aria-live="polite" aria-label="Loading map">
+        <span className="bb-map-loading-heading"><i className="bb-spinner" aria-hidden="true" /> Preparing live map</span>
+        <span className="bb-skeleton bb-map-skeleton-line bb-map-skeleton-line-wide" />
+        <span className="bb-skeleton bb-map-skeleton-line bb-map-skeleton-line-short" />
       </div>
     );
   }
