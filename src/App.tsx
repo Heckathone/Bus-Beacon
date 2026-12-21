@@ -630,7 +630,7 @@ const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
         </section>
 
         <footer className="network-error-footer">
-          <span>Bus Beacon</span><i /> <span>Delhi NCR’s Smart Bus Companion</span>
+          <span>Bus Beacon</span><i /> <span>Kolkata’s Smart Bus Companion</span>
         </footer>
       </main>
     );
